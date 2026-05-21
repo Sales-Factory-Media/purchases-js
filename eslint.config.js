@@ -4,6 +4,7 @@ import tseslint from "typescript-eslint";
 
 /** @type {import('eslint').Linter.Config[]} */
 export default [
+  { ignores: ["dist/**", "node_modules/**", "**/node_modules/**"] },
   { files: ["**/*.{js, ts, svelte}"] },
   { languageOptions: { globals: globals.browser } },
   pluginJs.configs.recommended,

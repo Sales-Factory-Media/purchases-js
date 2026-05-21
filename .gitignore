@@ -89,7 +89,10 @@ out
 
 # Nuxt.js build / generate output
 .nuxt
-dist
+# Note: `dist` is intentionally NOT ignored in this fork. The root `/dist/` is
+# committed so downstream consumers can install via `github:Sales-Factory-Media/purchases-js#<sha>`
+# without running a build step. Rebuild via `pnpm build` and commit the result
+# before tagging or pushing.
 
 # Gatsby files
 .cache/
@@ -133,7 +136,7 @@ dist
 # Intellij IDEs family
 .idea/
 
-dist/
+# Note: root `/dist/` is intentionally tracked in this fork (see note higher up).
 revenuecat-purchases-*.tgz
 package/
 
