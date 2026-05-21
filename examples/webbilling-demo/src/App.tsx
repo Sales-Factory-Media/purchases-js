@@ -22,6 +22,8 @@ import RedemptionLinksTester from "./pages/redemption_links_tester";
 import RCPaywallLauncherPage from "./pages/rc_paywall_launcher";
 import ExpressPurchaseButtonsPackageSelector from "./pages/express_purchase_buttons";
 import RCPaywallSettingsPage from "./pages/rc_paywall_settings";
+import CustomCheckoutPage from "./pages/custom_checkout";
+import { loadPurchasesWithCustomCheckout } from "./util/PurchasesCustomCheckoutLoader";
 
 const router = createBrowserRouter([
   {
@@ -111,6 +113,15 @@ const router = createBrowserRouter([
     element: (
       <WithoutEntitlement>
         <RedemptionLinksTester />
+      </WithoutEntitlement>
+    ),
+  },
+  {
+    path: "/custom_checkout/:app_user_id",
+    loader: loadPurchasesWithCustomCheckout,
+    element: (
+      <WithoutEntitlement>
+        <CustomCheckoutPage />
       </WithoutEntitlement>
     ),
   },

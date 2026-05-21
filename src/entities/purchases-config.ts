@@ -1,3 +1,4 @@
+import type { CheckoutRenderer } from "./checkout-renderer";
 import type { FlagsConfig } from "./flags-config";
 import type { HttpConfig } from "./http-config";
 
@@ -76,4 +77,13 @@ export interface PurchasesConfig {
    * @internal
    */
   trace_id?: string;
+  /**
+   * Optional custom checkout renderer. When set, the SDK calls this function
+   * instead of mounting the built-in Svelte checkout UI. The renderer drives
+   * the purchase flow itself via the provided `purchaseOperationHelper` and
+   * payment gateway params, and returns an unmount function.
+   *
+   * See {@link CheckoutRenderer}.
+   */
+  checkoutRenderer?: CheckoutRenderer;
 }

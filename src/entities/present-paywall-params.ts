@@ -1,4 +1,4 @@
-import type { Offering } from "./offerings";
+import type { Offering, Package } from "./offerings";
 import type {
   CompleteWorkflowNavigateArgs,
   CustomVariables,
@@ -86,6 +86,18 @@ export interface PresentPaywallParams {
    * Whether to hide back buttons in the paywall. Defaults to false.
    */
   readonly hideBackButtons?: boolean;
+
+  /**
+   * Optional override for the paywall's purchase click handler. When provided,
+   * the SDK does NOT start its built-in purchase flow on click — the caller is
+   * expected to drive purchase initiation themselves (e.g. to scroll to a
+   * pre-mounted checkout, or to swap the selected package in their own UI).
+   *
+   * The paywall remains mounted; the returned `Promise` from `presentPaywall`
+   * stays pending until the caller closes the paywall via `onBack` or until
+   * a separate `purchase()` call resolves.
+   */
+  readonly onPurchaseClicked?: (rcPackage: Package) => void;
 
   /**
    * Custom variables to pass to the paywall at runtime, overriding defaults set

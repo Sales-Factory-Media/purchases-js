@@ -159,3 +159,9 @@ yarn.lock
 
 # AI Agents
 .claude/settings.local.json
+
+# AI scratch + Playwright MCP screenshots
+.playwright-mcp/
+*.png
+entities.json
+mempalace.yaml

@@ -114,6 +114,7 @@ import { ExpressPurchaseButtonWrapper } from "./ui/express-purchase-button/expre
 import { getWindow, getDocument } from "./helpers/browser-globals";
 import { isAllowedCompleteWorkflowNavigateUrl } from "./helpers/complete-workflow-navigate-url";
 import { StripeService } from "./stripe/stripe-service";
+import type { CheckoutRenderer } from "./entities/checkout-renderer";
 
 export { ProductType } from "./entities/offerings";
 export type {
@@ -167,6 +168,11 @@ export type {
 export type { BrandingAppearance } from "./entities/branding";
 export type { PlatformInfo } from "./entities/platform-info";
 export type { PurchasesConfig } from "./entities/purchases-config";
+export type {
+  CheckoutRenderer,
+  CheckoutRendererArgs,
+  CheckoutRendererKind,
+} from "./entities/checkout-renderer";
 export type { VirtualCurrencies } from "./entities/virtual-currencies";
 export type { VirtualCurrency } from "./entities/virtual-currency";
 export type { PresentPaywallParams } from "./entities/present-paywall-params";
@@ -214,6 +220,9 @@ export class Purchases {
 
   /** @internal */
   private readonly eventsTracker: IEventsTracker;
+
+  /** @internal */
+  private readonly _checkoutRenderer: CheckoutRenderer | undefined;
 
   /** @internal */
   private static _platformInfo: PlatformInfo | undefined = undefined;
@@ -358,7 +367,15 @@ export class Purchases {
   }
 
   private static configureInternal(config: PurchasesConfig): void {
-    const { apiKey, appUserId, httpConfig, flags, context, trace_id } = config;
+    const {
+      apiKey,
+      appUserId,
+      httpConfig,
+      flags,
+      context,
+      trace_id,
+      checkoutRenderer,
+    } = config;
     const finalHttpConfig = httpConfig ?? defaultHttpConfig;
     const finalFlags = flags ?? defaultFlagsConfig;
 
@@ -376,6 +393,7 @@ export class Purchases {
       finalFlags,
       context,
       trace_id,
+      checkoutRenderer,
     );
   }
 
@@ -440,11 +458,13 @@ export class Purchases {
     flags: FlagsConfig = defaultFlagsConfig,
     context?: PurchasesContext,
     trace_id?: string,
+    checkoutRenderer?: CheckoutRenderer,
   ) {
     this._API_KEY = apiKey;
     this._appUserId = appUserId;
     this._flags = { ...defaultFlagsConfig, ...flags };
     this._context = context;
+    this._checkoutRenderer = checkoutRenderer;
     if (RC_ENDPOINT === undefined) {
       Logger.errorLog(
         "Project was build without some of the environment variables set",
@@ -785,6 +805,13 @@ export class Purchases {
           },
           onRestorePurchasesClicked: onRestorePurchasesClicked,
           onPurchaseClicked: (selectedPackageId: string) => {
+            if (paywallParams.onPurchaseClicked) {
+              const selectedPkg = offering.availablePackages.find(
+                (p) => p.identifier === selectedPackageId,
+              );
+              if (selectedPkg) paywallParams.onPurchaseClicked(selectedPkg);
+              return;
+            }
             startPurchaseFlow(selectedPackageId)
               .then(onSuccess)
               .catch(onError("Error performing purchase"));
@@ -1162,6 +1189,7 @@ export class Purchases {
     const metadata = { ...utmParamsMetadata, ...(params.metadata || {}) };
 
     let component: ReturnType<typeof mount> | null = null;
+    let customUnmount: (() => void) | null = null;
 
     const finalBrandingInfo: BrandingInfoResponse | null = this._brandingInfo;
 
@@ -1178,7 +1206,9 @@ export class Purchases {
       }
 
       const unmountPurchaseUi = () => {
-        if (component) {
+        if (customUnmount) {
+          customUnmount();
+        } else if (component) {
           unmount(component);
         }
         certainHTMLTarget.innerHTML = "";
@@ -1205,10 +1235,11 @@ export class Purchases {
         unmountPurchaseUi,
       );
 
-      component = mount(StripeCheckoutPurchasesUi, {
-        target: certainHTMLTarget,
-        props: {
-          isInElement: isInElement,
+      if (this._checkoutRenderer) {
+        customUnmount = this._checkoutRenderer({
+          kind: "stripe-checkout",
+          target: certainHTMLTarget,
+          isInElement,
           appUserId,
           rcPackage,
           purchaseOption: purchaseOptionToUse,
@@ -1222,12 +1253,35 @@ export class Purchases {
           brandingInfo: this._brandingInfo,
           purchaseOperationHelper: this.purchaseOperationHelper,
           selectedLocale: localeToBeUsed,
-          metadata: metadata,
+          metadata,
           defaultLocale,
-          customTranslations: params.labelsOverride,
           skipSuccessPage,
-        },
-      });
+        });
+      } else {
+        component = mount(StripeCheckoutPurchasesUi, {
+          target: certainHTMLTarget,
+          props: {
+            isInElement: isInElement,
+            appUserId,
+            rcPackage,
+            purchaseOption: purchaseOptionToUse,
+            customerEmail,
+            workflowPurchaseContext,
+            paywallId,
+            onFinished,
+            onClose,
+            onError,
+            eventsTracker: this.eventsTracker,
+            brandingInfo: this._brandingInfo,
+            purchaseOperationHelper: this.purchaseOperationHelper,
+            selectedLocale: localeToBeUsed,
+            metadata: metadata,
+            defaultLocale,
+            customTranslations: params.labelsOverride,
+            skipSuccessPage,
+          },
+        });
+      }
     });
   }
 
@@ -1272,6 +1326,7 @@ export class Purchases {
     const metadata = { ...utmParamsMetadata, ...(params.metadata || {}) };
 
     let component: ReturnType<typeof mount> | null = null;
+    let customUnmount: (() => void) | null = null;
 
     const finalBrandingInfo: BrandingInfoResponse | null = this._brandingInfo;
 
@@ -1288,7 +1343,9 @@ export class Purchases {
       }
 
       const unmountPurchaseUi = () => {
-        if (component) {
+        if (customUnmount) {
+          customUnmount();
+        } else if (component) {
           unmount(component);
         }
         certainHTMLTarget.innerHTML = "";
@@ -1315,10 +1372,11 @@ export class Purchases {
         unmountPurchaseUi,
       );
 
-      component = mount(PurchasesUi, {
-        target: certainHTMLTarget,
-        props: {
-          isInElement: isInElement,
+      if (this._checkoutRenderer) {
+        customUnmount = this._checkoutRenderer({
+          kind: "web-billing",
+          target: certainHTMLTarget,
+          isInElement,
           appUserId,
           rcPackage,
           purchaseOption: purchaseOptionToUse,
@@ -1328,18 +1386,42 @@ export class Purchases {
           onFinished,
           onClose,
           onError,
-          purchases: this,
           eventsTracker: this.eventsTracker,
           brandingInfo: this._brandingInfo,
           purchaseOperationHelper: this.purchaseOperationHelper,
           selectedLocale: localeToBeUsed,
-          metadata: metadata,
+          metadata,
           defaultLocale,
-          customTranslations: params.labelsOverride,
           termsAndConditionsUrl: params.termsAndConditionsUrl,
           skipSuccessPage,
-        },
-      });
+        });
+      } else {
+        component = mount(PurchasesUi, {
+          target: certainHTMLTarget,
+          props: {
+            isInElement: isInElement,
+            appUserId,
+            rcPackage,
+            purchaseOption: purchaseOptionToUse,
+            customerEmail,
+            workflowPurchaseContext,
+            paywallId: params.paywallId,
+            onFinished,
+            onClose,
+            onError,
+            purchases: this,
+            eventsTracker: this.eventsTracker,
+            brandingInfo: this._brandingInfo,
+            purchaseOperationHelper: this.purchaseOperationHelper,
+            selectedLocale: localeToBeUsed,
+            metadata: metadata,
+            defaultLocale,
+            customTranslations: params.labelsOverride,
+            termsAndConditionsUrl: params.termsAndConditionsUrl,
+            skipSuccessPage,
+          },
+        });
+      }
     });
   }
 
@@ -1392,6 +1474,7 @@ export class Purchases {
     const paddleService = new PaddleService(this.backend, this.eventsTracker);
 
     let component: ReturnType<typeof mount> | null = null;
+    let customUnmount: (() => void) | null = null;
     const isInElement = htmlTarget !== undefined;
 
     return new Promise((resolve, reject) => {
@@ -1401,7 +1484,9 @@ export class Purchases {
       }
 
       const unmountPaddlePurchaseUi = () => {
-        if (component) {
+        if (customUnmount) {
+          customUnmount();
+        } else if (component) {
           unmount(component);
         }
         certainHTMLTarget.innerHTML = "";
@@ -1425,7 +1510,27 @@ export class Purchases {
       // errors on PaddlePurchaseUi's error page instead of unmounting the UI.
       const onError = this.createCheckoutOnErrorHandler(reject);
 
-      if (!component) {
+      if (this._checkoutRenderer) {
+        customUnmount = this._checkoutRenderer({
+          kind: "paddle",
+          target: certainHTMLTarget,
+          isInElement,
+          appUserId,
+          rcPackage,
+          purchaseOption: purchaseOptionToUse,
+          customerEmail,
+          metadata,
+          brandingInfo: this._brandingInfo,
+          purchaseOperationHelper: this.purchaseOperationHelper,
+          eventsTracker: this.eventsTracker,
+          selectedLocale: selectedLocale || defaultLocale,
+          defaultLocale,
+          onFinished,
+          onError,
+          onClose,
+          skipSuccessPage,
+        });
+      } else if (!component) {
         component = mount(PaddlePurchasesUi, {
           target: certainHTMLTarget,
           props: {
