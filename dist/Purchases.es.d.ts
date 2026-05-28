@@ -1424,6 +1424,19 @@ export declare interface PresentPaywallParams {
    */
   readonly onPurchaseClicked?: (rcPackage: Package) => void;
   /**
+   * Called when the user selects a different package in the paywall (before
+   * clicking the purchase CTA). Useful for keeping a pre-mounted checkout
+   * in sync with the highlighted plan.
+   *
+   * Fires once with the initial default package when the paywall mounts,
+   * then again on each selection change. Wired via the same reactive Svelte
+   * action that keeps the Apple Pay / Google Pay wallet button in sync, so
+   * it requires the paywall layout to include a wallet button slot. RC's
+   * paywall builder requires at least one button to save the paywall, so
+   * this is satisfied for any production paywall configuration.
+   */
+  readonly onSelectedPackageChanged?: (rcPackage: Package) => void;
+  /**
    * Custom variables to pass to the paywall at runtime, overriding defaults set
    * in the RevenueCat dashboard.
    *

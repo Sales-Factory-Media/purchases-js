@@ -1,34 +1,34 @@
-(function (re, me) {
+(function (te, me) {
   typeof exports == "object" && typeof module < "u"
     ? me(exports)
     : typeof define == "function" && define.amd
       ? define(["exports"], me)
-      : ((re = typeof globalThis < "u" ? globalThis : re || self),
-        me((re.Purchases = {})));
-})(this, function (re) {
+      : ((te = typeof globalThis < "u" ? globalThis : te || self),
+        me((te.Purchases = {})));
+})(this, function (te) {
   "use strict";
   var o0 = Object.create;
   var Cl = Object.defineProperty;
   var i0 = Object.getOwnPropertyDescriptor;
-  var $p = (re, me) => ((me = Symbol[re]) ? me : Symbol.for("Symbol." + re)),
-    ja = (re) => {
-      throw TypeError(re);
+  var $p = (te, me) => ((me = Symbol[te]) ? me : Symbol.for("Symbol." + te)),
+    ja = (te) => {
+      throw TypeError(te);
     };
-  var Zp = (re, me, je) =>
-    me in re
-      ? Cl(re, me, {
+  var Zp = (te, me, je) =>
+    me in te
+      ? Cl(te, me, {
           enumerable: !0,
           configurable: !0,
           writable: !0,
           value: je,
         })
-      : (re[me] = je);
-  var Xp = (re, me) => Cl(re, "name", { value: me, configurable: !0 });
-  var Jp = (re) => [
+      : (te[me] = je);
+  var Xp = (te, me) => Cl(te, "name", { value: me, configurable: !0 });
+  var Jp = (te) => [
       ,
       ,
       ,
-      o0((re == null ? void 0 : re[$p("metadata")]) ?? null),
+      o0((te == null ? void 0 : te[$p("metadata")]) ?? null),
     ],
     Qp = [
       "class",
@@ -41,22 +41,22 @@
       "get",
       "set",
     ],
-    Co = (re) =>
-      re !== void 0 && typeof re != "function" ? ja("Function expected") : re,
-    s0 = (re, me, je, Wr, tr) => ({
-      kind: Qp[re],
+    Co = (te) =>
+      te !== void 0 && typeof te != "function" ? ja("Function expected") : te,
+    s0 = (te, me, je, Wr, tr) => ({
+      kind: Qp[te],
       name: me,
       metadata: Wr,
       addInitializer: (kr) =>
         je._ ? ja("Already initialized") : tr.push(Co(kr || null)),
     }),
-    Dl = (re, me) => Zp(me, $p("metadata"), re[3]),
-    e_ = (re, me, je, Wr) => {
-      for (var tr = 0, kr = re[me >> 1], wt = kr && kr.length; tr < wt; tr++)
+    Dl = (te, me) => Zp(me, $p("metadata"), te[3]),
+    e_ = (te, me, je, Wr) => {
+      for (var tr = 0, kr = te[me >> 1], wt = kr && kr.length; tr < wt; tr++)
         me & 1 ? kr[tr].call(je) : (Wr = kr[tr].call(je, Wr));
       return Wr;
     },
-    Al = (re, me, je, Wr, tr, kr) => {
+    Al = (te, me, je, Wr, tr, kr) => {
       var wt,
         Nr,
         Do,
@@ -65,10 +65,10 @@
         We = me & 7,
         La = !!(me & 8),
         at = !!(me & 16),
-        Ba = We > 3 ? re.length + 1 : We ? (La ? 1 : 2) : 0,
+        Ba = We > 3 ? te.length + 1 : We ? (La ? 1 : 2) : 0,
         Ua = Qp[We + 5],
-        Ao = We > 3 && (re[Ba - 1] = []),
-        lr = re[Ba] || (re[Ba] = []),
+        Ao = We > 3 && (te[Ba - 1] = []),
+        lr = te[Ba] || (te[Ba] = []),
         Yr =
           We &&
           (!at && !La && (tr = tr.prototype),
@@ -91,7 +91,7 @@
         ? at && We < 4 && Xp(kr, (We > 2 ? "set " : We > 1 ? "get " : "") + je)
         : Xp(tr, je);
       for (var Ra = Wr.length - 1; Ra >= 0; Ra--)
-        (An = s0(We, je, (Do = {}), re[3], lr)),
+        (An = s0(We, je, (Do = {}), te[3], lr)),
           We &&
             ((An.static = La),
             (An.private = at),
@@ -133,30 +133,30 @@
                 Co((wt = Nr.set)) && (Yr.set = wt),
                 Co((wt = Nr.init)) && Ao.unshift(wt));
       return (
-        We || Dl(re, tr), Yr && Cl(tr, je, Yr), at ? (We ^ 4 ? kr : Yr) : tr
+        We || Dl(te, tr), Yr && Cl(tr, je, Yr), at ? (We ^ 4 ? kr : Yr) : tr
       );
     },
-    V = (re, me, je) => Zp(re, typeof me != "symbol" ? me + "" : me, je),
-    ql = (re, me, je) => me.has(re) || ja("Cannot " + je),
-    l0 = (re, me) =>
+    H = (te, me, je) => Zp(te, typeof me != "symbol" ? me + "" : me, je),
+    ql = (te, me, je) => me.has(te) || ja("Cannot " + je),
+    l0 = (te, me) =>
       Object(me) !== me
         ? ja('Cannot use the "in" operator on this value')
-        : re.has(me),
-    L = (re, me, je) => (
-      ql(re, me, "read from private field"), je ? je.call(re) : me.get(re)
+        : te.has(me),
+    L = (te, me, je) => (
+      ql(te, me, "read from private field"), je ? je.call(te) : me.get(te)
     ),
-    Ce = (re, me, je) =>
-      me.has(re)
+    Ce = (te, me, je) =>
+      me.has(te)
         ? ja("Cannot add the same private member more than once")
         : me instanceof WeakSet
-          ? me.add(re)
-          : me.set(re, je),
-    Te = (re, me, je, Wr) => (
-      ql(re, me, "write to private field"),
-      Wr ? Wr.call(re, je) : me.set(re, je),
+          ? me.add(te)
+          : me.set(te, je),
+    Te = (te, me, je, Wr) => (
+      ql(te, me, "write to private field"),
+      Wr ? Wr.call(te, je) : me.set(te, je),
       je
     ),
-    yr = (re, me, je) => (ql(re, me, "access private method"), je);
+    yr = (te, me, je) => (ql(te, me, "access private method"), je);
   var Yp,
     Ta,
     Ca,
@@ -303,8 +303,8 @@
     oa = new (class extends Error {
       constructor() {
         super(...arguments);
-        V(this, "name", "StaleReactionError");
-        V(
+        H(this, "name", "StaleReactionError");
+        H(
           this,
           "message",
           "The reaction that called `getAbortSignal()` was re-run or destroyed",
@@ -378,7 +378,7 @@
   function nr(e, r) {
     return Gl().set(e, r), r;
   }
-  function te(e, r = !1, t) {
+  function ne(e, r = !1, t) {
     Ye = {
       p: Ye,
       i: !1,
@@ -389,7 +389,7 @@
       l: ia && !r ? { s: null, u: null, $: [] } : null,
     };
   }
-  function ne(e) {
+  function ae(e) {
     var r = Ye,
       t = r.e;
     if (t !== null) {
@@ -474,9 +474,9 @@
   const xi = class xi {
     constructor() {
       Ce(this, dt);
-      V(this, "committed", !1);
-      V(this, "current", new Map());
-      V(this, "previous", new Map());
+      H(this, "committed", !1);
+      H(this, "current", new Map());
+      H(this, "previous", new Map());
       Ce(this, Ta, new Set());
       Ce(this, Ca, new Set());
       Ce(this, Xn, 0);
@@ -484,8 +484,8 @@
       Ce(this, wo, null);
       Ce(this, Da, new Set());
       Ce(this, Aa, new Set());
-      V(this, "skipped_effects", new Set());
-      V(this, "is_fork", !1);
+      H(this, "skipped_effects", new Set());
+      H(this, "is_fork", !1);
     }
     is_deferred() {
       return this.is_fork || L(this, $n) > 0;
@@ -767,8 +767,8 @@
   class C_ {
     constructor(r, t, n) {
       Ce(this, br);
-      V(this, "parent");
-      V(this, "is_pending", !1);
+      H(this, "parent");
+      H(this, "is_pending", !1);
       Ce(this, pt);
       Ce(this, Tl, null);
       Ce(this, Ht);
@@ -1208,7 +1208,7 @@
     var t = { f: 0, v: e, reactions: null, equals: Wl, rv: 0, wv: 0 };
     return t;
   }
-  function Z(e, r) {
+  function J(e, r) {
     const t = zn(e);
     return xc(t), t;
   }
@@ -1292,7 +1292,7 @@
     if (r !== o_ && r !== i_) return e;
     var t = new Map(),
       n = qo(e),
-      a = Z(0),
+      a = J(0),
       o = Nn,
       s = (l) => {
         if (Nn === o) return l();
@@ -1303,7 +1303,7 @@
         return Br(c), Sc(u), d;
       };
     return (
-      n && t.set("length", Z(e.length)),
+      n && t.set("length", J(e.length)),
       new Proxy(e, {
         defineProperty(l, c, u) {
           (!("value" in u) ||
@@ -1315,7 +1315,7 @@
           return (
             d === void 0
               ? (d = s(() => {
-                  var p = Z(u.value);
+                  var p = J(u.value);
                   return t.set(c, p), p;
                 }))
               : N(d, u.value, !0),
@@ -1326,7 +1326,7 @@
           var u = t.get(c);
           if (u === void 0) {
             if (c in l) {
-              const d = s(() => Z(lr));
+              const d = s(() => J(lr));
               t.set(c, d), Ga(a);
             }
           } else N(u, lr), Ga(a);
@@ -1342,7 +1342,7 @@
               (!p || ((g = cn(l, c)) != null && g.writable)) &&
               ((d = s(() => {
                 var f = rr(p ? l[c] : lr),
-                  P = Z(f);
+                  P = J(f);
                 return P;
               })),
               t.set(c, d)),
@@ -1383,7 +1383,7 @@
             u === void 0 &&
               ((u = s(() => {
                 var g = d ? rr(l[c]) : lr,
-                  f = Z(g);
+                  f = J(g);
                 return f;
               })),
               t.set(c, u));
@@ -1401,11 +1401,11 @@
               var f = t.get(g + "");
               f !== void 0
                 ? N(f, lr)
-                : g in l && ((f = s(() => Z(lr))), t.set(g + "", f));
+                : g in l && ((f = s(() => J(lr))), t.set(g + "", f));
             }
           if (p === void 0)
             (!_ || ((k = cn(l, c)) != null && k.writable)) &&
-              ((p = s(() => Z(void 0))), N(p, rr(u)), t.set(c, p));
+              ((p = s(() => J(void 0))), N(p, rr(u)), t.set(c, p));
           else {
             _ = p.v !== lr;
             var P = s(() => rr(u));
@@ -1476,13 +1476,13 @@
   function z(e, r) {
     return Xr(e);
   }
-  function Q(e, r = !1) {
+  function ee(e, r = !1) {
     {
       var t = Xr(e);
       return t instanceof Comment && t.data === "" ? Ka(t) : t;
     }
   }
-  function H(e, r = 1, t = !1) {
+  function W(e, r = 1, t = !1) {
     let n = e;
     for (; r--; ) n = Ka(n);
     return n;
@@ -1630,7 +1630,7 @@
   function $a(e, r = 0) {
     return mt(Va | r, e, !0);
   }
-  function R(e, r = [], t = [], n = []) {
+  function V(e, r = [], t = [], n = []) {
     tc(n, r, t, (a) => {
       mt(Va, () => e(...a.map(i)), !0);
     });
@@ -2300,7 +2300,7 @@
         return (
           rc(p, { pending: () => {} }, (_) => {
             if (o) {
-              te({});
+              ne({});
               var g = Ye;
               g.c = o;
             }
@@ -2308,7 +2308,7 @@
               (Ro = s),
               (u = e(_, n) || {}),
               (Ro = !0),
-              o && ne();
+              o && ae();
           }),
           () => {
             var f;
@@ -2333,7 +2333,7 @@
   }
   class Ho {
     constructor(r, t = !0) {
-      V(this, "anchor");
+      H(this, "anchor");
       Ce(this, vt, new Map());
       Ce(this, Gt, new Map());
       Ce(this, tt, new Map());
@@ -2437,7 +2437,7 @@
     var r = e.l;
     return r.u ?? (r.u = { a: [], b: [], m: [] });
   }
-  function W(e, r, t = !1) {
+  function Y(e, r, t = !1) {
     var n = new Ho(e),
       a = t ? Et : 0;
     function o(s, l) {
@@ -2577,7 +2577,7 @@
             (p ?? (p = new Set())).add(b));
     for (m = 0; m < s; m += 1) {
       if (((f = r[m]), (P = a(f, m)), (b = l.get(P).e), e.outrogroups !== null))
-        for (const G of e.outrogroups) G.pending.delete(b), G.done.delete(b);
+        for (const K of e.outrogroups) K.pending.delete(b), K.done.delete(b);
       if ((b.f & Zt) !== 0)
         if (((b.f ^= Zt), b === c)) eo(b, null, t);
         else {
@@ -2635,9 +2635,9 @@
       (b.f & Zt) === 0 && _.push(b), (d = b), (c = b.next);
     }
     if (e.outrogroups !== null) {
-      for (const G of e.outrogroups)
-        G.pending.size === 0 &&
-          (Qi(Fo(G.done)), (j = e.outrogroups) == null || j.delete(G));
+      for (const K of e.outrogroups)
+        K.pending.size === 0 &&
+          (Qi(Fo(K.done)), (j = e.outrogroups) == null || j.delete(K));
       e.outrogroups.size === 0 && (e.outrogroups = null);
     }
     if (c !== null || u !== void 0) {
@@ -2660,10 +2660,10 @@
     }
     o &&
       dn(() => {
-        var G, Y;
+        var K, R;
         if (p !== void 0)
           for (b of p)
-            (Y = (G = b.nodes) == null ? void 0 : G.a) == null || Y.apply();
+            (R = (K = b.nodes) == null ? void 0 : K.a) == null || R.apply();
       });
   }
   function ig(e, r, t, n, a, o, s, l) {
@@ -2703,7 +2703,7 @@
   function mn(e, r, t = !1, n = !1, a = !1) {
     var o = e,
       s = "";
-    R(() => {
+    V(() => {
       var l = Le;
       if (
         s !== (s = r() ?? "") &&
@@ -3388,7 +3388,7 @@
         )
       );
     }),
-    V(Ti, "entries", new WeakMap());
+    H(Ti, "entries", new WeakMap());
   let Yo = Ti;
   var bg = new Yo({ box: "content-box" }),
     kg = new Yo({ box: "border-box" });
@@ -3549,7 +3549,7 @@
   }
   let Ko = !1,
     ls = Symbol();
-  function pe(e, r, t) {
+  function ge(e, r, t) {
     const n =
       t[r] ?? (t[r] = { store: null, source: Kr(void 0), unsubscribe: Ne });
     if (n.store !== e && !(ls in t))
@@ -3657,7 +3657,7 @@
   function Ke(...e) {
     return new Proxy({ props: e }, Eg);
   }
-  function X(e, r, t, n) {
+  function $(e, r, t, n) {
     var k;
     var a = !ia || (t & Do) !== 0,
       o = (t & Na) !== 0,
@@ -3872,17 +3872,17 @@
     }
     static convertPurchaseFlowErrorCodeToErrorCode(r) {
       switch (r) {
-        case ee.ErrorSettingUpPurchase:
+        case re.ErrorSettingUpPurchase:
           return 2;
-        case ee.ErrorChargingPayment:
+        case re.ErrorChargingPayment:
           return 20;
-        case ee.NetworkError:
+        case re.NetworkError:
           return 10;
-        case ee.MissingEmailError:
+        case re.MissingEmailError:
           return 4;
-        case ee.AlreadyPurchasedError:
+        case re.AlreadyPurchasedError:
           return 6;
-        case ee.InvalidPaddleAPIKeyError:
+        case re.InvalidPaddleAPIKeyError:
           return 11;
         default:
           return 0;
@@ -3950,7 +3950,7 @@
   class Be extends Error {
     constructor(t, n, a, o) {
       super(n);
-      V(
+      H(
         this,
         "toString",
         () =>
@@ -3999,7 +3999,7 @@
       (e[(e.Verbose = 5)] = "Verbose"),
       e
     ))(Ur || {});
-  class ae {
+  class oe {
     static setLogLevel(r) {
       this.logLevel = r;
     }
@@ -4048,7 +4048,7 @@
       this.log(r, Ur.Verbose);
     }
   }
-  V(ae, "logLevel", Ur.Silent), V(ae, "logHandler", null);
+  H(oe, "logLevel", Ur.Silent), H(oe, "logHandler", null);
   function Qc(e) {
     var r;
     return e.operation.redemption_info
@@ -4064,7 +4064,7 @@
     if (e == null) {
       r(
         new ie(
-          ee.UnknownError,
+          re.UnknownError,
           "Got an error status but error field is empty.",
         ),
       );
@@ -4072,26 +4072,26 @@
     }
     switch (e.code) {
       case ka.SetupIntentCreationFailed:
-        r(new ie(ee.ErrorSettingUpPurchase, "Setup intent creation failed"));
+        r(new ie(re.ErrorSettingUpPurchase, "Setup intent creation failed"));
         return;
       case ka.PaymentMethodCreationFailed:
-        r(new ie(ee.ErrorSettingUpPurchase, "Payment method creation failed"));
+        r(new ie(re.ErrorSettingUpPurchase, "Payment method creation failed"));
         return;
       case ka.PaymentChargeFailed:
-        r(new ie(ee.ErrorChargingPayment, "Payment charge failed"));
+        r(new ie(re.ErrorChargingPayment, "Payment charge failed"));
         return;
       case ka.SetupIntentCompletionFailed:
-        r(new ie(ee.ErrorSettingUpPurchase, "Setup intent completion failed"));
+        r(new ie(re.ErrorSettingUpPurchase, "Setup intent completion failed"));
         return;
       case ka.AlreadyPurchased:
-        r(new ie(ee.AlreadyPurchasedError, "Purchased was already completed"));
+        r(new ie(re.AlreadyPurchasedError, "Purchased was already completed"));
         return;
       default:
-        r(new ie(ee.UnknownError, "Unknown error code received"));
+        r(new ie(re.UnknownError, "Unknown error code received"));
         return;
     }
   }
-  var ee = ((e) => (
+  var re = ((e) => (
     (e[(e.ErrorSettingUpPurchase = 0)] = "ErrorSettingUpPurchase"),
     (e[(e.ErrorChargingPayment = 1)] = "ErrorChargingPayment"),
     (e[(e.UnknownError = 2)] = "UnknownError"),
@@ -4105,7 +4105,7 @@
       "StripeMissingRequiredPermission"),
     (e[(e.InvalidPaddleAPIKeyError = 9)] = "InvalidPaddleAPIKeyError"),
     e
-  ))(ee || {});
+  ))(re || {});
   class ie extends Error {
     constructor(r, t, n, a, o, s) {
       super(t),
@@ -4158,11 +4158,11 @@
   }
   class Sg {
     constructor(r, t, n = 10) {
-      V(this, "operationSessionId", null);
-      V(this, "backend");
-      V(this, "eventsTracker");
-      V(this, "maxNumberAttempts");
-      V(this, "waitMSBetweenAttempts", 1e3);
+      H(this, "operationSessionId", null);
+      H(this, "backend");
+      H(this, "eventsTracker");
+      H(this, "maxNumberAttempts");
+      H(this, "waitMSBetweenAttempts", 1e3);
       (this.backend = r),
         (this.eventsTracker = t),
         (this.maxNumberAttempts = n);
@@ -4174,7 +4174,7 @@
         if (n instanceof Be) throw ie.fromPurchasesError(n, 0);
         {
           const a = "Unknown error preparing purchase: " + String(n);
-          throw (ae.errorLog(a), new ie(2, a));
+          throw (oe.errorLog(a), new ie(2, a));
         }
       }
     }
@@ -4209,7 +4209,7 @@
         if (d instanceof Be) throw ie.fromPurchasesError(d, 0);
         {
           const p = "Unknown error starting purchase: " + String(d);
-          throw (ae.errorLog(p), new ie(2, p));
+          throw (oe.errorLog(p), new ie(2, p));
         }
       }
     }
@@ -4222,7 +4222,7 @@
         if (o instanceof Be) throw ie.fromPurchasesError(o, 0);
         {
           const s = "Unknown error calculating tax: " + String(o);
-          throw (ae.errorLog(s), new ie(2, s));
+          throw (oe.errorLog(s), new ie(2, s));
         }
       }
     }
@@ -4235,7 +4235,7 @@
         if (a instanceof Be) throw ie.fromPurchasesError(a, 0);
         {
           const o = "Unknown error starting purchase: " + String(a);
-          throw (ae.errorLog(o), new ie(2, o));
+          throw (oe.errorLog(o), new ie(2, o));
         }
       }
     }
@@ -8884,7 +8884,7 @@
       "pricing_table.discount": "Giảm giá",
       "pricing_table.subtotal": "Tổng cộng",
     };
-  var J = ((e) => (
+  var Q = ((e) => (
     (e.PeriodsWeek = "periods.week"),
     (e.PeriodsMonth = "periods.month"),
     (e.PeriodsYear = "periods.year"),
@@ -9021,7 +9021,7 @@
     (e.PriceUpdateTrialMessage = "price_update.trial_message"),
     (e.ApplePayFreeTrial = "apple_pay.free_trial"),
     e
-  ))(J || {});
+  ))(Q || {});
   const sf = {
     en: Ig,
     es: Tg,
@@ -9067,7 +9067,7 @@
   function cs(e) {
     const r = e.match(/^PT?([0-9]+)([MDYW])$/);
     if (!r || r.length < 3)
-      return ae.errorLog(`Invalid ISO 8601 duration format: ${e}`), null;
+      return oe.errorLog(`Invalid ISO 8601 duration format: ${e}`), null;
     const t = parseInt(r[1]);
     switch (r[2]) {
       case "Y":
@@ -9079,7 +9079,7 @@
       case "D":
         return { number: t, unit: "day" };
       default:
-        return ae.errorLog(`Invalid ISO 8601 unit duration format: ${e}`), null;
+        return oe.errorLog(`Invalid ISO 8601 unit duration format: ${e}`), null;
     }
   }
   function Xo(e, r, t) {
@@ -9173,7 +9173,7 @@
     tu = { useMultipleWords: !1 };
   class yn {
     constructor(r = {}, t = Dr, n = Dr) {
-      V(this, "locales", {});
+      H(this, "locales", {});
       (this.selectedLocale = t), (this.defaultLocale = n);
       const a = {};
       Object.entries(sf).forEach(([o, s]) => {
@@ -9199,14 +9199,14 @@
       try {
         return hn(r, t, this.bcp47Locale, n);
       } catch {
-        ae.errorLog(
+        oe.errorLog(
           `Failed to create a price formatter for locale: ${this.bcp47Locale}`,
         );
       }
       try {
         return hn(r, t, this.fallbackBcp47Locale, n);
       } catch {
-        ae.errorLog(
+        oe.errorLog(
           `Failed to create a price formatter for locale: ${this.fallbackBcp47Locale}`,
         );
       }
@@ -9491,9 +9491,9 @@
         : (t ?? !0);
     };
   function kf(e, r) {
-    te(r, !0);
-    const t = () => pe(l, "$selectedState", a),
-      n = () => pe(g, "$inputSatisfied", a),
+    ne(r, !0);
+    const t = () => ge(l, "$selectedState", a),
+      n = () => ge(g, "$inputSatisfied", a),
       [a, o] = Fe(),
       s = dr(r, ["$$slots", "$$events", "$$legacy"]),
       l = Jr(),
@@ -9535,7 +9535,7 @@
           : void 0,
       );
     var y = ve(),
-      k = Q(y);
+      k = ee(y);
     {
       var v = (w) => {
         {
@@ -9554,11 +9554,11 @@
           );
         }
       };
-      W(k, (w) => {
+      Y(k, (w) => {
         i(b) && w(v);
       });
     }
-    I(e, y), ne(), o();
+    I(e, y), ae(), o();
   }
   const _u = 1e3,
     ds = "light",
@@ -9998,10 +9998,10 @@
     code: "input.svelte-1jt8aoh::placeholder {color:var(--placeholder-color);background:var(--placeholder-background);background-clip:var(--placeholder-background-clip);-webkit-background-clip:var(--placeholder-webkit-background-clip);text-align:var(--placeholder-text-align);font-weight:var(--placeholder-font-weight);font-size:var(--placeholder-font-size);font-family:var(--placeholder-font-family);}",
   };
   function Yf(e, r) {
-    te(r, !0), le(e, Wf);
-    const t = () => pe(u, "$hoverState", o),
-      n = () => pe(c, "$selectedState", o),
-      a = () => pe(oe, "$variables", o),
+    ne(r, !0), le(e, Wf);
+    const t = () => ge(u, "$hoverState", o),
+      n = () => ge(c, "$selectedState", o),
+      a = () => ge(Z, "$variables", o),
       [o, s] = Fe(),
       l = dr(r, ["$$slots", "$$events", "$$legacy"]);
     console.log("Hello");
@@ -10032,13 +10032,13 @@
       q = h(() => i(d).background_color),
       F = et(),
       O = h(F),
-      { uiConfig: G, onInputChanged: Y } = an(),
-      $ = h(() => {
+      { uiConfig: K, onInputChanged: R } = an(),
+      G = h(() => {
         var ze, Xe;
-        const de = G.app.fonts[i(S) ?? ""],
+        const de = K.app.fonts[i(S) ?? ""],
           Pe = (ze = de == null ? void 0 : de.web) == null ? void 0 : ze.family,
-          xe = G.app.fonts[i(C) ?? ""],
-          ge = (Xe = xe == null ? void 0 : xe.web) == null ? void 0 : Xe.family,
+          xe = K.app.fonts[i(C) ?? ""],
+          fe = (Xe = xe == null ? void 0 : xe.web) == null ? void 0 : Xe.family,
           Ee = gs(i(O), i(U));
         return Ge({
           display: r.visible === !1 ? "none" : "flex",
@@ -10064,13 +10064,13 @@
           "--placeholder-font-weight": i(M) ?? xa.regular,
           "--placeholder-font-size": `${i(D)}px`,
           "--placeholder-font-family": _s(i(C) ?? "")
-            ? so(ge ?? "")
+            ? so(fe ?? "")
             : "sans-serif",
         });
       }),
-      oe = io(),
-      { getLocalizedString: _e } = yu(),
-      fe = h(() => Cu(_e(i(p)), a())),
+      Z = io(),
+      { getLocalizedString: pe } = yu(),
+      _e = h(() => Cu(pe(i(p)), a())),
       De = h(() => {
         switch (r.keyboard_type) {
           case "decimal":
@@ -10086,17 +10086,17 @@
       });
     var ce = Hf();
     (ce.__input = (de) =>
-      Y == null ? void 0 : Y(i(f), de.currentTarget.value)),
-      R(() => {
+      R == null ? void 0 : R(i(f), de.currentTarget.value)),
+      V(() => {
         se(ce, "type", i(De)),
-          se(ce, "placeholder", i(fe)),
+          se(ce, "placeholder", i(_e)),
           (ce.required = i(P)),
           se(ce, "inputmode", i(_)),
           se(ce, "autocapitalize", i(g)),
-          we(ce, i($));
+          we(ce, i(G));
       }),
       I(e, ce),
-      ne(),
+      ae(),
       s();
   }
   fa(["input"]);
@@ -10146,7 +10146,7 @@
     return Re(Du);
   }
   function Kf(e, r) {
-    te(r, !0);
+    ne(r, !0);
     const t = dr(r, ["$$slots", "$$events", "$$legacy"]),
       {
         stack: n,
@@ -10169,7 +10169,7 @@
         return n;
       },
     }),
-      ne();
+      ae();
   }
   var Xf = B('<div class="option-wrapper svelte-h2jvn5"><!></div>');
   const $f = {
@@ -10177,8 +10177,8 @@
     code: ".option-wrapper.svelte-h2jvn5 {display:contents;}",
   };
   function Zf(e, r) {
-    te(r, !0), le(e, $f);
-    const t = () => pe(p, "$isDisabled", n),
+    ne(r, !0), le(e, $f);
+    const t = () => ge(p, "$isDisabled", n),
       [n, a] = Fe(),
       o = dr(r, ["$$slots", "$$events", "$$legacy"]),
       { stack: s, option_id: l } = o,
@@ -10214,11 +10214,11 @@
       Zr("mouseenter", m, g),
       Zr("mouseleave", m, f),
       I(e, m),
-      ne(),
+      ae(),
       a();
   }
   function Jf(e, r) {
-    te(r, !0);
+    ne(r, !0);
     const t = dr(r, ["$$slots", "$$events", "$$legacy"]),
       {
         stack: n,
@@ -10241,7 +10241,7 @@
         return n;
       },
     }),
-      ne();
+      ae();
   }
   function Qf(e) {
     return e &&
@@ -11529,27 +11529,27 @@ Make sure your charset is UTF-8`,
         q = Math.floor(C / M),
         F = q + 1,
         O = U - q,
-        G = new c(O);
-      let Y = 0;
-      const $ = new Array(M),
-        oe = new Array(M);
-      let _e = 0;
-      const fe = new Uint8Array(S.buffer);
+        K = new c(O);
+      let R = 0;
+      const G = new Array(M),
+        Z = new Array(M);
+      let pe = 0;
+      const _e = new Uint8Array(S.buffer);
       for (let xe = 0; xe < M; xe++) {
-        const ge = xe < j ? q : F;
-        ($[xe] = fe.slice(Y, Y + ge)),
-          (oe[xe] = G.encode($[xe])),
-          (Y += ge),
-          (_e = Math.max(_e, ge));
+        const fe = xe < j ? q : F;
+        (G[xe] = _e.slice(R, R + fe)),
+          (Z[xe] = K.encode(G[xe])),
+          (R += fe),
+          (pe = Math.max(pe, fe));
       }
       const De = new Uint8Array(E);
       let ce = 0,
         de,
         Pe;
-      for (de = 0; de < _e; de++)
-        for (Pe = 0; Pe < M; Pe++) de < $[Pe].length && (De[ce++] = $[Pe][de]);
+      for (de = 0; de < pe; de++)
+        for (Pe = 0; Pe < M; Pe++) de < G[Pe].length && (De[ce++] = G[Pe][de]);
       for (de = 0; de < O; de++)
-        for (Pe = 0; Pe < M; Pe++) De[ce++] = oe[Pe][de];
+        for (Pe = 0; Pe < M; Pe++) De[ce++] = Z[Pe][de];
       return De;
     }
     function w(S, x, T, E) {
@@ -11895,17 +11895,17 @@ Minimum version required to store current data is: ` +
     code: ".qr-wrapper.svelte-17abt6h {display:flex;justify-content:center;align-items:center;align-self:center;width:fit-content;margin:0 auto;background-color:#ffffff;border-radius:8px;padding:16px;}.qr-code.svelte-17abt6h {display:block;width:128px;height:128px;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;}",
   };
   function Em(e, r) {
-    te(r, !0), le(e, xm);
-    const t = () => pe(o, "$variables", n),
+    ne(r, !0), le(e, xm);
+    const t = () => ge(o, "$variables", n),
       [n, a] = Fe(),
       o = io(),
       s = h(() => {
         var f;
         return (f = t()) == null ? void 0 : f["success.redemption_url"];
       });
-    let l = Z(!0),
-      c = Z(""),
-      u = Z(!1);
+    let l = J(!0),
+      c = J(""),
+      u = J(!1);
     ur(() => {
       const f = window.matchMedia("(max-width: 767px)");
       N(l, f.matches, !0);
@@ -11938,7 +11938,7 @@ Minimum version required to store current data is: ` +
             }));
       });
     var d = ve(),
-      p = Q(d);
+      p = ee(d);
     {
       var _ = (f) => {
           hr(
@@ -11952,14 +11952,14 @@ Minimum version required to store current data is: ` +
         },
         g = (f) => {
           var P = ve(),
-            b = Q(P);
+            b = ee(P);
           {
             var m = (y) => {
               var k = Pm(),
                 v = z(k);
-              R(() => se(v, "src", i(c))), I(y, k);
+              V(() => se(v, "src", i(c))), I(y, k);
             };
-            W(
+            Y(
               b,
               (y) => {
                 i(c) && y(m);
@@ -11969,32 +11969,32 @@ Minimum version required to store current data is: ` +
           }
           I(f, P);
         };
-      W(p, (f) => {
+      Y(p, (f) => {
         (i(l) || i(u)) && i(s) ? f(_) : f(g, !1);
       });
     }
-    I(e, d), ne(), a();
+    I(e, d), ae(), a();
   }
   function Sm(e, r) {
-    const t = X(r, "style", 3, ""),
-      n = X(r, "component", 3, "p");
+    const t = $(r, "style", 3, ""),
+      n = $(r, "component", 3, "p");
     var a = ve(),
-      o = Q(a);
+      o = ee(a);
     rs(o, n, !1, (s, l) => {
       is(s, () => ({ style: t() }));
       var c = ve(),
-        u = Q(c);
+        u = ee(c);
       ar(u, () => r.children ?? Ne), I(l, c);
     }),
       I(e, a);
   }
   var Im = B("<span><!></span>");
   function Ls(e, r) {
-    te(r, !0);
-    const t = () => pe(u, "$selectedState", s),
-      n = () => pe(d, "$packageInfo", s),
-      a = () => pe(y, "$variables", s),
-      o = () => pe(_, "$selectedPackageId", s),
+    ne(r, !0);
+    const t = () => ge(u, "$selectedState", s),
+      n = () => ge(d, "$packageInfo", s),
+      a = () => ge(y, "$variables", s),
+      o = () => ge(_, "$selectedPackageId", s),
       [s, l] = Fe(),
       c = dr(r, ["$$slots", "$$events", "$$legacy"]),
       u = Jr(),
@@ -12029,7 +12029,7 @@ Minimum version required to store current data is: ` +
       ),
       S = h(() => Vf(i(v)));
     var x = ve(),
-      T = Q(x);
+      T = ee(x);
     {
       var E = (A) => {
         var C = Im(),
@@ -12041,19 +12041,19 @@ Minimum version required to store current data is: ` +
           component: "span",
           children: (D, j) => {
             var U = ve(),
-              q = Q(U);
+              q = ee(U);
             mn(q, () => i(S)), I(D, U);
           },
           $$slots: { default: !0 },
         }),
-          R(() => we(C, i(m))),
+          V(() => we(C, i(m))),
           I(A, C);
       };
-      W(T, (A) => {
+      Y(T, (A) => {
         i(w) && A(E);
       });
     }
-    I(e, x), ne(), l();
+    I(e, x), ae(), l();
   }
   function Tm(e) {
     switch (e) {
@@ -12082,14 +12082,14 @@ Minimum version required to store current data is: ` +
   };
   function Bs(e, r) {
     le(e, Am);
-    const t = X(r, "hidden", 3, !1);
+    const t = $(r, "hidden", 3, !1);
     var n = Dm(),
       a = z(n);
     hr(
       a,
       Ke(() => r.page),
     ),
-      R(() => {
+      V(() => {
         se(n, "aria-label", `Slide ${r.index + 1} of ${r.pages}`),
           se(n, "aria-current", r.selected),
           se(n, "aria-hidden", t());
@@ -12103,11 +12103,11 @@ Minimum version required to store current data is: ` +
     code: ".control.svelte-xno6xu {align-self:center;display:flex;flex-direction:row;align-items:center;justify-content:center;}",
   };
   function Mm(e, r) {
-    te(r, !0), le(e, zm);
-    const t = X(r, "background_color", 3, null),
-      n = X(r, "border", 3, null),
-      a = X(r, "shape", 3, null),
-      o = X(r, "shadow", 3, null),
+    ne(r, !0), le(e, zm);
+    const t = $(r, "background_color", 3, null),
+      n = $(r, "border", 3, null),
+      a = $(r, "shape", 3, null),
+      o = $(r, "shadow", 3, null),
       s = et(),
       l = h(s);
     function c(f) {
@@ -12146,12 +12146,12 @@ Minimum version required to store current data is: ` +
       rn,
       (f, P, b) => {
         var m = qm();
-        R(() => we(m, b === r.selected ? i(p) : i(d))), I(f, m);
+        V(() => we(m, b === r.selected ? i(p) : i(d))), I(f, m);
       },
     ),
-      R(() => we(g, i(_))),
+      V(() => we(g, i(_))),
       I(e, g),
-      ne();
+      ae();
   }
   var Om = B(
     '<div class="carousel svelte-19yhef4"><div class="slider svelte-19yhef4" role="region" aria-label="Feature carousel" aria-roledescription="carousel" aria-live="polite"><!> <!> <!></div> <!></div>',
@@ -12161,8 +12161,8 @@ Minimum version required to store current data is: ` +
     code: ".carousel.svelte-19yhef4 {max-width:100%;display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;}.slider.svelte-19yhef4 {display:flex;flex-direction:row;flex-wrap:nowrap;transition-property:transform;transition-duration:500ms;transition-timing-function:ease-in-out;transition-delay:2500ms;transform:translateX(0);cursor:grab;&:active {cursor:grabbing;user-select:none;}}",
   };
   function Nm(e, r) {
-    te(r, !0), le(e, jm);
-    const t = () => pe(s, "$selectedState", n),
+    ne(r, !0), le(e, jm);
+    const t = () => ge(s, "$selectedState", n),
       [n, a] = Fe(),
       o = dr(r, ["$$slots", "$$events", "$$legacy"]),
       s = Jr(),
@@ -12228,8 +12228,8 @@ Minimum version required to store current data is: ` +
         }
       });
     let M = null,
-      D = Z(0),
-      j = Z(0),
+      D = J(0),
+      j = J(0),
       U = h(() => 2 * i(m) + i(b)),
       q = h(() => i(j) - i(U));
     function F(ue = !0, He) {
@@ -12244,51 +12244,51 @@ Minimum version required to store current data is: ` +
     function O() {
       M !== null && (M.style.transition = "none");
     }
-    const G = h(() => (i(v) ? 2 : 0));
-    function Y(ue) {
+    const K = h(() => (i(v) ? 2 : 0));
+    function R(ue) {
       M !== null && (M.style.transform = `translateX(${ue}px)`);
     }
-    function $(ue) {
+    function G(ue) {
       if (M === null) return;
-      ue += i(G);
+      ue += i(K);
       const He = ue * -i(q);
-      Y(He);
+      R(He);
     }
-    function oe(ue) {
-      (ue %= i(c).length + i(G)), F(!0), $(ue);
+    function Z(ue) {
+      (ue %= i(c).length + i(K)), F(!0), G(ue);
     }
-    function _e() {
+    function pe() {
       i(w) != null &&
         requestAnimationFrame(() => {
-          oe(i(D) + 1);
+          Z(i(D) + 1);
         });
     }
     ur(() => {
       const ue = i(c).at(i(k)) !== void 0 ? i(k) : 0;
-      N(D, ue, !0), O(), $(i(D)), _e();
+      N(D, ue, !0), O(), G(i(D)), pe();
     });
-    function fe(ue) {
-      return Math.round(ue / -i(q)) - i(G);
+    function _e(ue) {
+      return Math.round(ue / -i(q)) - i(K);
     }
     function De() {
       const ue = ri(M),
-        He = fe(ue);
+        He = _e(ue);
       N(D, (He + i(c).length) % i(c).length),
         O(),
-        $(i(D)),
+        G(i(D)),
         requestAnimationFrame(() => {
-          _e();
+          pe();
         });
     }
-    let ce = Z(0);
+    let ce = J(0);
     function de(ue) {
       ue.currentTarget.setPointerCapture(ue.pointerId), N(ce, ri(M), !0);
     }
     function Pe(ue) {
       ue.currentTarget.releasePointerCapture(ue.pointerId);
       const er = ri(M),
-        jr = fe(er);
-      F(!1, 500), $(jr);
+        jr = _e(er);
+      F(!1, 500), G(jr);
     }
     function xe(ue) {
       if (!ue.currentTarget.hasPointerCapture(ue.pointerId)) return;
@@ -12297,11 +12297,11 @@ Minimum version required to store current data is: ` +
           : [-(i(c).length - 1) * i(q), 0],
         bt = ri(M),
         ln = Cm(bt + ue.movementX, er, jr),
-        kt = fe(ln);
-      N(D, (kt + i(c).length) % i(c).length), Y(ln), O();
+        kt = _e(ln);
+      N(D, (kt + i(c).length) % i(c).length), R(ln), O();
     }
-    var ge = Om(),
-      Ee = z(ge);
+    var fe = Om(),
+      Ee = z(fe);
     (Ee.__pointerdown = de), (Ee.__pointerup = Pe), (Ee.__pointermove = xe);
     var ze = z(Ee);
     qt(
@@ -12330,7 +12330,7 @@ Minimum version required to store current data is: ` +
         }
       },
     );
-    var Xe = H(ze, 2);
+    var Xe = W(ze, 2);
     qt(
       Xe,
       17,
@@ -12354,7 +12354,7 @@ Minimum version required to store current data is: ` +
         }
       },
     );
-    var ye = H(Xe, 2);
+    var ye = W(Xe, 2);
     qt(
       ye,
       17,
@@ -12386,7 +12386,7 @@ Minimum version required to store current data is: ` +
         (ue) => (M = ue),
         () => M,
       );
-    var Me = H(Ee, 2);
+    var Me = W(Ee, 2);
     {
       var Hr = (ue) => {
         Mm(
@@ -12401,24 +12401,24 @@ Minimum version required to store current data is: ` +
           }),
         );
       };
-      W(Me, (ue) => {
+      Y(Me, (ue) => {
         i(y) != null && ue(Hr);
       });
     }
-    R(() => {
-      we(ge, i(T)), we(Ee, i(E));
+    V(() => {
+      we(fe, i(T)), we(Ee, i(E));
     }),
       Zr("transitionend", Ee, De),
       Go(Ee, "clientWidth", (ue) => N(j, ue)),
-      I(e, ge),
-      ne(),
+      I(e, fe),
+      ae(),
       a();
   }
   fa(["pointerdown", "pointerup", "pointermove"]);
   var Lm = B("<div><div></div></div>");
   function dd(e, r) {
-    te(r, !0);
-    const t = () => pe(s, "$selectedState", n),
+    ne(r, !0);
+    const t = () => ge(s, "$selectedState", n),
       [n, a] = Fe(),
       o = dr(r, ["$$slots", "$$events", "$$legacy"]),
       s = Jr(),
@@ -12467,11 +12467,11 @@ Minimum version required to store current data is: ` +
       );
     var v = Lm(),
       w = z(v);
-    R(() => {
+    V(() => {
       we(v, i(m)), we(w, i(k));
     }),
       I(e, v),
-      ne(),
+      ae(),
       a();
   }
   const pd = Symbol("selected");
@@ -12484,19 +12484,19 @@ Minimum version required to store current data is: ` +
     return e;
   }
   function Um(e, r) {
-    te(r, !0);
-    const t = () => pe(o, "$control", n),
+    ne(r, !0);
+    const t = () => ge(o, "$control", n),
       [n, a] = Fe(),
       { control: o } = Us();
     hr(
       e,
       Ke(() => t().stack),
     ),
-      ne(),
+      ae(),
       a();
   }
   function Rm(e, r) {
-    te(r, !0);
+    ne(r, !0);
     const { selectedTabId: t, selectTab: n } = Us();
     Zo(yt(t, (o) => o === r.tab_id)),
       hr(
@@ -12507,7 +12507,7 @@ Minimum version required to store current data is: ` +
           },
         }),
       ),
-      ne();
+      ae();
   }
   var Vm = B(
     '<div role="button" tabindex="0" aria-label="Toggle" class="toggle svelte-1rcis20"><div class="thumb svelte-1rcis20"></div></div>',
@@ -12519,9 +12519,9 @@ Minimum version required to store current data is: ` +
       background-color 300ms ease;}`,
   };
   function Wm(e, r) {
-    te(r, !0), le(e, Hm);
-    const t = () => pe(l, "$selectedState", a),
-      n = () => pe(g, "$isActive", a),
+    ne(r, !0), le(e, Hm);
+    const t = () => ge(l, "$selectedState", a),
+      n = () => ge(g, "$isActive", a),
       [a, o] = Fe(),
       s = dr(r, ["$$slots", "$$events", "$$legacy"]),
       l = Jr(),
@@ -12550,19 +12550,19 @@ Minimum version required to store current data is: ` +
     var w = Vm();
     (w.__click = k), (w.__keydown = v);
     var S = z(w);
-    R(() => {
+    V(() => {
       we(w, i(m)), we(S, i(y));
     }),
       I(e, w),
-      ne(),
+      ae(),
       o();
   }
   fa(["click", "keydown"]);
   var Ym = B("<div><!></div>");
   function Gm(e, r) {
-    te(r, !0);
-    const t = () => pe(d, "$selectedState", a),
-      n = () => pe(x, "$tab", a),
+    ne(r, !0);
+    const t = () => ge(d, "$selectedState", a),
+      n = () => ge(x, "$tab", a),
       [a, o] = Fe(),
       s = dr(r, ["$$slots", "$$events", "$$legacy"]),
       { control: l, tabs: c, default_tab_id: u } = s,
@@ -12616,11 +12616,11 @@ Minimum version required to store current data is: ` +
           Ke(() => n().stack),
         );
       };
-      W(A, (M) => {
+      Y(A, (M) => {
         n() !== void 0 && M(C);
       });
     }
-    R(() => we(E, i(w))), I(e, E), ne(), o();
+    V(() => we(E, i(w))), I(e, E), ae(), o();
   }
   const Km = Object.freeze({
       leading: "flex-start",
@@ -12696,8 +12696,8 @@ Minimum version required to store current data is: ` +
   }
   var Qm = B('<div><div style="flex-grow: 1; width:100%;"></div></div>');
   function eh(e, r) {
-    te(r, !0);
-    const t = () => pe(l, "$selectedPackageId", n),
+    ne(r, !0);
+    const t = () => ge(l, "$selectedPackageId", n),
       [n, a] = Fe(),
       {
         walletButtonRender: o,
@@ -12733,7 +12733,7 @@ Minimum version required to store current data is: ` +
       })),
       m = h(() => Ge(i(b)));
     var y = ve(),
-      k = Q(y);
+      k = ee(y);
     {
       var v = (w) => {
         var S = Qm(),
@@ -12746,14 +12746,14 @@ Minimum version required to store current data is: ` +
             onReady: r.onWalletButtonReady ?? s,
           }),
         ),
-          R(() => we(S, i(m))),
+          V(() => we(S, i(m))),
           I(w, S);
       };
-      W(k, (w) => {
+      Y(k, (w) => {
         o && t() && w(v);
       });
     }
-    I(e, y), ne(), a();
+    I(e, y), ae(), a();
   }
   var rh = B('<div class="wallet-skeleton svelte-17xofmj">&nbsp;</div>');
   const th = {
@@ -12777,7 +12777,7 @@ Minimum version required to store current data is: ` +
   }`,
   };
   function nh(e, r) {
-    te(r, !0), le(e, th);
+    ne(r, !0), le(e, th);
     const t = { width: { type: "fill" }, height: { type: "fit" } },
       n = { type: "vertical", alignment: "center", distribution: "center" },
       a = h(() => ({
@@ -12824,11 +12824,11 @@ Minimum version required to store current data is: ` +
         }),
       );
     var y = rh();
-    se(y, "aria-hidden", !0), R(() => we(y, i(m))), I(e, y), ne();
+    se(y, "aria-hidden", !0), V(() => we(y, i(m))), I(e, y), ae();
   }
   var ah = B("<!> <!>", 1);
   function oh(e, r) {
-    te(r, !0);
+    ne(r, !0);
     const t = dr(r, ["$$slots", "$$events", "$$legacy"]),
       {
         wallet_unknown_stack: n,
@@ -12838,8 +12838,8 @@ Minimum version required to store current data is: ` +
         ...l
       } = t,
       { walletButtonRender: c, ...u } = an();
-    let d = Z(void 0),
-      p = Z(!!c);
+    let d = J(void 0),
+      p = J(!!c);
     cu({
       walletButtonRender: c,
       ...u,
@@ -12867,7 +12867,7 @@ Minimum version required to store current data is: ` +
       Ke(() => P, {
         children: (b, m) => {
           var y = ah(),
-            k = Q(y);
+            k = ee(y);
           {
             let x = h(() => ({ ...a, visible: i(f) }));
             hr(
@@ -12875,7 +12875,7 @@ Minimum version required to store current data is: ` +
               Ke(() => i(x)),
             );
           }
-          var v = H(k, 2);
+          var v = W(k, 2);
           {
             var w = (x) => {
                 hr(
@@ -12885,7 +12885,7 @@ Minimum version required to store current data is: ` +
               },
               S = (x) => {
                 var T = ve(),
-                  E = Q(T);
+                  E = ee(T);
                 {
                   var A = (C) => {
                     hr(
@@ -12893,7 +12893,7 @@ Minimum version required to store current data is: ` +
                       Ke(() => o),
                     );
                   };
-                  W(
+                  Y(
                     E,
                     (C) => {
                       i(g) && C(A);
@@ -12903,7 +12903,7 @@ Minimum version required to store current data is: ` +
                 }
                 I(x, T);
               };
-            W(v, (x) => {
+            Y(v, (x) => {
               i(p) ? x(w) : x(S, !1);
             });
           }
@@ -12912,10 +12912,10 @@ Minimum version required to store current data is: ` +
         $$slots: { default: !0 },
       }),
     ),
-      ne();
+      ae();
   }
   function co(e, r) {
-    te(r, !0);
+    ne(r, !0);
     const t = {
         button: kf,
         carousel: Nm,
@@ -12956,11 +12956,11 @@ Minimum version required to store current data is: ` +
       c = h(() => i(s)[1]);
     var u = { getComponentClass: n },
       d = ve(),
-      p = Q(d);
+      p = ee(d);
     {
       var _ = (g) => {
         var f = ve(),
-          P = Q(f);
+          P = ee(f);
         sg(
           P,
           () => i(l),
@@ -12976,11 +12976,11 @@ Minimum version required to store current data is: ` +
         ),
           I(g, f);
       };
-      W(p, (g) => {
+      Y(p, (g) => {
         i(l) && g(_);
       });
     }
-    return I(e, d), ne(u);
+    return I(e, d), ae(u);
   }
   var ih = B("<div><!></div>"),
     sh = B("<div><!></div>"),
@@ -12993,9 +12993,9 @@ Minimum version required to store current data is: ` +
     code: '.stack.svelte-15hkl96 {appearance:none;position:relative;&[role="button"] {cursor:pointer;}&::before {content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:var(--overlay);}}',
   };
   function hr(e, r) {
-    te(r, !0), le(e, uh);
-    const t = () => pe(_, "$hoverState", a),
-      n = () => pe(p, "$selectedState", a),
+    ne(r, !0), le(e, uh);
+    const t = () => ge(_, "$hoverState", a),
+      n = () => ge(p, "$selectedState", a),
       [a, o] = Fe(),
       s = dr(r, ["$$slots", "$$events", "$$legacy"]),
       { onclick: l, children: c, class: u, testId: d } = s,
@@ -13035,13 +13035,13 @@ Minimum version required to store current data is: ` +
       ),
       D = (F) => {
         if (F === 0 || i(b).type !== "zlayer") return "";
-        const { justifyContent: O, alignItems: G } = Zm(i(b).alignment);
+        const { justifyContent: O, alignItems: K } = Zm(i(b).alignment);
         return Ge({
           position: "absolute",
           inset: 0,
           display: "flex",
           "justify-content": O,
-          "align-items": G,
+          "align-items": K,
           "z-index": F + 1,
         });
       },
@@ -13050,7 +13050,7 @@ Minimum version required to store current data is: ` +
         return Ge(Jm(i(E), (F = i(S)) == null ? void 0 : F.width));
       });
     var U = ve(),
-      q = Q(U);
+      q = ee(U);
     rs(
       q,
       () => (l !== void 0 ? "button" : "div"),
@@ -13070,10 +13070,10 @@ Minimum version required to store current data is: ` +
           void 0,
           "svelte-15hkl96",
         );
-        var G = ch(),
-          Y = Q(G);
+        var K = ch(),
+          R = ee(K);
         {
-          var $ = (ce) => {
+          var G = (ce) => {
             var de = ih(),
               Pe = z(de);
             co(Pe, {
@@ -13081,23 +13081,23 @@ Minimum version required to store current data is: ` +
                 return i(E).stack;
               },
             }),
-              R(() => we(de, i(j))),
+              V(() => we(de, i(j))),
               I(ce, de);
           };
-          W(Y, (ce) => {
-            i(E) && ce($);
+          Y(R, (ce) => {
+            i(E) && ce(G);
           });
         }
-        var oe = H(Y, 2);
+        var Z = W(R, 2);
         {
-          var _e = (ce) => {
+          var pe = (ce) => {
               var de = lh();
               qt(
                 de,
                 21,
                 () => i(f),
                 rn,
-                (Pe, xe, ge) => {
+                (Pe, xe, fe) => {
                   var Ee = sh(),
                     ze = z(Ee);
                   co(ze, {
@@ -13105,40 +13105,40 @@ Minimum version required to store current data is: ` +
                       return i(xe);
                     },
                   }),
-                    R((Xe) => we(Ee, Xe), [() => D(ge)]),
+                    V((Xe) => we(Ee, Xe), [() => D(fe)]),
                     I(Pe, Ee);
                 },
               ),
                 I(ce, de);
             },
-            fe = (ce) => {
+            _e = (ce) => {
               var de = ve(),
-                Pe = Q(de);
+                Pe = ee(de);
               qt(
                 Pe,
                 17,
                 () => i(f),
                 rn,
-                (xe, ge) => {
+                (xe, fe) => {
                   co(xe, {
                     get nodeData() {
-                      return i(ge);
+                      return i(fe);
                     },
                   });
                 },
               ),
                 I(ce, de);
             };
-          W(oe, (ce) => {
-            i(b).type === "zlayer" ? ce(_e) : ce(fe, !1);
+          Y(Z, (ce) => {
+            i(b).type === "zlayer" ? ce(pe) : ce(_e, !1);
           });
         }
-        var De = H(oe, 2);
-        c == null || c(De), I(O, G);
+        var De = W(Z, 2);
+        c == null || c(De), I(O, K);
       },
     ),
       I(e, U),
-      ne(),
+      ae(),
       o();
   }
   function ti(e) {
@@ -13184,11 +13184,11 @@ Minimum version required to store current data is: ` +
     return new Date(e).getTime() <= r.getTime();
   }
   function dh(e, r) {
-    te(r, !0);
+    ne(r, !0);
     const t = dr(r, ["$$slots", "$$events", "$$legacy"]),
       { countdown_stack: n, end_stack: a } = t;
-    let o = Z(rr(_d(r.style.date))),
-      s = Z(rr(gd(r.style.date)));
+    let o = J(rr(_d(r.style.date))),
+      s = J(rr(gd(r.style.date)));
     const l = io(),
       c = vr(i(o)),
       u = yt([l, c], ([p, _]) => ({ ...p, ..._ }));
@@ -13204,7 +13204,7 @@ Minimum version required to store current data is: ` +
       e,
       Ke(() => i(d)),
     ),
-      ne();
+      ae();
   }
   var ph = B('<div class="svelte-z3itx2"><!></div>');
   const _h = {
@@ -13219,7 +13219,7 @@ Minimum version required to store current data is: ` +
       n,
       Ke(() => r.stack),
     ),
-      R(() => we(t, `z-index: ${_u};`)),
+      V(() => we(t, `z-index: ${_u};`)),
       I(e, t);
   }
   var gh = B('<div class="svelte-vemb6a"><!></div>');
@@ -13243,7 +13243,7 @@ Minimum version required to store current data is: ` +
     vh = cr("<path></path>"),
     bh = cr("<!><!><!><!>", 1);
   function ai(e, r) {
-    te(r, !0);
+    ne(r, !0);
     const t = h(() => {
         var y;
         if (((y = r.shape) == null ? void 0 : y.type) !== "rectangle")
@@ -13262,11 +13262,11 @@ Minimum version required to store current data is: ` +
       s = h(() => i(n)[2]),
       l = h(() => i(n)[3]);
     var c = bh(),
-      u = Q(c);
+      u = ee(c);
     {
       var d = (m) => {
         var y = mh();
-        R(
+        V(
           (k) => {
             se(y, "cx", r.width / 2), se(y, "cy", r.height / 2), se(y, "r", k);
           },
@@ -13274,16 +13274,16 @@ Minimum version required to store current data is: ` +
         ),
           I(m, y);
       };
-      W(u, (m) => {
+      Y(u, (m) => {
         var y;
         ((y = r.shape) == null ? void 0 : y.type) === "circle" && m(d);
       });
     }
-    var p = H(u);
+    var p = W(u);
     {
       var _ = (m) => {
         var y = hh();
-        R(() =>
+        V(() =>
           se(
             y,
             "d",
@@ -13292,16 +13292,16 @@ Minimum version required to store current data is: ` +
         ),
           I(m, y);
       };
-      W(p, (m) => {
+      Y(p, (m) => {
         var y;
         ((y = r.shape) == null ? void 0 : y.type) === "concave" && m(_);
       });
     }
-    var g = H(p);
+    var g = W(p);
     {
       var f = (m) => {
         var y = yh();
-        R(() =>
+        V(() =>
           se(
             y,
             "d",
@@ -13310,16 +13310,16 @@ Minimum version required to store current data is: ` +
         ),
           I(m, y);
       };
-      W(g, (m) => {
+      Y(g, (m) => {
         var y;
         ((y = r.shape) == null ? void 0 : y.type) === "convex" && m(f);
       });
     }
-    var P = H(g);
+    var P = W(g);
     {
       var b = (m) => {
         var y = vh();
-        R(() =>
+        V(() =>
           se(
             y,
             "d",
@@ -13331,14 +13331,14 @@ Minimum version required to store current data is: ` +
         ),
           I(m, y);
       };
-      W(P, (m) => {
+      Y(P, (m) => {
         var y, k;
         (((y = r.shape) == null ? void 0 : y.type) === "rectangle" ||
           ((k = r.shape) == null ? void 0 : k.type) === void 0) &&
           m(b);
       });
     }
-    I(e, c), ne();
+    I(e, c), ae();
   }
   var kh = cr(
       '<linearGradient x1="0" y1="0" x2="100%" y2="100%"><stop offset="0%"></stop><stop offset="100%"></stop></linearGradient>',
@@ -13349,27 +13349,27 @@ Minimum version required to store current data is: ` +
     Eh = cr("<radialGradient></radialGradient>"),
     Sh = cr("<!><!><!>", 1);
   function hd(e, r) {
-    te(r, !0);
+    ne(r, !0);
     var t = Sh(),
-      n = Q(t);
+      n = ee(t);
     {
       var a = (u) => {
         var d = kh(),
           p = z(d),
-          _ = H(p);
-        R(() => {
+          _ = W(p);
+        V(() => {
           se(d, "id", r.id),
             se(p, "stop-color", r.overlay.value),
             se(_, "stop-color", r.overlay.value);
         }),
           I(u, d);
       };
-      W(n, (u) => {
+      Y(n, (u) => {
         var d;
         ((d = r.overlay) == null ? void 0 : d.type) === "hex" && u(a);
       });
     }
-    var o = H(n);
+    var o = W(n);
     {
       var s = (u) => {
         var d = Ph();
@@ -13380,14 +13380,14 @@ Minimum version required to store current data is: ` +
           rn,
           (p, _) => {
             var g = wh();
-            R(() => {
+            V(() => {
               se(g, "offset", `${i(_).percent}%`),
                 se(g, "stop-color", i(_).color);
             }),
               I(p, g);
           },
         ),
-          R(() => {
+          V(() => {
             se(d, "id", r.id),
               se(
                 d,
@@ -13397,12 +13397,12 @@ Minimum version required to store current data is: ` +
           }),
           I(u, d);
       };
-      W(o, (u) => {
+      Y(o, (u) => {
         var d;
         ((d = r.overlay) == null ? void 0 : d.type) === "linear" && u(s);
       });
     }
-    var l = H(o);
+    var l = W(o);
     {
       var c = (u) => {
         var d = Eh();
@@ -13413,22 +13413,22 @@ Minimum version required to store current data is: ` +
           rn,
           (p, _) => {
             var g = xh();
-            R(() => {
+            V(() => {
               se(g, "offset", `${i(_).percent}%`),
                 se(g, "stop-color", i(_).color);
             }),
               I(p, g);
           },
         ),
-          R(() => se(d, "id", r.id)),
+          V(() => se(d, "id", r.id)),
           I(u, d);
       };
-      W(l, (u) => {
+      Y(l, (u) => {
         var d;
         ((d = r.overlay) == null ? void 0 : d.type) === "radial" && u(c);
       });
     }
-    I(e, t), ne();
+    I(e, t), ae();
   }
   var Ih = cr('<use fill="transparent"></use>'),
     Th = cr('<rect x="0" y="0" height="100%" width="100%"></rect>'),
@@ -13441,8 +13441,8 @@ Minimum version required to store current data is: ` +
     code: "img.svelte-tludmu {width:100%;height:100%;object-fit:contain;object-position:center;}",
   };
   function qh(e, r) {
-    te(r, !0), le(e, Ah);
-    const t = () => pe(s, "$selectedState", n),
+    ne(r, !0), le(e, Ah);
+    const t = () => ge(s, "$selectedState", n),
       [n, a] = Fe(),
       o = dr(r, ["$$slots", "$$events", "$$legacy"]),
       s = Jr(),
@@ -13460,8 +13460,8 @@ Minimum version required to store current data is: ` +
       y = et(),
       k = h(y),
       v = h(() => on(i(k), i(u)));
-    let w = Z(0),
-      S = Z(rr({ height: 0, width: 0 }));
+    let w = J(0),
+      S = J(rr({ height: 0, width: 0 }));
     Cr(() => {
       if (i(v).width || i(v).height) {
         N(S, { height: i(v).height, width: i(v).width }, !0);
@@ -13494,7 +13494,7 @@ Minimum version required to store current data is: ` +
           "flex-shrink": i(d).width.type === "fixed" ? 0 : 1,
         }),
       );
-    let E = Z(null);
+    let E = J(null);
     const A = h(() => {
         var ye, Me;
         return [
@@ -13516,10 +13516,10 @@ Minimum version required to store current data is: ` +
       q = h(() => i(P) && on(i(k), i(P)));
     var F = Dh(),
       O = z(F),
-      G = z(O),
-      Y = z(G),
-      $ = z(Y);
-    ai($, {
+      K = z(O),
+      R = z(K),
+      G = z(R);
+    ai(G, {
       get shape() {
         return i(p);
       },
@@ -13530,9 +13530,9 @@ Minimum version required to store current data is: ` +
         return i(D);
       },
     });
-    var oe = H(Y),
-      _e = z(oe);
-    ai(_e, {
+    var Z = W(R),
+      pe = z(Z);
+    ai(pe, {
       get shape() {
         return i(p);
       },
@@ -13543,10 +13543,10 @@ Minimum version required to store current data is: ` +
         return i(D);
       },
     });
-    var fe = H(oe);
+    var _e = W(Z);
     {
       let ye = h(() => `${i(c)}-overlay`);
-      hd(fe, {
+      hd(_e, {
         get id() {
           return i(ye);
         },
@@ -13555,34 +13555,34 @@ Minimum version required to store current data is: ` +
         },
       });
     }
-    var De = H(G);
+    var De = W(K);
     {
       var ce = (ye) => {
         var Me = Ih();
-        R(() => se(Me, "href", `#${i(c)}-border`)), I(ye, Me);
+        V(() => se(Me, "href", `#${i(c)}-border`)), I(ye, Me);
       };
-      W(De, (ye) => {
+      Y(De, (ye) => {
         i(b) && i(b).width > 0 && ye(ce);
       });
     }
-    var de = H(De),
+    var de = W(De),
       Pe = z(de),
       xe = z(Pe),
-      ge = H(Pe);
+      fe = W(Pe);
     {
       var Ee = (ye) => {
         var Me = Th();
-        R(() => se(Me, "fill", `url(#${i(c)}-overlay)`)), I(ye, Me);
+        V(() => se(Me, "fill", `url(#${i(c)}-overlay)`)), I(ye, Me);
       };
-      W(ge, (ye) => {
+      Y(fe, (ye) => {
         i(q) && ye(Ee);
       });
     }
-    var ze = H(ge);
+    var ze = W(fe);
     {
       var Xe = (ye) => {
         var Me = Ch();
-        R(
+        V(
           (Hr) => {
             se(Me, "href", `#${i(c)}-border`),
               se(Me, "stroke", Hr),
@@ -13592,17 +13592,17 @@ Minimum version required to store current data is: ` +
         ),
           I(ye, Me);
       };
-      W(ze, (ye) => {
+      Y(ze, (ye) => {
         i(b) && i(b).width > 0 && ye(Xe);
       });
     }
-    R(
+    V(
       (ye) => {
         we(F, i(T)),
           se(O, "viewBox", i(j)),
           we(O, i(U)),
-          se(Y, "id", `${i(c)}-path`),
-          se(oe, "id", `${i(c)}-border`),
+          se(R, "id", `${i(c)}-path`),
+          se(Z, "id", `${i(c)}-border`),
           se(de, "clip-path", `url(#${i(c)}-path)`),
           se(xe, "src", i(v).original),
           we(xe, `object-fit:${ye ?? ""}`);
@@ -13612,17 +13612,17 @@ Minimum version required to store current data is: ` +
       Gc(O, "contentRect", (ye) => N(E, ye)),
       Go(F, "clientWidth", (ye) => N(w, ye)),
       I(e, F),
-      ne(),
+      ae(),
       a();
   }
   function Fh(e, r) {
-    te(r, !0);
-    const t = () => pe(d, "$selectedPackageId", c),
-      n = () => pe(p, "$variablesPerPackage", c),
-      a = () => pe(m, "$fallbackVariables", c),
-      o = () => pe(_, "$baseVariables", c),
-      s = () => pe(g, "$infoPerPackage", c),
-      l = () => pe(v, "$fallbackPackageInfo", c),
+    ne(r, !0);
+    const t = () => ge(d, "$selectedPackageId", c),
+      n = () => ge(p, "$variablesPerPackage", c),
+      a = () => ge(m, "$fallbackVariables", c),
+      o = () => ge(_, "$baseVariables", c),
+      s = () => ge(g, "$infoPerPackage", c),
+      l = () => ge(v, "$fallbackPackageInfo", c),
       [c, u] = Fe(),
       {
         selectedPackageId: d,
@@ -13667,7 +13667,7 @@ Minimum version required to store current data is: ` +
         e,
         Ke(() => r.stack, { onclick: b }),
       ),
-      ne(),
+      ae(),
       u();
   }
   var yd;
@@ -13708,8 +13708,8 @@ Minimum version required to store current data is: ` +
     code: ".backdrop.svelte-1waqqtj {position:absolute;inset:0 0 0 0;width:100%;height:100%;background-color:#0000003f;display:flex;flex-direction:column;}.sheet.svelte-1waqqtj {position:absolute;inset:auto 0 0 0;transition-property:transform;transition-duration:225ms;transition-timing-function:cubic-bezier(0, 0, 0.2, 1);transform:translateY(100%);&.visible {transform:translateY(0);}}",
   };
   function Nh(e, r) {
-    te(r, !0), le(e, jh);
-    const t = () => pe(l, "$selectedState", n),
+    ne(r, !0), le(e, jh);
+    const t = () => ge(l, "$selectedState", n),
       [n, a] = Fe(),
       o = dr(r, ["$$slots", "$$events", "$$legacy"]),
       { stack: s } = o,
@@ -13724,7 +13724,7 @@ Minimum version required to store current data is: ` +
       P = h(() => Ge({ height: sr(i(u).height), ...wn(i(g), null, i(d)) })),
       { onButtonAction: b } = an();
     let m,
-      y = Z(!1);
+      y = J(!1);
     ur(() => {
       requestAnimationFrame(() => {
         N(y, !0);
@@ -13756,12 +13756,12 @@ Minimum version required to store current data is: ` +
         (C) => (m = C),
         () => m,
       ),
-      R(() => {
+      V(() => {
         we(T, i(f)), ir(E, 1, ts(i(x)), "svelte-1waqqtj"), we(E, i(P));
       }),
       Zr("transitionend", E, v),
       I(e, T),
-      ne(),
+      ae(),
       a();
   }
   fa(["click", "keydown"]);
@@ -13796,15 +13796,15 @@ Minimum version required to store current data is: ` +
     .paywall h6 {text-wrap:balance;}`,
   };
   function Rh(e, r) {
-    te(r, !0), le(e, Uh);
-    const t = () => pe(y, "$selectedPackageId", n),
+    ne(r, !0), le(e, Uh);
+    const t = () => ge(y, "$selectedPackageId", n),
       [n, a] = Fe(),
-      o = X(r, "variablesPerPackage", 19, () => ({})),
-      s = X(r, "globalVariables", 19, () => ({})),
-      l = X(r, "infoPerPackage", 19, () => ({})),
-      c = X(r, "hideBackButtons", 3, !1),
-      u = X(r, "initialInputSelections", 19, () => ({})),
-      d = X(r, "customVariables", 19, () => ({})),
+      o = $(r, "variablesPerPackage", 19, () => ({})),
+      s = $(r, "globalVariables", 19, () => ({})),
+      l = $(r, "infoPerPackage", 19, () => ({})),
+      c = $(r, "hideBackButtons", 3, !1),
+      u = $(r, "initialInputSelections", 19, () => ({})),
+      d = $(r, "customVariables", 19, () => ({})),
       p = If(() => r.preferredColorMode),
       _ = h(p),
       {
@@ -13819,27 +13819,27 @@ Minimum version required to store current data is: ` +
         localizations: P,
       })),
       y = vr(hf(b)),
-      k = ($) => {
-        var _e;
-        const oe = t();
-        oe !== void 0 &&
-          ((_e = r.onPurchaseClicked) == null || _e.call(r, oe, $ ?? ""));
+      k = (G) => {
+        var pe;
+        const Z = t();
+        Z !== void 0 &&
+          ((pe = r.onPurchaseClicked) == null || pe.call(r, Z, G ?? ""));
       };
-    let v = Z(void 0);
-    const w = ($, oe) => {
-        var _e, fe, De, ce, de, Pe, xe;
-        switch ($.type) {
+    let v = J(void 0);
+    const w = (G, Z) => {
+        var pe, _e, De, ce, de, Pe, xe;
+        switch (G.type) {
           case "workflow":
-            oe && ((_e = r.onActionTriggered) == null || _e.call(r, oe));
+            Z && ((pe = r.onActionTriggered) == null || pe.call(r, Z));
             return;
           case "complete_workflow": {
-            const ge = m($.url.url_lid);
-            if (!ge) return;
-            (fe = r.onCompleteWorkflowNavigate) == null ||
-              fe.call(r, {
-                url: ge,
-                method: $.url.method,
-                url_query_params: $.url_query_params,
+            const fe = m(G.url.url_lid);
+            if (!fe) return;
+            (_e = r.onCompleteWorkflowNavigate) == null ||
+              _e.call(r, {
+                url: fe,
+                method: G.url.method,
+                url_query_params: G.url_query_params,
               });
             return;
           }
@@ -13850,7 +13850,7 @@ Minimum version required to store current data is: ` +
             (ce = r.onRestorePurchasesClicked) == null || ce.call(r);
             return;
         }
-        switch ($.destination) {
+        switch (G.destination) {
           case "customer_center":
             (de = r.onVisitCustomerCenterClicked) == null || de.call(r);
             return;
@@ -13860,11 +13860,11 @@ Minimum version required to store current data is: ` +
           case "privacy_policy":
           case "terms":
           case "url":
-            const ge = m($.url.url_lid);
-            ge && ((xe = r.onNavigateToUrlClicked) == null || xe.call(r, ge));
+            const fe = m(G.url.url_lid);
+            fe && ((xe = r.onNavigateToUrlClicked) == null || xe.call(r, fe));
             return;
           case "sheet":
-            N(v, $.sheet ?? void 0, !0);
+            N(v, G.sheet ?? void 0, !0);
             return;
           case "offer_code":
           case "web_paywall_link":
@@ -13886,12 +13886,12 @@ Minimum version required to store current data is: ` +
     });
     const x = gf();
     ff(x), mf(u());
-    const T = yt(y, ($) => {
-      const oe = o()[$ || ""];
-      return { ...s(), ...S, ...oe };
+    const T = yt(y, (G) => {
+      const Z = o()[G || ""];
+      return { ...s(), ...S, ...Z };
     });
     ps(T);
-    const E = yt(y, ($) => l()[$ || ""]);
+    const E = yt(y, (G) => l()[G || ""]);
     bu(E);
     const A = h(() => Ge(wn(i(_), null, b.background)));
     ur(() => {
@@ -13904,20 +13904,20 @@ Minimum version required to store current data is: ` +
         (U == null ? void 0 : U.type) === "image" &&
         U.size.width.type === "fill",
       F = !!j && q;
-    let O = Z(0);
-    var G = ve(),
-      Y = Q(G);
+    let O = J(0);
+    var K = ve(),
+      R = ee(K);
     rc(
-      Y,
+      R,
       {
         get onerror() {
           return r.onError;
         },
       },
-      ($) => {
-        var oe = Bh(),
-          _e = Q(oe),
-          fe = z(_e);
+      (G) => {
+        var Z = Bh(),
+          pe = ee(Z),
+          _e = z(pe);
         {
           var De = (ze) => {
             var Xe = Lh(),
@@ -13926,21 +13926,21 @@ Minimum version required to store current data is: ` +
               ye,
               Ke(() => j),
             ),
-              R(() => we(Xe, `z-index: ${_u};`)),
+              V(() => we(Xe, `z-index: ${_u};`)),
               Go(Xe, "clientHeight", (Me) => N(O, Me)),
               I(ze, Xe);
           };
-          W(fe, (ze) => {
+          Y(_e, (ze) => {
             j && ze(De);
           });
         }
-        var ce = H(fe, 2),
+        var ce = W(_e, 2),
           de = z(ce);
         hr(
           de,
           Ke(() => M, { class: "paywall-content-scroll" }),
         );
-        var Pe = H(de, 2);
+        var Pe = W(de, 2);
         {
           var xe = (ze) => {
             fd(
@@ -13948,11 +13948,11 @@ Minimum version required to store current data is: ` +
               Ke(() => D),
             );
           };
-          W(Pe, (ze) => {
+          Y(Pe, (ze) => {
             D && ze(xe);
           });
         }
-        var ge = H(_e, 2);
+        var fe = W(pe, 2);
         {
           var Ee = (ze) => {
             Nh(
@@ -13960,13 +13960,13 @@ Minimum version required to store current data is: ` +
               Ke(() => i(v)),
             );
           };
-          W(ge, (ze) => {
+          Y(fe, (ze) => {
             i(v) && ze(Ee);
           });
         }
-        R(
+        V(
           (ze) => {
-            ir(_e, 1, ts(i(C)), "svelte-ox0uei"), we(_e, i(A)), we(ce, ze);
+            ir(pe, 1, ts(i(C)), "svelte-ox0uei"), we(pe, i(A)), we(ce, ze);
           },
           [
             () =>
@@ -13980,15 +13980,15 @@ Minimum version required to store current data is: ` +
                 .join(" "),
           ],
         ),
-          I($, oe);
+          I(G, Z);
       },
     ),
-      I(e, G),
-      ne(),
+      I(e, K),
+      ae(),
       a();
   }
   function Vh(e, r) {
-    te(r, !0);
+    ne(r, !0);
     const t = dr(r, ["$$slots", "$$events", "$$legacy"]),
       { stack: n } = t,
       { onPurchase: a } = an();
@@ -14002,7 +14002,7 @@ Minimum version required to store current data is: ` +
         },
       }),
     ),
-      ne();
+      ae();
   }
   function Hh(e) {
     return {
@@ -14032,8 +14032,8 @@ Minimum version required to store current data is: ` +
   var Yh = B("<div><div></div></div>"),
     Gh = B("<div><!> <div><!></div></div> <div><!> <!></div>", 1);
   function Kh(e, r) {
-    te(r, !0);
-    const t = () => pe(s, "$selectedState", n),
+    ne(r, !0);
+    const t = () => ge(s, "$selectedState", n),
       [n, a] = Fe(),
       o = dr(r, ["$$slots", "$$events", "$$legacy"]),
       s = Jr(),
@@ -14071,34 +14071,34 @@ Minimum version required to store current data is: ` +
         return Ge({ width: "100%", height: "100%", background: U });
       });
     var w = Gh(),
-      S = Q(w),
+      S = ee(w),
       x = z(S);
     {
       var T = (U) => {
         var q = Yh(),
           F = z(q);
-        R(() => {
+        V(() => {
           we(q, i(k)), we(F, i(v));
         }),
           I(U, q);
       };
-      W(x, (U) => {
+      Y(x, (U) => {
         i(p) && U(T);
       });
     }
-    var E = H(x, 2),
+    var E = W(x, 2),
       A = z(E);
     dd(
       A,
       Ke(() => i(c)),
     );
-    var C = H(S, 2),
+    var C = W(S, 2),
       M = z(C);
     Ls(
       M,
       Ke(() => i(u)),
     );
-    var D = H(M, 2);
+    var D = W(M, 2);
     {
       var j = (U) => {
         Ls(
@@ -14106,21 +14106,21 @@ Minimum version required to store current data is: ` +
           Ke(() => i(d)),
         );
       };
-      W(D, (U) => {
+      Y(D, (U) => {
         i(d) && U(j);
       });
     }
-    R(() => {
+    V(() => {
       we(S, b), we(E, m), we(C, i(y));
     }),
       I(e, w),
-      ne(),
+      ae(),
       a();
   }
   var Xh = B("<div></div>");
   function $h(e, r) {
-    te(r, !0);
-    const t = () => pe(s, "$selectedState", n),
+    ne(r, !0);
+    const t = () => ge(s, "$selectedState", n),
       [n, a] = Fe(),
       o = dr(r, ["$$slots", "$$events", "$$legacy"]),
       s = Jr(),
@@ -14161,7 +14161,7 @@ Minimum version required to store current data is: ` +
         ),
       );
     var y = ve(),
-      k = Q(y);
+      k = ee(y);
     {
       var v = (w) => {
         var S = Xh();
@@ -14184,14 +14184,14 @@ Minimum version required to store current data is: ` +
             );
           },
         ),
-          R(() => we(S, i(m))),
+          V(() => we(S, i(m))),
           I(w, S);
       };
-      W(k, (w) => {
+      Y(k, (w) => {
         i(c).length && w(v);
       });
     }
-    I(e, y), ne(), a();
+    I(e, y), ae(), a();
   }
   var Zh = B('<img alt="" class="svelte-1r0umk2"/>'),
     Jh = B(
@@ -14210,8 +14210,8 @@ Minimum version required to store current data is: ` +
   img.svelte-1r0umk2 {width:100%;height:100%;object-fit:contain;object-position:center;}`,
   };
   function ay(e, r) {
-    te(r, !0), le(e, ny);
-    const t = () => pe(s, "$selectedState", n),
+    ne(r, !0), le(e, ny);
+    const t = () => ge(s, "$selectedState", n),
       [n, a] = Fe(),
       o = dr(r, ["$$slots", "$$events", "$$legacy"]),
       s = Jr(),
@@ -14235,11 +14235,11 @@ Minimum version required to store current data is: ` +
       T = h(x),
       E = h(() => (i(u) ? on(i(T), i(u)) : null)),
       A = h(() => (i(d) ? on(i(T), i(d)) : null));
-    let C = Z(0),
-      M = Z(rr({ height: 0, width: 0 })),
-      D = Z(null),
-      j = Z(!1),
-      U = Z(!1);
+    let C = J(0),
+      M = J(rr({ height: 0, width: 0 })),
+      D = J(null),
+      j = J(!1),
+      U = J(!1);
     Cr(() => {
       if (i(E)) {
         if (i(E).width && i(E).height) {
@@ -14305,26 +14305,26 @@ Minimum version required to store current data is: ` +
           "flex-shrink": i(p).width.type === "fixed" ? 0 : 1,
         }),
       );
-    let O = Z(null);
-    const G = h(() => {
+    let O = J(null);
+    const K = h(() => {
         var be, Oe;
         return [
           ((be = i(O)) == null ? void 0 : be.width) ?? 0,
           ((Oe = i(O)) == null ? void 0 : Oe.height) ?? 0,
         ];
       }),
-      Y = h(() => Mo(i(G), 2)),
-      $ = h(() => i(Y)[0]),
-      oe = h(() => i(Y)[1]),
-      _e = h(() => `0 0 ${i($)} ${i(oe)}`),
-      fe = h(() => {
-        var K;
-        if (!((K = i(y)) != null && K.color)) return "";
+      R = h(() => Mo(i(K), 2)),
+      G = h(() => i(R)[0]),
+      Z = h(() => i(R)[1]),
+      pe = h(() => `0 0 ${i(G)} ${i(Z)}`),
+      _e = h(() => {
+        var X;
+        if (!((X = i(y)) != null && X.color)) return "";
         const { x: be, y: Oe, radius: Ar, color: gt } = i(y),
           Cn = Ir(i(T), gt);
         return `filter:drop-shadow(${be}px ${Oe}px ${Ar}px ${Cn})`;
       }),
-      De = h(() => (i(fe) ? `${i(F)};${i(fe)}` : i(F))),
+      De = h(() => (i(_e) ? `${i(F)};${i(_e)}` : i(F))),
       ce = h(() => {
         var be, Oe;
         return Ge({
@@ -14370,13 +14370,13 @@ Minimum version required to store current data is: ` +
         });
     });
     var xe = ty(),
-      ge = z(xe),
-      Ee = z(ge),
+      fe = z(xe),
+      Ee = z(fe),
       ze = z(Ee);
     {
       var Xe = (be) => {
           var Oe = Zh();
-          R(
+          V(
             (Ar) => {
               se(Oe, "src", i(A).original), we(Oe, `object-fit:${Ar ?? ""}`);
             },
@@ -14386,28 +14386,28 @@ Minimum version required to store current data is: ` +
         },
         ye = (be) => {
           var Oe = ve(),
-            Ar = Q(Oe);
+            Ar = ee(Oe);
           {
             var gt = (Cn) => {
-              var K = Jh();
+              var X = Jh();
               no(
-                K,
+                X,
                 (Ie) => N(D, Ie),
                 () => i(D),
               ),
-                R(
+                V(
                   (Ie) => {
-                    se(K, "src", i(E).url),
-                      we(K, `object-fit:${Ie ?? ""}`),
-                      (K.loop = i(v)),
-                      (K.muted = i(w)),
-                      (K.controls = i(S) || i(U));
+                    se(X, "src", i(E).url),
+                      we(X, `object-fit:${Ie ?? ""}`),
+                      (X.loop = i(v)),
+                      (X.muted = i(w)),
+                      (X.controls = i(S) || i(U));
                   },
                   [() => Qo(i(g))],
                 ),
-                I(Cn, K);
+                I(Cn, X);
             };
-            W(
+            Y(
               Ar,
               (Cn) => {
                 i(E) && Cn(gt);
@@ -14417,11 +14417,11 @@ Minimum version required to store current data is: ` +
           }
           I(be, Oe);
         };
-      W(ze, (be) => {
+      Y(ze, (be) => {
         i(Pe) && i(A) ? be(Xe) : be(ye, !1);
       });
     }
-    var Me = H(Ee, 2),
+    var Me = W(Ee, 2),
       Hr = z(Me),
       ue = z(Hr),
       He = z(ue);
@@ -14430,26 +14430,26 @@ Minimum version required to store current data is: ` +
         return i(_);
       },
       get width() {
-        return i($);
+        return i(G);
       },
       get height() {
-        return i(oe);
+        return i(Z);
       },
     });
-    var er = H(ue),
+    var er = W(ue),
       jr = z(er);
     ai(jr, {
       get shape() {
         return i(_);
       },
       get width() {
-        return i($);
+        return i(G);
       },
       get height() {
-        return i(oe);
+        return i(Z);
       },
     });
-    var bt = H(er);
+    var bt = W(er);
     {
       let be = h(() => `${i(c)}-overlay`);
       hd(bt, {
@@ -14461,32 +14461,32 @@ Minimum version required to store current data is: ` +
         },
       });
     }
-    var ln = H(Hr);
+    var ln = W(Hr);
     {
       var kt = (be) => {
         var Oe = Qh();
-        R(() => se(Oe, "href", `#${i(c)}-border`)), I(be, Oe);
+        V(() => se(Oe, "href", `#${i(c)}-border`)), I(be, Oe);
       };
-      W(ln, (be) => {
+      Y(ln, (be) => {
         i(m) && i(m).width > 0 && be(kt);
       });
     }
-    var ra = H(ln),
+    var ra = W(ln),
       Kt = z(ra);
     {
       var Oa = (be) => {
         var Oe = ey();
-        R(() => se(Oe, "fill", `url(#${i(c)}-overlay)`)), I(be, Oe);
+        V(() => se(Oe, "fill", `url(#${i(c)}-overlay)`)), I(be, Oe);
       };
-      W(Kt, (be) => {
+      Y(Kt, (be) => {
         i(de) && be(Oa);
       });
     }
-    var Di = H(Kt);
+    var Di = W(Kt);
     {
       var Ai = (be) => {
         var Oe = ry();
-        R(
+        V(
           (Ar) => {
             se(Oe, "href", `#${i(c)}-border`),
               se(Oe, "stroke", Ar),
@@ -14496,14 +14496,14 @@ Minimum version required to store current data is: ` +
         ),
           I(be, Oe);
       };
-      W(Di, (be) => {
+      Y(Di, (be) => {
         i(m) && i(m).width > 0 && be(Ai);
       });
     }
-    R(() => {
+    V(() => {
       we(xe, i(De)),
         we(Ee, i(ce)),
-        se(Me, "viewBox", i(_e)),
+        se(Me, "viewBox", i(pe)),
         se(ue, "id", `${i(c)}-path`),
         se(er, "id", `${i(c)}-border`),
         se(ra, "clip-path", `url(#${i(c)}-path)`);
@@ -14511,7 +14511,7 @@ Minimum version required to store current data is: ` +
       Gc(Me, "contentRect", (be) => N(O, be)),
       Go(xe, "clientWidth", (be) => N(C, be)),
       I(e, xe),
-      ne(),
+      ae(),
       a();
   }
   var oy = B("<span><!></span>");
@@ -14562,11 +14562,11 @@ Minimum version required to store current data is: ` +
   };
   function sy(e, r) {
     le(e, iy);
-    const t = X(r, "size", 3, "body-base");
+    const t = $(r, "size", 3, "body-base");
     var n = oy(),
       a = z(n);
     ar(a, () => r.children ?? Ne),
-      R(() =>
+      V(() =>
         ir(n, 1, `rcb-typography rcb-typography-${t() ?? ""}`, "svelte-2r2gh1"),
       ),
       I(e, n);
@@ -14881,7 +14881,7 @@ Minimum version required to store current data is: ` +
         .join(" ");
   let Iy = class {
     constructor(r) {
-      V(this, "brandingAppearance");
+      H(this, "brandingAppearance");
       r ? (this.brandingAppearance = r) : (this.brandingAppearance = void 0);
     }
     get shape() {
@@ -14950,14 +14950,14 @@ Minimum version required to store current data is: ` +
   };
   function Dy(e, r) {
     le(e, Cy);
-    let t = X(r, "size", 8, "medium");
+    let t = $(r, "size", 8, "medium");
     const n = {
       small: { width: "8px", offset: "10px" },
       medium: { width: "12px", offset: "20px" },
       large: { width: "16px", offset: "30px" },
     };
     var a = Ty();
-    R(() =>
+    V(() =>
       we(
         a,
         `--shadow-offset: ${(Qe(t()), Ve(() => n[t()].offset) ?? "")}; --width: ${(Qe(t()), Ve(() => n[t()].width) ?? "")};`,
@@ -14977,10 +14977,10 @@ Minimum version required to store current data is: ` +
   button.svelte-9mtwcl:active {background-color:var(--rc-color-primary-pressed);outline:none;}button.intent-primary.svelte-9mtwcl:disabled {color:var(--rc-color-grey-text-light);background-color:var(--rc-color-grey-ui-dark);}`,
   };
   function Sd(e, r) {
-    te(r, !0), le(e, qy);
-    const t = X(r, "intent", 3, "primary"),
-      n = X(r, "disabled", 3, !1),
-      a = X(r, "loading", 3, !1),
+    ne(r, !0), le(e, qy);
+    const t = $(r, "intent", 3, "primary"),
+      n = $(r, "disabled", 3, !1),
+      a = $(r, "loading", 3, !1),
       o = h(() => new Iy(r.brandingAppearance)),
       s = h(() => i(o).textStyleVars),
       l = h(() => i(o).spacingStyleVars),
@@ -15002,17 +15002,17 @@ Minimum version required to store current data is: ` +
             size: "body-base",
             children: (b, m) => {
               var y = ve(),
-                k = Q(y);
+                k = ee(y);
               ar(k, () => r.children ?? Ne), I(b, y);
             },
             $$slots: { default: !0 },
           });
         };
-      W(_, (P) => {
+      Y(_, (P) => {
         a() ? P(g) : P(f, !1);
       });
     }
-    R(() => {
+    V(() => {
       ir(p, 1, `intent-${t()}`, "svelte-9mtwcl"),
         (p.disabled = n()),
         se(p, "data-testid", r.testId),
@@ -15020,7 +15020,7 @@ Minimum version required to store current data is: ` +
         we(p, i(d));
     }),
       I(e, p),
-      ne();
+      ae();
   }
   fa(["click"]);
   var Fy = B('<footer class="rcb-modal-footer svelte-gz2zuy"><!></footer>');
@@ -15030,7 +15030,7 @@ Minimum version required to store current data is: ` +
   };
   function My(e, r) {
     le(e, zy);
-    let t = X(r, "children", 8);
+    let t = $(r, "children", 8);
     var n = Fy(),
       a = z(n);
     ar(a, () => t() ?? Ne), I(e, n);
@@ -15041,10 +15041,10 @@ Minimum version required to store current data is: ` +
   };
   function jy(e, r) {
     le(e, Oy);
-    let t = X(r, "as", 8, "section"),
-      n = X(r, "children", 8);
+    let t = $(r, "as", 8, "section"),
+      n = $(r, "children", 8);
     var a = ve(),
-      o = Q(a);
+      o = ee(a);
     rs(o, t, !1, (s, l) => {
       is(
         s,
@@ -15055,7 +15055,7 @@ Minimum version required to store current data is: ` +
         "svelte-1lkpm18",
       );
       var c = ve(),
-        u = Q(c);
+        u = ee(c);
       ar(u, () => n() ?? Ne), I(l, c);
     }),
       I(e, a);
@@ -15070,14 +15070,14 @@ Minimum version required to store current data is: ` +
   };
   function ii(e, r) {
     le(e, Ly);
-    let t = X(r, "gap", 8, "small"),
-      n = X(r, "justify", 8, "start"),
-      a = X(r, "align", 8, "start"),
-      o = X(r, "children", 8);
+    let t = $(r, "gap", 8, "small"),
+      n = $(r, "justify", 8, "start"),
+      a = $(r, "align", 8, "start"),
+      o = $(r, "children", 8);
     var s = Ny(),
       l = z(s);
     ar(l, () => o() ?? Ne),
-      R(() =>
+      V(() =>
         ir(
           s,
           1,
@@ -15094,7 +15094,7 @@ Minimum version required to store current data is: ` +
   };
   function Ry(e, r) {
     le(e, Uy);
-    let t = X(r, "children", 8);
+    let t = $(r, "children", 8);
     var n = By(),
       a = z(n);
     ar(a, () => t() ?? Ne), I(e, n);
@@ -15149,12 +15149,12 @@ Minimum version required to store current data is: ` +
   };
   function Se(e, r) {
     le(e, Hy);
-    const t = X(r, "size", 3, "body-base"),
-      n = X(r, "branded", 3, !1);
+    const t = $(r, "size", 3, "body-base"),
+      n = $(r, "branded", 3, !1);
     var a = Vy(),
       o = z(a);
     ar(o, () => r.children ?? Ne),
-      R(() =>
+      V(() =>
         ir(
           a,
           1,
@@ -15179,12 +15179,12 @@ Minimum version required to store current data is: ` +
   }`,
   };
   function Zy(e, r) {
-    te(r, !0), le(e, $y);
-    const t = X(r, "title", 3, null),
-      n = X(r, "icon", 3, null),
+    ne(r, !0), le(e, $y);
+    const t = $(r, "title", 3, null),
+      n = $(r, "icon", 3, null),
       a = 32;
-    let o = Z(null),
-      s = Z(!1),
+    let o = J(null),
+      s = J(!1),
       l;
     ur(
       () => (
@@ -15206,17 +15206,17 @@ Minimum version required to store current data is: ` +
       justify: "start",
       children: (d, p) => {
         var _ = Ky(),
-          g = Q(_);
+          g = ee(_);
         Ry(g, {
           children: (b, m) => {
             var y = Gy(),
-              k = Q(y);
+              k = ee(y);
             {
               var v = (x) => {
                 var T = Wy(),
                   E = z(T);
                 ar(E, n),
-                  R(() =>
+                  V(() =>
                     ir(
                       T,
                       1,
@@ -15226,11 +15226,11 @@ Minimum version required to store current data is: ` +
                   ),
                   I(x, T);
               };
-              W(k, (x) => {
+              Y(k, (x) => {
                 n() && x(v);
               });
             }
-            var w = H(k, 2);
+            var w = W(k, 2);
             {
               var S = (x) => {
                 var T = Yy(),
@@ -15239,7 +15239,7 @@ Minimum version required to store current data is: ` +
                   size: "heading-md",
                   children: (A, C) => {
                     var M = qe();
-                    R(() => ke(M, t())), I(A, M);
+                    V(() => ke(M, t())), I(A, M);
                   },
                   $$slots: { default: !0 },
                 }),
@@ -15250,7 +15250,7 @@ Minimum version required to store current data is: ` +
                   ),
                   I(x, T);
               };
-              W(w, (x) => {
+              Y(w, (x) => {
                 t() && x(S);
               });
             }
@@ -15258,20 +15258,20 @@ Minimum version required to store current data is: ` +
           },
           $$slots: { default: !0 },
         });
-        var f = H(g, 2);
+        var f = W(g, 2);
         {
           var P = (b) => {
             Se(b, {
               size: "body-small",
               children: (m, y) => {
                 var k = ve(),
-                  v = Q(k);
+                  v = ee(k);
                 ar(v, () => r.message ?? Ne), I(m, k);
               },
               $$slots: { default: !0 },
             });
           };
-          W(f, (b) => {
+          Y(f, (b) => {
             r.message && b(P);
           });
         }
@@ -15279,9 +15279,9 @@ Minimum version required to store current data is: ` +
       },
       $$slots: { default: !0 },
     }),
-      R(() => se(c, "data-has-title", !!t())),
+      V(() => se(c, "data-has-title", !!t())),
       I(e, c),
-      ne();
+      ae();
   }
   var Jy = B('<div class="rcb-modal-message-icon svelte-1h8pwwr"><!></div>'),
     Qy = B("<!> <!>", 1),
@@ -15297,8 +15297,8 @@ Minimum version required to store current data is: ` +
   };
   function tv(e, r) {
     le(e, rv);
-    const t = X(r, "title", 3, null),
-      n = X(r, "icon", 3, null);
+    const t = $(r, "title", 3, null),
+      n = $(r, "icon", 3, null);
     var a = ev(),
       o = z(a);
     ii(o, {
@@ -15306,30 +15306,30 @@ Minimum version required to store current data is: ` +
       justify: "center",
       children: (s, l) => {
         var c = Qy(),
-          u = Q(c);
+          u = ee(c);
         {
           var d = (g) => {
             var f = Jy(),
               P = z(f);
             ar(P, n), I(g, f);
           };
-          W(u, (g) => {
+          Y(u, (g) => {
             n() && g(d);
           });
         }
-        var p = H(u, 2);
+        var p = W(u, 2);
         {
           var _ = (g) => {
             Se(g, {
               size: "heading-md",
               children: (f, P) => {
                 var b = qe();
-                R(() => ke(b, t())), I(f, b);
+                V(() => ke(b, t())), I(f, b);
               },
               $$slots: { default: !0 },
             });
           };
-          W(p, (g) => {
+          Y(p, (g) => {
             t() && g(_);
           });
         }
@@ -15337,7 +15337,7 @@ Minimum version required to store current data is: ` +
       },
       $$slots: { default: !0 },
     }),
-      R(() => se(a, "data-has-title", !!t())),
+      V(() => se(a, "data-has-title", !!t())),
       I(e, a);
   }
   const po = "rcb-ui-events-tracker",
@@ -15357,14 +15357,14 @@ Minimum version required to store current data is: ` +
   }`,
   };
   function Gs(e, r) {
-    te(r, !0), le(e, av);
-    const t = () => pe(d, "$brandingAppearanceStore", n),
+    ne(r, !0), le(e, av);
+    const t = () => ge(d, "$brandingAppearanceStore", n),
       [n, a] = Fe();
-    let o = X(r, "title", 3, null),
-      s = X(r, "closeButtonTitle", 3, "Go back to app"),
-      l = X(r, "icon", 3, null),
-      c = X(r, "message", 3, null),
-      u = X(r, "fullWidth", 3, !1);
+    let o = $(r, "title", 3, null),
+      s = $(r, "closeButtonTitle", 3, "Go back to app"),
+      l = $(r, "icon", 3, null),
+      c = $(r, "message", 3, null),
+      u = $(r, "fullWidth", 3, !1);
     const d = Re(xn),
       p = h(() => t() ?? void 0);
     function _() {
@@ -15378,7 +15378,7 @@ Minimum version required to store current data is: ` +
     jy(m, {
       children: (w, S) => {
         var x = ve(),
-          T = Q(x);
+          T = ee(x);
         {
           var E = (C) => {
               tv(C, {
@@ -15403,7 +15403,7 @@ Minimum version required to store current data is: ` +
                 },
               });
             };
-          W(T, (C) => {
+          Y(T, (C) => {
             r.type === "success" ? C(E) : C(A, !1);
           });
         }
@@ -15411,7 +15411,7 @@ Minimum version required to store current data is: ` +
       },
       $$slots: { default: !0 },
     });
-    var y = H(P, 2);
+    var y = W(P, 2);
     let k;
     var v = z(y);
     My(v, {
@@ -15424,14 +15424,14 @@ Minimum version required to store current data is: ` +
           },
           children: (x, T) => {
             var E = qe();
-            R(() => ke(E, s())), I(x, E);
+            V(() => ke(E, s())), I(x, E);
           },
           $$slots: { default: !0 },
         });
       },
       $$slots: { default: !0 },
     }),
-      R(() => {
+      V(() => {
         (f = ir(g, 1, "message-layout svelte-clabfx", null, f, {
           "message-layout-full-width": u(),
         })),
@@ -15443,33 +15443,33 @@ Minimum version required to store current data is: ` +
           }));
       }),
       I(e, g),
-      ne(),
+      ae(),
       a();
   }
   function rt(e, r) {
-    te(r, !0);
-    const t = () => pe(s, "$translator", n),
+    ne(r, !0);
+    const t = () => ge(s, "$translator", n),
       [n, a] = Fe(),
-      o = X(r, "key", 3, ""),
+      o = $(r, "key", 3, ""),
       s = Re(mr),
       l = h(() => (o() ? t().translate(o() || "", r.variables) : void 0));
     var c = ve(),
-      u = Q(c);
+      u = ee(c);
     {
       var d = (_) => {
           var g = qe();
-          R(() => ke(g, i(l))), I(_, g);
+          V(() => ke(g, i(l))), I(_, g);
         },
         p = (_) => {
           var g = ve(),
-            f = Q(g);
+            f = ee(g);
           ar(f, () => r.children ?? Ne), I(_, g);
         };
-      W(u, (_) => {
+      Y(u, (_) => {
         i(l) ? _(d) : _(p, !1);
       });
     }
-    I(e, c), ne(), a();
+    I(e, c), ae(), a();
   }
   var ov = B('<p class="footer-caption svelte-1fu2zos"><!></p>'),
     iv = B('<p class="footer-caption svelte-1fu2zos"><!></p>'),
@@ -15489,8 +15489,8 @@ Minimum version required to store current data is: ` +
   }`,
   };
   function dv(e, r) {
-    te(r, !1), le(e, uv);
-    const t = () => pe(y, "$translator", n),
+    ne(r, !1), le(e, uv);
+    const t = () => ge(y, "$translator", n),
       [n, a] = Fe(),
       o = Kr(),
       s = Kr(),
@@ -15502,9 +15502,9 @@ Minimum version required to store current data is: ` +
       _ = Kr(),
       g = Kr(),
       f = Kr();
-    let P = X(r, "brandingInfo", 8, null),
-      b = X(r, "purchaseOption", 8, null),
-      m = X(r, "termsAndConditionsUrl", 8, null);
+    let P = $(r, "brandingInfo", 8, null),
+      b = $(r, "purchaseOption", 8, null),
+      m = $(r, "termsAndConditionsUrl", 8, null);
     const y = Re(mr);
     function k(D) {
       return D != null && "base" in D;
@@ -15515,9 +15515,9 @@ Minimum version required to store current data is: ` +
     function w(D) {
       return D
         ? D.trial
-          ? J.PaymentEntryPageTrialSubscriptionTermsInfo
-          : J.PaymentEntryPageSubscriptionTermsInfo
-        : J.PaymentEntryPageOtpTermsInfo;
+          ? Q.PaymentEntryPageTrialSubscriptionTermsInfo
+          : Q.PaymentEntryPageSubscriptionTermsInfo
+        : Q.PaymentEntryPageOtpTermsInfo;
     }
     Ct(
       () => Qe(b()),
@@ -15633,9 +15633,9 @@ Minimum version required to store current data is: ` +
         },
       ),
       Ct(
-        () => (i(o), t(), J),
+        () => (i(o), t(), Q),
         () => {
-          N(f, i(o) ? t().translate(J.PaymentEntryPageSubscriptionInfo) : null);
+          N(f, i(o) ? t().translate(Q.PaymentEntryPageSubscriptionInfo) : null);
         },
       ),
       U_(),
@@ -15650,17 +15650,17 @@ Minimum version required to store current data is: ` +
           size: "caption-default",
           children: (q, F) => {
             var O = qe();
-            R(() => ke(O, i(g))), I(q, O);
+            V(() => ke(O, i(g))), I(q, O);
           },
           $$slots: { default: !0 },
         }),
           I(D, j);
       };
-      W(x, (D) => {
+      Y(x, (D) => {
         i(g) && D(T);
       });
     }
-    var E = H(x, 2);
+    var E = W(x, 2);
     {
       var A = (D) => {
         var j = iv(),
@@ -15669,44 +15669,44 @@ Minimum version required to store current data is: ` +
           size: "caption-default",
           children: (q, F) => {
             var O = qe();
-            R(() => ke(O, i(f))), I(q, O);
+            V(() => ke(O, i(f))), I(q, O);
           },
           $$slots: { default: !0 },
         }),
           I(D, j);
       };
-      W(E, (D) => {
+      Y(E, (D) => {
         i(f) && D(A);
       });
     }
-    var C = H(E, 2),
+    var C = W(E, 2),
       M = z(C);
     Se(M, {
       size: "caption-default",
       children: (D, j) => {
         var U = lv(),
-          q = Q(U);
+          q = ee(U);
         {
-          var F = (G) => {
-            var Y = sv(),
-              $ = Q(Y),
-              oe = z($);
-            rt(oe, {
+          var F = (K) => {
+            var R = sv(),
+              G = ee(R),
+              Z = z(G);
+            rt(Z, {
               get key() {
-                return Qe(J), Ve(() => J.PaymentEntryPageTermsLinkLabel);
+                return Qe(Q), Ve(() => Q.PaymentEntryPageTermsLinkLabel);
               },
             });
-            var _e = H($, 2);
-            (_e.textContent = "|"), R(() => se($, "href", m())), I(G, Y);
+            var pe = W(G, 2);
+            (pe.textContent = "|"), V(() => se(G, "href", m())), I(K, R);
           };
-          W(q, (G) => {
-            m() && G(F);
+          Y(q, (K) => {
+            m() && K(F);
           });
         }
-        var O = H(q, 2);
+        var O = W(q, 2);
         rt(O, {
           get key() {
-            return Qe(J), Ve(() => J.PaymentEntryPagePaymentStepTitle);
+            return Qe(Q), Ve(() => Q.PaymentEntryPagePaymentStepTitle);
           },
         }),
           I(D, U);
@@ -15714,7 +15714,7 @@ Minimum version required to store current data is: ` +
       $$slots: { default: !0 },
     }),
       I(e, S),
-      ne(),
+      ae(),
       a();
   }
   var Rr = ((e) => (
@@ -15785,10 +15785,10 @@ Minimum version required to store current data is: ` +
   const Or = "sdk_checkout";
   class pv {
     constructor(r) {
-      V(this, "EVENT_TYPE", "web_billing");
-      V(this, "id");
-      V(this, "timestampMs");
-      V(this, "data");
+      H(this, "EVENT_TYPE", "web_billing");
+      H(this, "id");
+      H(this, "timestampMs");
+      H(this, "data");
       (this.id = Vn()), (this.timestampMs = Date.now()), (this.data = r);
     }
     toJSON() {
@@ -15972,10 +15972,10 @@ Minimum version required to store current data is: ` +
   };
   function $s(e, r) {
     le(e, yv);
-    const t = X(r, "color", 3, "var(--rc-color-accent)");
+    const t = $(r, "color", 3, "var(--rc-color-accent)");
     var n = hv(),
       a = z(n);
-    mn(a, () => mv), R(() => we(n, `color:${t() ?? ""};`)), I(e, n);
+    mn(a, () => mv), V(() => we(n, `color:${t() ?? ""};`)), I(e, n);
   }
   var vv = B('<div class="rcb-modal-loader svelte-rhstd0"><!></div>');
   const bv = {
@@ -15993,9 +15993,9 @@ Minimum version required to store current data is: ` +
   }
   function kv(e, r) {
     var _, g;
-    te(r, !0);
-    const t = () => pe(l, "$brandingAppearanceStore", a),
-      n = () => pe(s, "$translator", a),
+    ne(r, !0);
+    const t = () => ge(l, "$brandingAppearanceStore", a),
+      n = () => ge(s, "$translator", a),
       [a, o] = Fe(),
       s = Re(mr),
       l = Re(xn),
@@ -16023,14 +16023,14 @@ Minimum version required to store current data is: ` +
       },
       children: (f, P) => {
         var b = ve(),
-          m = Q(b);
+          m = ee(b);
         {
           var y = (v) => {
               {
                 let w = h(() => ({ trialPeriodLabel: i(p) }));
                 rt(v, {
                   get key() {
-                    return J.PaymentEntryPageButtonStartTrial;
+                    return Q.PaymentEntryPageButtonStartTrial;
                   },
                   get variables() {
                     return i(w);
@@ -16040,14 +16040,14 @@ Minimum version required to store current data is: ` +
             },
             k = (v) => {
               var w = ve(),
-                S = Q(w);
+                S = ee(w);
               {
                 var x = (E) => {
                     {
                       let A = h(() => ({ formattedPrice: i(u) }));
                       rt(E, {
                         get key() {
-                          return J.PaymentEntryPageButtonWithPrice;
+                          return Q.PaymentEntryPageButtonWithPrice;
                         },
                         get variables() {
                           return i(A);
@@ -16058,11 +16058,11 @@ Minimum version required to store current data is: ` +
                   T = (E) => {
                     rt(E, {
                       get key() {
-                        return J.PaymentEntryPageButtonPay;
+                        return Q.PaymentEntryPageButtonPay;
                       },
                     });
                   };
-                W(
+                Y(
                   S,
                   (E) => {
                     i(u) ? E(x) : E(T, !1);
@@ -16072,7 +16072,7 @@ Minimum version required to store current data is: ` +
               }
               I(v, w);
             };
-          W(m, (v) => {
+          Y(m, (v) => {
             var w;
             (w = r.subscriptionOption) != null && w.trial ? v(y) : v(k, !1);
           });
@@ -16081,7 +16081,7 @@ Minimum version required to store current data is: ` +
       },
       $$slots: { default: !0 },
     }),
-      ne(),
+      ae(),
       o();
   }
   const wv = {
@@ -16431,7 +16431,7 @@ Minimum version required to store current data is: ` +
     };
   class Hn {
     constructor(r) {
-      V(this, "brandingAppearance");
+      H(this, "brandingAppearance");
       r ? (this.brandingAppearance = r) : (this.brandingAppearance = void 0);
     }
     get shape() {
@@ -16760,7 +16760,7 @@ Minimum version required to store current data is: ` +
             paymentDescription: r.title,
             managementURL: o,
             trialBilling: d
-              ? { label: a.translate(J.ApplePayFreeTrial), amount: 0 }
+              ? { label: a.translate(Q.ApplePayFreeTrial), amount: 0 }
               : void 0,
             regularBilling: {
               label: r.title,
@@ -16773,8 +16773,8 @@ Minimum version required to store current data is: ` +
       };
     }
   };
-  V(nt, "stripeModulePromise", null),
-    V(nt, "FORM_VALIDATED_CARD_ERROR_CODES", [
+  H(nt, "stripeModulePromise", null),
+    H(nt, "FORM_VALIDATED_CARD_ERROR_CODES", [
       "card_declined",
       "expired_card",
       "incorrect_cvc",
@@ -16783,7 +16783,7 @@ Minimum version required to store current data is: ` +
   let Ze = nt;
   var Vv = B("<div></div>");
   function Hv(e, r) {
-    te(r, !0);
+    ne(r, !0);
     let t = null;
     const n = "payment-element",
       a = async (s) => {
@@ -16808,11 +16808,11 @@ Minimum version required to store current data is: ` +
         t == null || t.destroy(), (t = null);
       });
     var o = Vv();
-    se(o, "id", n), I(e, o), ne();
+    se(o, "id", n), I(e, o), ae();
   }
   var Wv = B("<div></div>");
   function Yv(e, r) {
-    te(r, !0);
+    ne(r, !0);
     let t = null;
     const n = "link-authentication-element",
       a = async (s) => {
@@ -16833,7 +16833,7 @@ Minimum version required to store current data is: ` +
         t == null || t.destroy(), (t = null);
       });
     var o = Wv();
-    se(o, "id", n), I(e, o), ne();
+    se(o, "id", n), I(e, o), ae();
   }
   var Gv = B(
     '<div class="text-separator svelte-3efq78"><hr class="line svelte-3efq78"/> <span class="text svelte-3efq78"><!></span> <hr class="line svelte-3efq78"/></div>',
@@ -16847,15 +16847,15 @@ Minimum version required to store current data is: ` +
   };
   function Xv(e, r) {
     le(e, Kv);
-    let t = X(r, "text", 8);
+    let t = $(r, "text", 8);
     var n = Gv(),
-      a = H(z(n), 2),
+      a = W(z(n), 2),
       o = z(a);
     Se(o, {
       size: "caption-default",
       children: (s, l) => {
         var c = qe();
-        R(() => ke(c, t())), I(s, c);
+        V(() => ke(c, t())), I(s, c);
       },
       $$slots: { default: !0 },
     }),
@@ -16863,13 +16863,13 @@ Minimum version required to store current data is: ` +
   }
   var $v = B("<div></div> <!>", 1);
   function Vd(e, r) {
-    te(r, !0);
-    const t = () => pe(s, "$translator", n),
+    ne(r, !0);
+    const t = () => ge(s, "$translator", n),
       [n, a] = Fe(),
-      o = X(r, "hideCheckoutSeparator", 3, !1),
+      o = $(r, "hideCheckoutSeparator", 3, !1),
       s = Re(mr);
     let l = null,
-      c = Z(!1);
+      c = J(!1);
     const u = `express-checkout-element-${new Date().getTime()}`,
       d = async () => {
         r.onCancel && r.onCancel();
@@ -16916,17 +16916,17 @@ Minimum version required to store current data is: ` +
         l == null || l.destroy(), (l = null);
       });
     var P = ve(),
-      b = Q(P);
+      b = ee(P);
     {
       var m = (y) => {
         var k = $v(),
-          v = Q(k),
-          w = H(v, 2);
+          v = ee(k),
+          w = W(v, 2);
         {
           var S = (x) => {
             {
               let T = h(() =>
-                t().translate(J.PaymentEntryPageExpressCheckoutDivider),
+                t().translate(Q.PaymentEntryPageExpressCheckoutDivider),
               );
               Xv(x, {
                 get text() {
@@ -16935,17 +16935,17 @@ Minimum version required to store current data is: ` +
               });
             }
           };
-          W(w, (x) => {
+          Y(w, (x) => {
             o() || x(S);
           });
         }
-        R(() => se(v, "id", u)), I(y, k);
+        V(() => se(v, "id", u)), I(y, k);
       };
-      W(b, (y) => {
+      Y(b, (y) => {
         i(c) || y(m);
       });
     }
-    I(e, P), ne(), a();
+    I(e, P), ae(), a();
   }
   var Zv = B('<div class="rc-elements svelte-kvz7kd"><!> <!> <!></div>');
   const Jv = {
@@ -16956,19 +16956,19 @@ Minimum version required to store current data is: ` +
   }`,
   };
   function Qv(e, r) {
-    te(r, !0), le(e, Jv);
-    const t = () => pe(l, "$translator", n),
+    ne(r, !0), le(e, Jv);
+    const t = () => ge(l, "$translator", n),
       [n, a] = Fe();
-    let o = X(r, "stripe", 15, null),
-      s = X(r, "elements", 15, null);
+    let o = $(r, "stripe", 15, null),
+      s = $(r, "elements", 15, null);
     const l = Re(mr),
       c = Ze.getStripeLocale(t().bcp47Locale || t().fallbackBcp47Locale);
-    let u = Z(!1),
-      d = Z(rr(r.skipEmail)),
-      p = Z(!1),
-      _ = Z(void 0),
-      g = Z("mobile"),
-      f = Z(void 0);
+    let u = J(!1),
+      d = J(rr(r.skipEmail)),
+      p = J(!1),
+      _ = J(void 0),
+      g = J("mobile"),
+      f = J(void 0);
     function P() {
       window.matchMedia && window.matchMedia("(max-width: 767px)").matches
         ? N(g, "mobile")
@@ -17047,7 +17047,7 @@ Minimum version required to store current data is: ` +
           Ze.updateElementsConfiguration(s(), r.elementsConfiguration);
       });
     var x = ve(),
-      T = Q(x);
+      T = ee(x);
     {
       var E = (A) => {
         var C = Zv(),
@@ -17071,7 +17071,7 @@ Minimum version required to store current data is: ` +
             return r.billingAddressRequired;
           },
         });
-        var D = H(M, 2);
+        var D = W(M, 2);
         {
           var j = (q) => {
             Yv(q, {
@@ -17083,11 +17083,11 @@ Minimum version required to store current data is: ` +
               onError: m,
             });
           };
-          W(D, (q) => {
+          Y(D, (q) => {
             r.skipEmail || q(j);
           });
         }
-        var U = H(D, 2);
+        var U = W(D, 2);
         Hv(U, {
           get elements() {
             return s();
@@ -17101,11 +17101,11 @@ Minimum version required to store current data is: ` +
         }),
           I(A, C);
       };
-      W(T, (A) => {
+      Y(T, (A) => {
         s() && A(E);
       });
     }
-    I(e, x), ne(), a();
+    I(e, x), ae(), a();
   }
   const eb = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
   <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 6.5a1.25 1.25 0 100-2.5 1.25 1.25 0 000 2.5zm1.25 4.5a1.25 1.25 0 10-2.5 0v4.5a1.25 1.25 0 102.5 0v-4.5z" clip-rule="evenodd" />
@@ -17137,42 +17137,42 @@ Minimum version required to store current data is: ` +
       n = z(t),
       a = z(n);
     Hd(a);
-    var o = H(n, 2),
+    var o = W(n, 2),
       s = z(o),
       l = z(s);
     Se(l, {
       size: "body-small",
       children: (d, p) => {
         var _ = qe();
-        R(() => ke(_, r.title)), I(d, _);
+        V(() => ke(_, r.title)), I(d, _);
       },
       $$slots: { default: !0 },
     });
-    var c = H(s, 2),
+    var c = W(s, 2),
       u = z(c);
     Se(u, {
       size: "body-small",
       children: (d, p) => {
         var _ = qe();
-        R(() => ke(_, r.message)), I(d, _);
+        V(() => ke(_, r.message)), I(d, _);
       },
       $$slots: { default: !0 },
     }),
       I(e, t);
   }
   function ib(e, r) {
-    te(r, !0);
-    const t = () => pe(o, "$translator", n),
+    ne(r, !0);
+    const t = () => ge(o, "$translator", n),
       [n, a] = Fe(),
       o = Re(mr);
     {
-      let s = h(() => t().translate(J.PriceUpdateTitle)),
+      let s = h(() => t().translate(Q.PriceUpdateTitle)),
         l = h(() => {
           var c;
           return t().translate(
             (c = r.subscriptionOption) != null && c.trial
-              ? J.PriceUpdateTrialMessage
-              : J.PriceUpdateBaseMessage,
+              ? Q.PriceUpdateTrialMessage
+              : Q.PriceUpdateBaseMessage,
           );
         });
       ob(e, {
@@ -17184,7 +17184,7 @@ Minimum version required to store current data is: ` +
         },
       });
     }
-    ne(), a();
+    ae(), a();
   }
   function al(e, r) {
     var n, a, o;
@@ -17220,8 +17220,8 @@ Minimum version required to store current data is: ` +
   };
   function ub(e, r) {
     var Ar, gt, Cn;
-    te(r, !0), le(e, cb);
-    const t = () => pe(s, "$translator", n),
+    ne(r, !0), le(e, cb);
+    const t = () => ge(s, "$translator", n),
       [n, a] = Fe(),
       o = Re(po),
       s = Re(mr),
@@ -17230,7 +17230,7 @@ Minimum version required to store current data is: ` +
           ? void 0
           : Ar[r.purchaseOption.id],
       c = al(r.productDetails, r.purchaseOption);
-    let u = Z(
+    let u = J(
         rr(
           ((gt = r.defaultPriceBreakdown) == null
             ? void 0
@@ -17240,10 +17240,10 @@ Minimum version required to store current data is: ` +
               : "disabled"),
         ),
       ),
-      d = Z(null),
-      p = Z(null),
-      _ = Z(rr(c.amountMicros)),
-      g = Z(rr(c.amountMicros)),
+      d = J(null),
+      p = J(null),
+      _ = J(rr(c.amountMicros)),
+      g = J(rr(c.amountMicros)),
       f = h(
         () =>
           r.defaultPriceBreakdown ?? {
@@ -17255,21 +17255,21 @@ Minimum version required to store current data is: ` +
             taxBreakdown: i(p),
           },
       ),
-      P = Z(rr(r.gatewayParams.elements_configuration)),
-      b = Z(null),
-      m = Z(null),
-      y = Z(null),
-      k = Z(rr(r.customerEmail ?? void 0)),
-      v = Z(rr(!!r.customerEmail)),
-      w = Z(!0),
-      S = Z(!1),
-      x = Z(void 0),
-      T = Z(void 0),
-      E = Z(void 0),
-      A = Z(!1),
-      C = Z(null),
+      P = J(rr(r.gatewayParams.elements_configuration)),
+      b = J(null),
+      m = J(null),
+      y = J(null),
+      k = J(rr(r.customerEmail ?? void 0)),
+      v = J(rr(!!r.customerEmail)),
+      w = J(!0),
+      S = J(!1),
+      x = J(void 0),
+      T = J(void 0),
+      E = J(void 0),
+      A = J(!1),
+      C = J(null),
       M = h(() => (i(w) || i(A) ? "loading" : i(T) ? "error" : "form")),
-      D = Z("unavailable"),
+      D = J("unavailable"),
       j = h(
         () =>
           !i(A) &&
@@ -17294,24 +17294,24 @@ Minimum version required to store current data is: ` +
       r.onPriceBreakdownUpdated(i(f));
     }),
       ur(async () => {
-        i(u) === "unavailable" && (await q(null).catch(ge));
+        i(u) === "unavailable" && (await q(null).catch(fe));
       }),
       At(() => {
         i(C) && (i(C).abort(), N(C, null));
       });
-    async function q(K, Ie) {
+    async function q(X, Ie) {
       await r.purchaseOperationHelper
         .checkoutCalculateTax(
-          K == null ? void 0 : K.countryCode,
-          K == null ? void 0 : K.postalCode,
+          X == null ? void 0 : X.countryCode,
+          X == null ? void 0 : X.postalCode,
           Ie,
         )
         .then((Ue) => {
-          const Dn = Fd({ taxCalculation: Ue, taxCustomerDetails: K });
+          const Dn = Fd({ taxCalculation: Ue, taxCustomerDetails: X });
           o.trackSDKEvent(Dn),
             Ie == null || Ie.throwIfAborted(),
             Ue.failed_reason
-              ? !K && Ue.failed_reason === Ks.invalid_tax_location
+              ? !X && Ue.failed_reason === Ks.invalid_tax_location
                 ? N(u, "pending")
                 : N(u, "disabled")
               : N(u, "calculated"),
@@ -17320,7 +17320,7 @@ Minimum version required to store current data is: ` +
             N(g, Ue.total_amount_in_micros, !0),
             N(p, Ue.tax_breakdown, !0),
             N(P, Ue.gateway_params.elements_configuration, !0),
-            N(b, K, !0);
+            N(b, X, !0);
         });
     }
     function F() {
@@ -17330,66 +17330,66 @@ Minimum version required to store current data is: ` +
       }),
         N(w, !1);
     }
-    async function O(K, Ie) {
-      N(k, Ie, !0), N(v, K, !0), await oe();
+    async function O(X, Ie) {
+      N(k, Ie, !0), N(v, X, !0), await Z();
     }
-    async function G({ complete: K, paymentMethod: Ie }) {
-      N(x, Ie, !0), N(S, K, !0), await oe();
+    async function K({ complete: X, paymentMethod: Ie }) {
+      N(x, Ie, !0), N(S, X, !0), await Z();
     }
-    async function Y(K) {
-      if ((K == null || K.preventDefault(), i(A))) return;
+    async function R(X) {
+      if ((X == null || X.preventDefault(), i(A))) return;
       const Ie = zd({ selectedPaymentMethod: i(x) ?? null });
-      o.trackSDKEvent(Ie), N(A, !0), (await _e()) ? r.onContinue() : N(A, !1);
+      o.trackSDKEvent(Ie), N(A, !0), (await pe()) ? r.onContinue() : N(A, !1);
     }
-    async function $(K, Ie) {
-      N(x, K, !0), N(k, r.customerEmail ?? Ie, !0), await Y();
+    async function G(X, Ie) {
+      N(x, X, !0), N(k, r.customerEmail ?? Ie, !0), await R();
     }
-    async function oe() {
+    async function Z() {
       i(x) !== "card" ||
         !i(v) ||
         !i(S) ||
         i(A) ||
         i(u) === "disabled" ||
         (i(u) !== "loading" && (N(D, i(u), !0), N(u, "loading")),
-        await fe(async (K) => {
+        await _e(async (X) => {
           await De()
-            .then(() => K.throwIfAborted())
-            .then(() => ce(K))
-            .then(() => K.throwIfAborted())
+            .then(() => X.throwIfAborted())
+            .then(() => ce(X))
+            .then(() => X.throwIfAborted())
             .catch((Ie) => {
-              K.aborted || ge(Ie);
+              X.aborted || fe(Ie);
             })
             .finally(() => {
-              i(u) === "loading" && !K.aborted && N(u, i(D), !0);
+              i(u) === "loading" && !X.aborted && N(u, i(D), !0);
             });
         }));
     }
-    async function _e() {
-      return await fe(async (K) => {
+    async function pe() {
+      return await _e(async (X) => {
         const Ie = i(g);
         let Ue;
         return await De()
-          .then(() => K.throwIfAborted())
-          .then(() => ce(K))
+          .then(() => X.throwIfAborted())
+          .then(() => ce(X))
           .then((Dn) => {
             Ue = Dn;
           })
-          .then(() => K.throwIfAborted())
+          .then(() => X.throwIfAborted())
           .then(de(Ie))
-          .then(() => K.throwIfAborted())
+          .then(() => X.throwIfAborted())
           .then(Pe)
-          .then(() => K.throwIfAborted())
+          .then(() => X.throwIfAborted())
           .then(() => xe(Ue))
-          .then(() => K.throwIfAborted())
+          .then(() => X.throwIfAborted())
           .then(() => !0)
-          .catch((Dn) => (K.aborted || ge(Dn), !1));
+          .catch((Dn) => (X.aborted || fe(Dn), !1));
       });
     }
-    async function fe(K) {
+    async function _e(X) {
       i(C) && i(C).abort(), N(C, new AbortController(), !0);
       const Ie = i(C).signal;
       try {
-        return await K(Ie);
+        return await X(Ie);
       } catch (Ue) {
         if (Ue instanceof DOMException && Ue.name === "AbortError")
           return Promise.resolve(void 0);
@@ -17399,77 +17399,77 @@ Minimum version required to store current data is: ` +
     async function De() {
       i(y) && (await Ze.submitElements(i(y)));
     }
-    async function ce(K) {
+    async function ce(X) {
       var ta, To;
       if (i(u) === "unavailable" || i(u) === "disabled" || !i(y) || !i(m))
         return;
       const { customerDetails: Ie, confirmationTokenId: Ue } =
         await Ze.extractTaxCustomerDetails(i(y), i(m));
       return (
-        K == null || K.throwIfAborted(),
+        X == null || X.throwIfAborted(),
         (Ie.postalCode === ((ta = i(b)) == null ? void 0 : ta.postalCode) &&
           Ie.countryCode === ((To = i(b)) == null ? void 0 : To.countryCode)) ||
-          (await q(Ie, K)),
+          (await q(Ie, X)),
         Ue && i(x) !== "card" ? Ue : void 0
       );
     }
-    function de(K) {
+    function de(X) {
       return () => {
-        if (i(g) !== K) throw new Wd();
+        if (i(g) !== X) throw new Wd();
       };
     }
     async function Pe() {
       var Ue;
-      const K = await r.purchaseOperationHelper.checkoutComplete(
+      const X = await r.purchaseOperationHelper.checkoutComplete(
           i(k),
           t().selectedLocale,
         ),
         Ie =
-          (Ue = K == null ? void 0 : K.gateway_params) == null
+          (Ue = X == null ? void 0 : X.gateway_params) == null
             ? void 0
             : Ue.client_secret;
       Ie && N(E, Ie, !0);
     }
-    async function xe(K) {
+    async function xe(X) {
       !i(m) ||
         !i(y) ||
         !i(E) ||
-        (await Ze.confirmElements(i(m), i(y), i(E), K));
+        (await Ze.confirmElements(i(m), i(y), i(E), X));
     }
-    async function ge(K) {
-      if (K instanceof Wd) N(u, "miss-match");
-      else if (K instanceof ie) {
+    async function fe(X) {
+      if (X instanceof Wd) N(u, "miss-match");
+      else if (X instanceof ie) {
         const Ie = _v({
-          errorCode: K.errorCode.toString(),
-          errorMessage: K.message,
+          errorCode: X.errorCode.toString(),
+          errorMessage: X.message,
         });
         o.trackSDKEvent(Ie),
-          K.errorCode === ee.MissingEmailError
+          X.errorCode === re.MissingEmailError
             ? N(
                 T,
-                t().translate(J.ErrorPageErrorMessageInvalidEmailError, {
+                t().translate(Q.ErrorPageErrorMessageInvalidEmailError, {
                   email: i(k),
                 }),
                 !0,
               )
-            : r.onError(K);
-      } else if (K instanceof Ia) await Ee(K);
-      else throw K;
+            : r.onError(X);
+      } else if (X instanceof Ia) await Ee(X);
+      else throw X;
     }
-    async function Ee(K) {
+    async function Ee(X) {
       const Ie = Xs({
-        errorCode: K.gatewayErrorCode ?? "",
-        errorMessage: K.message ?? "",
+        errorCode: X.gatewayErrorCode ?? "",
+        errorMessage: X.message ?? "",
       });
       o.trackSDKEvent(Ie),
-        K.code === nl.HandledFormError ||
-          (K.code === nl.UnhandledFormError
-            ? N(T, K.message, !0)
+        X.code === nl.HandledFormError ||
+          (X.code === nl.UnhandledFormError
+            ? N(T, X.message, !0)
             : r.onError(
                 new ie(
-                  ee.ErrorSettingUpPurchase,
+                  re.ErrorSettingUpPurchase,
                   "Failed to initialize payment form",
-                  K.message,
+                  X.message,
                 ),
               ));
     }
@@ -17479,28 +17479,28 @@ Minimum version required to store current data is: ` +
     var Xe = lb(),
       ye = z(Xe);
     {
-      var Me = (K) => {
+      var Me = (X) => {
         var Ie = sb(),
           Ue = z(Ie);
-        Md(Ue), I(K, Ie);
+        Md(Ue), I(X, Ie);
       };
-      W(ye, (K) => {
-        i(M) === "loading" && K(Me);
+      Y(ye, (X) => {
+        i(M) === "loading" && X(Me);
       });
     }
-    var Hr = H(ye, 2);
+    var Hr = W(ye, 2);
     {
-      var ue = (K) => {
+      var ue = (X) => {
         {
           const Ie = (ta) => {
               au(ta);
             },
             Ue = (ta) => {
               var To = qe();
-              R(() => ke(To, i(T))), I(ta, To);
+              V(() => ke(To, i(T))), I(ta, To);
             };
-          let Dn = h(() => t().translate(J.ErrorButtonTryAgain));
-          Gs(K, {
+          let Dn = h(() => t().translate(Q.ErrorButtonTryAgain));
+          Gs(X, {
             title: null,
             type: "error",
             get closeButtonTitle() {
@@ -17513,17 +17513,17 @@ Minimum version required to store current data is: ` +
           });
         }
       };
-      W(Hr, (K) => {
-        i(M) === "error" && K(ue);
+      Y(Hr, (X) => {
+        i(M) === "error" && X(ue);
       });
     }
-    var He = H(Hr, 2),
+    var He = W(Hr, 2),
       er = z(He);
     let jr;
     var bt = z(er),
       ln = z(bt);
     {
-      let K = h(() => !!r.customerEmail),
+      let X = h(() => !!r.customerEmail),
         Ie = h(() => i(u) !== "disabled");
       Qv(ln, {
         get stripeAccountId() {
@@ -17542,7 +17542,7 @@ Minimum version required to store current data is: ` +
           return r.forceEnableWalletMethods;
         },
         get skipEmail() {
-          return i(K);
+          return i(X);
         },
         get billingAddressRequired() {
           return i(Ie);
@@ -17550,8 +17550,8 @@ Minimum version required to store current data is: ` +
         onLoadingComplete: F,
         onError: Ee,
         onEmailChange: O,
-        onPaymentInfoChange: G,
-        onExpressCheckoutElementSubmit: $,
+        onPaymentInfoChange: K,
+        onExpressCheckoutElementSubmit: G,
         get expressCheckoutOptions() {
           return i(U);
         },
@@ -17569,7 +17569,7 @@ Minimum version required to store current data is: ` +
         },
       });
     }
-    var kt = H(bt, 2);
+    var kt = W(bt, 2);
     let ra;
     var Kt = z(kt);
     ib(Kt, {
@@ -17577,11 +17577,11 @@ Minimum version required to store current data is: ` +
         return l;
       },
     });
-    var Oa = H(kt, 2);
+    var Oa = W(kt, 2);
     let Di;
     var Ai = z(Oa);
     {
-      let K = h(() => !i(j)),
+      let X = h(() => !i(j)),
         Ie = h(() => {
           var Ue;
           return (Ue = r.brandingInfo) != null &&
@@ -17591,7 +17591,7 @@ Minimum version required to store current data is: ` +
         });
       kv(Ai, {
         get disabled() {
-          return i(K);
+          return i(X);
         },
         get subscriptionOption() {
           return l;
@@ -17601,7 +17601,7 @@ Minimum version required to store current data is: ` +
         },
       });
     }
-    var be = H(Ai, 2),
+    var be = W(Ai, 2),
       Oe = z(be);
     dv(Oe, {
       get brandingInfo() {
@@ -17614,7 +17614,7 @@ Minimum version required to store current data is: ` +
         return r.termsAndConditionsUrl;
       },
     }),
-      R(() => {
+      V(() => {
         (jr = ir(er, 1, "rc-checkout-form-container svelte-zfhfge", null, jr, {
           invisible: i(M) !== "form",
         })),
@@ -17630,9 +17630,9 @@ Minimum version required to store current data is: ` +
             "fully-hidden": i(M) !== "form",
           }));
       }),
-      Zr("submit", He, Y),
+      Zr("submit", He, R),
       I(e, Xe),
-      ne(),
+      ae(),
       a();
   }
   function db(e) {
@@ -17756,7 +17756,7 @@ Minimum version required to store current data is: ` +
         s = r * o;
         break;
       default:
-        (s = 0), ae.errorLog(`Unknown period unit: ${t}`);
+        (s = 0), oe.errorLog(`Unknown period unit: ${t}`);
     }
     const l = s > 0 ? n / s : 0,
       c = s > 0 ? a / s : 0,
@@ -17766,7 +17766,7 @@ Minimum version required to store current data is: ` +
   const _b = (e) => {
       var r;
       return e.base == null
-        ? (ae.debugLog("Missing base phase for subscription option. Ignoring."),
+        ? (oe.debugLog("Missing base phase for subscription option. Ignoring."),
           null)
         : {
             id: e.id,
@@ -17784,7 +17784,7 @@ Minimum version required to store current data is: ` +
     },
     gb = (e) =>
       e.base_price == null
-        ? (ae.debugLog(
+        ? (oe.debugLog(
             "Missing base price for non-subscription option. Ignoring.",
           ),
           null)
@@ -17808,7 +17808,7 @@ Minimum version required to store current data is: ` +
         Object.keys(n).length === 0)
       )
         return (
-          ae.debugLog(
+          oe.debugLog(
             `Product ${e.identifier} has no purchase options. Ignoring.`,
           ),
           null
@@ -17816,7 +17816,7 @@ Minimum version required to store current data is: ` +
       const a = e.default_purchase_option_id,
         o = a && a in e.purchase_options ? n[a] : null;
       return o == null
-        ? (ae.debugLog(
+        ? (oe.debugLog(
             `Product ${e.identifier} has no default purchase option. Ignoring.`,
           ),
           null)
@@ -17851,7 +17851,7 @@ Minimum version required to store current data is: ` +
         Object.keys(n).length === 0)
       )
         return (
-          ae.debugLog(
+          oe.debugLog(
             `Product ${e.identifier} has no subscription options. Ignoring.`,
           ),
           null
@@ -17860,14 +17860,14 @@ Minimum version required to store current data is: ` +
         o = a && a in n ? n[a] : null;
       if (o == null)
         return (
-          ae.debugLog(
+          oe.debugLog(
             `Product ${e.identifier} has no default subscription option. Ignoring.`,
           ),
           null
         );
       const s = o.base.price;
       return s == null
-        ? (ae.debugLog(
+        ? (oe.debugLog(
             `Product ${e.identifier} default option has no base price. Ignoring.`,
           ),
           null)
@@ -17963,9 +17963,9 @@ Minimum version required to store current data is: ` +
   };
   function ci(e, r) {
     le(e, wb);
-    let t = X(r, "direction", 8);
+    let t = $(r, "direction", 8);
     var n = kb();
-    R(() => ir(n, 0, `arrow ${t() ?? ""}`, "svelte-1eerlbf")), I(e, n);
+    V(() => ir(n, 0, `arrow ${t() ?? ""}`, "svelte-1eerlbf")), I(e, n);
   }
   var Pb = cr(
     '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="arrow"><path d="M15.41 7.41L14 6L8 12L14 18L15.41 16.59L10.83 12L15.41 7.41Z" class="arrow-fill svelte-159d2rl" fill-opacity="0.7"></path></svg>',
@@ -18055,9 +18055,9 @@ Minimum version required to store current data is: ` +
     "chevron-down": ci,
   };
   function fo(e, r) {
-    te(r, !0);
+    ne(r, !0);
     const t = Nb[r.name];
-    let n = Z(rr({}));
+    let n = J(rr({}));
     if (r.name.startsWith("chevron")) {
       const a = r.name.split("-")[1];
       N(n, { direction: a }, !0);
@@ -18066,7 +18066,7 @@ Minimum version required to store current data is: ` +
       e,
       Ke(() => i(n)),
     ),
-      ne();
+      ae();
   }
   var Lb = B(
       '<span class="rc-sandbox-only-error svelte-1dod9xz"><!></span> <br/> <br/>',
@@ -18079,111 +18079,111 @@ Minimum version required to store current data is: ` +
     code: "a.svelte-1dod9xz {color:var(--rc-color-grey-text-dark);}.rc-sandbox-only-error.svelte-1dod9xz {font-weight:bold;}",
   };
   function sl(e, r) {
-    te(r, !0), le(e, Rb);
-    const t = () => pe(l, "$translator", n),
+    ne(r, !0), le(e, Rb);
+    const t = () => ge(l, "$translator", n),
       [n, a] = Fe(),
-      o = X(r, "fullWidth", 3, !1),
+      o = $(r, "fullWidth", 3, !1),
       s = h(
         () =>
           r.lastError ??
-          new ie(ee.UnknownError, "Unknown error without state set."),
+          new ie(re.UnknownError, "Unknown error without state set."),
       ),
       l = Re(mr),
       c = h(
         () =>
-          i(s).errorCode === ee.StripeTaxNotActive ||
-          i(s).errorCode === ee.StripeInvalidTaxOriginAddress ||
-          i(s).errorCode === ee.StripeMissingRequiredPermission,
+          i(s).errorCode === re.StripeTaxNotActive ||
+          i(s).errorCode === re.StripeInvalidTaxOriginAddress ||
+          i(s).errorCode === re.StripeMissingRequiredPermission,
       );
     ur(() => {
-      ae.errorLog(
-        `Displayed error: ${ee[i(s).errorCode]}. Message: ${i(s).message ?? "None"}. Underlying error: ${i(s).underlyingErrorMessage ?? "None"}`,
+      oe.errorLog(
+        `Displayed error: ${re[i(s).errorCode]}. Message: ${i(s).message ?? "None"}. Underlying error: ${i(s).underlyingErrorMessage ?? "None"}`,
       );
     });
     function u() {
-      return i(s).errorCode === ee.AlreadyPurchasedError
-        ? t().translate(J.ErrorPageCloseButtonTitle, {
+      return i(s).errorCode === re.AlreadyPurchasedError
+        ? t().translate(Q.ErrorPageCloseButtonTitle, {
             appName: r.appName ?? "App",
           })
         : i(c)
-          ? t().translate(J.ErrorButtonClose)
-          : t().translate(J.ErrorButtonTryAgain);
+          ? t().translate(Q.ErrorButtonClose)
+          : t().translate(Q.ErrorButtonTryAgain);
     }
     function d() {
       switch (i(s).errorCode) {
-        case ee.AlreadyPurchasedError:
+        case re.AlreadyPurchasedError:
           return r.productDetails.productType === ct.Subscription
-            ? t().translate(J.ErrorPageErrorTitleAlreadySubscribed, {
+            ? t().translate(Q.ErrorPageErrorTitleAlreadySubscribed, {
                 productTitle: r.productDetails.title,
               })
-            : t().translate(J.ErrorPageErrorTitleAlreadyPurchased, {
+            : t().translate(Q.ErrorPageErrorTitleAlreadyPurchased, {
                 productTitle: r.productDetails.title,
               });
-        case ee.StripeTaxNotActive:
-          return t().translate(J.ErrorPageErrorTitleStripeTaxNotActive);
-        case ee.StripeInvalidTaxOriginAddress:
+        case re.StripeTaxNotActive:
+          return t().translate(Q.ErrorPageErrorTitleStripeTaxNotActive);
+        case re.StripeInvalidTaxOriginAddress:
           return t().translate(
-            J.ErrorPageErrorTitleStripeInvalidTaxOriginAddress,
+            Q.ErrorPageErrorTitleStripeInvalidTaxOriginAddress,
           );
-        case ee.StripeMissingRequiredPermission:
+        case re.StripeMissingRequiredPermission:
           return t().translate(
-            J.ErrorPageErrorTitleStripeMissingRequiredPermission,
+            Q.ErrorPageErrorTitleStripeMissingRequiredPermission,
           );
         default:
-          return t().translate(J.ErrorPageErrorTitleOtherErrors);
+          return t().translate(Q.ErrorPageErrorTitleOtherErrors);
       }
     }
     function p() {
       const f = i(s).getErrorCode();
       switch (i(s).errorCode) {
-        case ee.ErrorSettingUpPurchase:
-        case ee.InvalidPaddleAPIKeyError:
-          return t().translate(J.ErrorPageErrorMessageErrorSettingUpPurchase, {
+        case re.ErrorSettingUpPurchase:
+        case re.InvalidPaddleAPIKeyError:
+          return t().translate(Q.ErrorPageErrorMessageErrorSettingUpPurchase, {
             errorCode: f,
           });
-        case ee.ErrorChargingPayment:
-          return t().translate(J.ErrorPageErrorMessageErrorChargingPayment, {
+        case re.ErrorChargingPayment:
+          return t().translate(Q.ErrorPageErrorMessageErrorChargingPayment, {
             errorCode: f,
           });
-        case ee.AlreadyPurchasedError:
+        case re.AlreadyPurchasedError:
           return r.productDetails.productType === ct.Subscription
-            ? t().translate(J.ErrorPageErrorMessageAlreadySubscribed, {
+            ? t().translate(Q.ErrorPageErrorMessageAlreadySubscribed, {
                 errorCode: f,
               })
-            : t().translate(J.ErrorPageErrorMessageAlreadyPurchased, {
+            : t().translate(Q.ErrorPageErrorMessageAlreadyPurchased, {
                 errorCode: f,
               });
-        case ee.StripeTaxNotActive:
-          return t().translate(J.ErrorPageErrorMessageStripeTaxNotActive, {
+        case re.StripeTaxNotActive:
+          return t().translate(Q.ErrorPageErrorMessageStripeTaxNotActive, {
             errorCode: f,
           });
-        case ee.StripeInvalidTaxOriginAddress:
+        case re.StripeInvalidTaxOriginAddress:
           return t().translate(
-            J.ErrorPageErrorMessageStripeInvalidTaxOriginAddress,
+            Q.ErrorPageErrorMessageStripeInvalidTaxOriginAddress,
             { errorCode: f },
           );
-        case ee.StripeMissingRequiredPermission:
+        case re.StripeMissingRequiredPermission:
           return t().translate(
-            J.ErrorPageErrorMessageStripeMissingRequiredPermission,
+            Q.ErrorPageErrorMessageStripeMissingRequiredPermission,
             { errorCode: f },
           );
-        case ee.NetworkError:
-          return t().translate(J.ErrorPageErrorMessageNetworkError, {
+        case re.NetworkError:
+          return t().translate(Q.ErrorPageErrorMessageNetworkError, {
             errorCode: f,
           });
         default:
-          return t().translate(J.ErrorPageErrorMessageUnknownError, {
+          return t().translate(Q.ErrorPageErrorMessageUnknownError, {
             errorCode: f,
           });
       }
     }
     function _() {
-      return i(s).errorCode === ee.AlreadyPurchasedError
-        ? J.ErrorPageTroubleAccessing
-        : J.ErrorPageIfErrorPersists;
+      return i(s).errorCode === re.AlreadyPurchasedError
+        ? Q.ErrorPageTroubleAccessing
+        : Q.ErrorPageIfErrorPersists;
     }
     function g() {
-      return i(s).errorCode === ee.AlreadyPurchasedError ? "success" : "error";
+      return i(s).errorCode === re.AlreadyPurchasedError ? "success" : "error";
     }
     {
       const f = (y) => {
@@ -18198,29 +18198,29 @@ Minimum version required to store current data is: ` +
         },
         P = (y) => {
           var k = Ub(),
-            v = Q(k);
+            v = ee(k);
           {
             var w = (E) => {
               var A = Lb(),
-                C = Q(A),
+                C = ee(A),
                 M = z(C);
               rt(M, {
                 get key() {
-                  return J.ErrorPageErrorMessageOnlyInSandbox;
+                  return Q.ErrorPageErrorMessageOnlyInSandbox;
                 },
               }),
                 I(E, A);
             };
-            W(v, (E) => {
+            Y(v, (E) => {
               i(c) && E(w);
             });
           }
-          var S = H(v),
-            x = H(S);
+          var S = W(v),
+            x = W(S);
           {
             var T = (E) => {
               var A = Bb(),
-                C = Q(A);
+                C = ee(A);
               {
                 let j = h(_);
                 rt(C, {
@@ -18229,19 +18229,19 @@ Minimum version required to store current data is: ` +
                   },
                 });
               }
-              var M = H(C, 2),
+              var M = W(C, 2),
                 D = z(M);
-              R(() => {
+              V(() => {
                 se(M, "href", `mailto:${r.supportEmail ?? ""}`),
                   ke(D, r.supportEmail);
               }),
                 I(E, A);
             };
-            W(x, (E) => {
+            Y(x, (E) => {
               !i(c) && r.supportEmail && E(T);
             });
           }
-          R((E) => ke(S, ` ${E ?? ""} `), [p]), I(y, k);
+          V((E) => ke(S, ` ${E ?? ""} `), [p]), I(y, k);
         };
       let b = h(d),
         m = h(u);
@@ -18264,16 +18264,16 @@ Minimum version required to store current data is: ` +
         $$slots: { icon: !0, message: !0 },
       });
     }
-    ne(), a();
+    ae(), a();
   }
   function ll(e, r) {
-    te(r, !1);
-    const t = () => pe(u, "$translator", n),
+    ne(r, !1);
+    const t = () => ge(u, "$translator", n),
       [n, a] = Fe();
-    let o = X(r, "onContinue", 8),
-      s = X(r, "title", 8, void 0),
-      l = X(r, "closeButtonTitle", 8, void 0),
-      c = X(r, "fullWidth", 8, !1);
+    let o = $(r, "onContinue", 8),
+      s = $(r, "title", 8, void 0),
+      l = $(r, "closeButtonTitle", 8, void 0),
+      c = $(r, "fullWidth", 8, !1);
     const u = Re(mr),
       d = Re(po);
     function p() {
@@ -18291,16 +18291,16 @@ Minimum version required to store current data is: ` +
           () => (
             Qe(s()),
             t(),
-            Qe(J),
-            Ve(() => s() ?? t().translate(J.SuccessPagePurchaseSuccessful))
+            Qe(Q),
+            Ve(() => s() ?? t().translate(Q.SuccessPagePurchaseSuccessful))
           ),
         ),
         f = en(
           () => (
             Qe(l()),
             t(),
-            Qe(J),
-            Ve(() => l() ?? t().translate(J.SuccessPageButtonClose))
+            Qe(Q),
+            Ve(() => l() ?? t().translate(Q.SuccessPageButtonClose))
           ),
         );
       Gs(e, {
@@ -18319,7 +18319,7 @@ Minimum version required to store current data is: ` +
         $$slots: { icon: !0 },
       });
     }
-    ne(), a();
+    ae(), a();
   }
   function Vb(e) {
     Md(e);
@@ -18338,11 +18338,11 @@ Minimum version required to store current data is: ` +
   }`,
   };
   function Yb(e, r) {
-    te(r, !1), le(e, Wb);
-    const t = () => pe(l, "$translator", n),
+    ne(r, !1), le(e, Wb);
+    const t = () => ge(l, "$translator", n),
       [n, a] = Fe();
-    let o = X(r, "isExpanded", 12, !0),
-      s = X(r, "children", 8);
+    let o = $(r, "isExpanded", 12, !0),
+      s = $(r, "children", 8);
     const l = Re(mr);
     function c() {
       o(!o());
@@ -18355,17 +18355,17 @@ Minimum version required to store current data is: ` +
       size: "label-default",
       children: (v, w) => {
         var S = ve(),
-          x = Q(S);
+          x = ee(S);
         {
           var T = (A) => {
               var C = qe();
-              R(
+              V(
                 (M) => ke(C, M),
                 [
                   () => (
                     t(),
-                    Qe(J),
-                    Ve(() => t().translate(J.PricingDropdownHideDetails))
+                    Qe(Q),
+                    Ve(() => t().translate(Q.PricingDropdownHideDetails))
                   ),
                 ],
               ),
@@ -18373,19 +18373,19 @@ Minimum version required to store current data is: ` +
             },
             E = (A) => {
               var C = qe();
-              R(
+              V(
                 (M) => ke(C, M),
                 [
                   () => (
                     t(),
-                    Qe(J),
-                    Ve(() => t().translate(J.PricingDropdownShowDetails))
+                    Qe(Q),
+                    Ve(() => t().translate(Q.PricingDropdownShowDetails))
                   ),
                 ],
               ),
                 I(A, C);
             };
-          W(x, (A) => {
+          Y(x, (A) => {
             o() ? A(T) : A(E, !1);
           });
         }
@@ -18393,7 +18393,7 @@ Minimum version required to store current data is: ` +
       },
       $$slots: { default: !0 },
     });
-    var _ = H(p, 2),
+    var _ = W(p, 2),
       g = z(_);
     {
       var f = (v) => {
@@ -18402,16 +18402,16 @@ Minimum version required to store current data is: ` +
         P = (v) => {
           fo(v, { name: "chevron-down" });
         };
-      W(g, (v) => {
+      Y(g, (v) => {
         o() ? v(f) : v(P, !1);
       });
     }
-    var b = H(d, 2);
+    var b = W(d, 2);
     let m;
     var y = z(b),
       k = z(y);
     ar(k, () => s() ?? Ne),
-      R(() => {
+      V(() => {
         se(d, "aria-expanded", o()),
           (m = ir(b, 1, "rcb-pricing-dropdown-content svelte-v5skdw", null, m, {
             collapsed: !o(),
@@ -18422,7 +18422,7 @@ Minimum version required to store current data is: ` +
         v.key === "Enter" || v.key === " " ? c() : null,
       ),
       I(e, u),
-      ne(),
+      ae(),
       a();
   }
   var Gb = B(
@@ -18446,7 +18446,7 @@ Minimum version required to store current data is: ` +
   };
   function Xb(e, r) {
     le(e, Kb);
-    let t = X(r, "children", 8);
+    let t = $(r, "children", 8);
     var n = Gb(),
       a = z(n);
     ar(a, () => t() ?? Ne), I(e, n);
@@ -18548,8 +18548,8 @@ Minimum version required to store current data is: ` +
   }`,
   };
   function sk(e, r) {
-    te(r, !0), le(e, ik);
-    const t = () => pe(l, "$translator", n),
+    ne(r, !0), le(e, ik);
+    const t = () => ge(l, "$translator", n),
       [n, a] = Fe(),
       o = (m) => {
         var y = ok(),
@@ -18557,102 +18557,102 @@ Minimum version required to store current data is: ` +
         {
           var v = (j) => {
             var U = Qb(),
-              q = Q(U),
+              q = ee(U),
               F = z(q),
               O = z(F),
-              G = z(O);
+              K = z(O);
+            Se(K, {
+              size: "body-small",
+              children: (Pe, xe) => {
+                var fe = qe();
+                V(
+                  (Ee) => ke(fe, Ee),
+                  [() => t().translate(Q.PricingTableSubtotal)],
+                ),
+                  I(Pe, fe);
+              },
+              $$slots: { default: !0 },
+            });
+            var R = W(F, 2),
+              G = z(R);
             Se(G, {
               size: "body-small",
               children: (Pe, xe) => {
-                var ge = qe();
-                R(
-                  (Ee) => ke(ge, Ee),
-                  [() => t().translate(J.PricingTableSubtotal)],
-                ),
-                  I(Pe, ge);
-              },
-              $$slots: { default: !0 },
-            });
-            var Y = H(F, 2),
-              $ = z(Y);
-            Se($, {
-              size: "body-small",
-              children: (Pe, xe) => {
-                var ge = qe();
-                R(
-                  (Ee) => ke(ge, Ee),
+                var fe = qe();
+                V(
+                  (Ee) => ke(fe, Ee),
                   [() => t().formatPrice(i(u), r.priceBreakdown.currency)],
                 ),
-                  I(Pe, ge);
+                  I(Pe, fe);
               },
               $$slots: { default: !0 },
             });
-            var oe = H(q, 2),
-              _e = z(oe),
-              fe = z(_e),
-              De = z(fe);
+            var Z = W(q, 2),
+              pe = z(Z),
+              _e = z(pe),
+              De = z(_e);
             Se(De, {
               size: "body-small",
               children: (Pe, xe) => {
-                var ge = qe();
-                R(
+                var fe = qe();
+                V(
                   (Ee) =>
                     ke(
-                      ge,
+                      fe,
                       `${Ee ?? ""}${r.promotionalPricePhase && "name" in r.promotionalPricePhase && r.promotionalPricePhase.name ? `: ${r.promotionalPricePhase.name}` : ""}${i(_) ?? ""}`,
                     ),
-                  [() => t().translate(J.PricingTableDiscount)],
+                  [() => t().translate(Q.PricingTableDiscount)],
                 ),
-                  I(Pe, ge);
+                  I(Pe, fe);
               },
               $$slots: { default: !0 },
             });
-            var ce = H(_e, 2),
+            var ce = W(pe, 2),
               de = z(ce);
             Se(de, {
               size: "body-small",
               children: (Pe, xe) => {
-                var ge = qe();
-                R(
-                  (Ee) => ke(ge, `-${Ee ?? ""}`),
+                var fe = qe();
+                V(
+                  (Ee) => ke(fe, `-${Ee ?? ""}`),
                   [() => t().formatPrice(i(d), r.priceBreakdown.currency)],
                 ),
-                  I(Pe, ge);
+                  I(Pe, fe);
               },
               $$slots: { default: !0 },
             }),
               I(j, U);
           };
-          W(k, (j) => {
+          Y(k, (j) => {
             r.hasDiscount && j(v);
           });
         }
-        var w = H(k, 2);
+        var w = W(k, 2);
         {
           var S = (j) => {
             var U = nk(),
-              q = Q(U),
+              q = ee(U),
               F = z(q),
               O = z(F);
             Se(O, {
               size: "body-small",
-              children: (fe, De) => {
+              children: (_e, De) => {
                 var ce = qe();
-                R(
+                V(
                   (de) => ke(ce, de),
-                  [() => t().translate(J.PricingTotalExcludingTax)],
+                  [() => t().translate(Q.PricingTotalExcludingTax)],
                 ),
-                  I(fe, ce);
+                  I(_e, ce);
               },
               $$slots: { default: !0 },
             });
-            var G = H(F, 2),
-              Y = z(G);
-            Se(Y, {
+            var K = W(F, 2),
+              R = z(K);
+            Se(R, {
               size: "body-small",
-              children: (fe, De) => {
+              children: (_e, De) => {
                 var ce = qe();
-                R(
+                V(
                   (de) => ke(ce, de),
                   [
                     () =>
@@ -18662,37 +18662,37 @@ Minimum version required to store current data is: ` +
                       ),
                   ],
                 ),
-                  I(fe, ce);
+                  I(_e, ce);
               },
               $$slots: { default: !0 },
             });
-            var $ = H(q, 2);
+            var G = W(q, 2);
             {
-              var oe = (fe) => {
+              var Z = (_e) => {
                   var De = ek(),
                     ce = z(De),
                     de = z(ce);
                   Se(de, {
                     size: "body-small",
-                    children: (ge, Ee) => {
+                    children: (fe, Ee) => {
                       var ze = qe();
-                      R(
+                      V(
                         (Xe) => ke(ze, Xe),
-                        [() => t().translate(J.PricingTableTax)],
+                        [() => t().translate(Q.PricingTableTax)],
                       ),
-                        I(ge, ze);
+                        I(fe, ze);
                     },
                     $$slots: { default: !0 },
                   });
-                  var Pe = H(ce, 2),
+                  var Pe = W(ce, 2),
                     xe = z(Pe);
                   Se(xe, {
                     size: "body-small",
-                    children: (ge, Ee) => {
-                      Xb(ge, {
+                    children: (fe, Ee) => {
+                      Xb(fe, {
                         children: (ze, Xe) => {
                           var ye = qe();
-                          R(
+                          V(
                             (Me) => ke(ye, Me),
                             [
                               () =>
@@ -18709,28 +18709,28 @@ Minimum version required to store current data is: ` +
                     },
                     $$slots: { default: !0 },
                   }),
-                    I(fe, De);
+                    I(_e, De);
                 },
-                _e = (fe) => {
+                pe = (_e) => {
                   var De = ve(),
-                    ce = Q(De);
+                    ce = ee(De);
                   {
                     var de = (xe) => {
-                        var ge = rk(),
-                          Ee = z(ge),
+                        var fe = rk(),
+                          Ee = z(fe),
                           ze = z(Ee),
-                          Xe = H(Ee, 2),
+                          Xe = W(Ee, 2),
                           ye = z(Xe);
                         Se(ye, {
                           size: "body-small",
                           children: (Me, Hr) => {
                             var ue = qe();
-                            R(
+                            V(
                               (He) => ke(ue, He),
                               [
                                 () =>
                                   t().translate(
-                                    J.PricingTableEnterBillingAddressToCalculate,
+                                    Q.PricingTableEnterBillingAddressToCalculate,
                                   ),
                               ],
                             ),
@@ -18738,19 +18738,19 @@ Minimum version required to store current data is: ` +
                           },
                           $$slots: { default: !0 },
                         }),
-                          R(
+                          V(
                             (Me) => ke(ze, Me),
-                            [() => t().translate(J.PricingTableTax)],
+                            [() => t().translate(Q.PricingTableTax)],
                           ),
-                          I(xe, ge);
+                          I(xe, fe);
                       },
                       Pe = (xe) => {
-                        var ge = ve(),
-                          Ee = Q(ge);
+                        var fe = ve(),
+                          Ee = ee(fe);
                         {
                           var ze = (Xe) => {
                             var ye = ve(),
-                              Me = Q(ye);
+                              Me = ee(ye);
                             qt(
                               Me,
                               17,
@@ -18764,18 +18764,18 @@ Minimum version required to store current data is: ` +
                                   size: "body-small",
                                   children: (kt, ra) => {
                                     var Kt = qe();
-                                    R(() => ke(Kt, i(ue).display_name)),
+                                    V(() => ke(Kt, i(ue).display_name)),
                                       I(kt, Kt);
                                   },
                                   $$slots: { default: !0 },
                                 });
-                                var bt = H(er, 2),
+                                var bt = W(er, 2),
                                   ln = z(bt);
                                 Se(ln, {
                                   size: "body-small",
                                   children: (kt, ra) => {
                                     var Kt = qe();
-                                    R(
+                                    V(
                                       (Oa) => ke(Kt, Oa),
                                       [
                                         () =>
@@ -18794,7 +18794,7 @@ Minimum version required to store current data is: ` +
                             ),
                               I(Xe, ye);
                           };
-                          W(
+                          Y(
                             Ee,
                             (Xe) => {
                               r.priceBreakdown.taxBreakdown !== null && Xe(ze);
@@ -18802,9 +18802,9 @@ Minimum version required to store current data is: ` +
                             !0,
                           );
                         }
-                        I(xe, ge);
+                        I(xe, fe);
                       };
-                    W(
+                    Y(
                       ce,
                       (xe) => {
                         r.priceBreakdown.taxCalculationStatus === "pending"
@@ -18814,21 +18814,21 @@ Minimum version required to store current data is: ` +
                       !0,
                     );
                   }
-                  I(fe, De);
+                  I(_e, De);
                 };
-              W($, (fe) => {
+              Y(G, (_e) => {
                 r.priceBreakdown.taxCalculationStatus === "loading"
-                  ? fe(oe)
-                  : fe(_e, !1);
+                  ? _e(Z)
+                  : _e(pe, !1);
               });
             }
             I(j, U);
           };
-          W(w, (j) => {
+          Y(w, (j) => {
             i(c) && j(S);
           });
         }
-        var x = H(w, 2);
+        var x = W(w, 2);
         {
           var T = (j) => {
             var U = ak(),
@@ -18836,31 +18836,31 @@ Minimum version required to store current data is: ` +
               F = z(q);
             Se(F, {
               size: "body-small",
-              children: (Y, $) => {
-                var oe = qe();
-                R(
-                  (_e) => ke(oe, _e),
+              children: (R, G) => {
+                var Z = qe();
+                V(
+                  (pe) => ke(Z, pe),
                   [
                     () =>
-                      t().translate(J.PricingTableTrialEnds, {
+                      t().translate(Q.PricingTableTrialEnds, {
                         formattedTrialEndDate: t().translateDate(i(s), {
                           dateStyle: "medium",
                         }),
                       }),
                   ],
                 ),
-                  I(Y, oe);
+                  I(R, Z);
               },
               $$slots: { default: !0 },
             });
-            var O = H(q, 2),
-              G = z(O);
-            Se(G, {
+            var O = W(q, 2),
+              K = z(O);
+            Se(K, {
               size: "body-small",
-              children: (Y, $) => {
-                var oe = qe();
-                R(
-                  (_e) => ke(oe, _e),
+              children: (R, G) => {
+                var Z = qe();
+                V(
+                  (pe) => ke(Z, pe),
                   [
                     () =>
                       t().formatPrice(
@@ -18869,38 +18869,38 @@ Minimum version required to store current data is: ` +
                       ),
                   ],
                 ),
-                  I(Y, oe);
+                  I(R, Z);
               },
               $$slots: { default: !0 },
             }),
               I(j, U);
           };
-          W(x, (j) => {
+          Y(x, (j) => {
             i(s) && j(T);
           });
         }
-        var E = H(x, 2),
+        var E = W(x, 2),
           A = z(E),
           C = z(A);
         Se(C, {
           size: "body-small",
           children: (j, U) => {
             var q = qe();
-            R(
+            V(
               (F) => ke(q, F),
-              [() => t().translate(J.PricingTableTotalDueToday)],
+              [() => t().translate(Q.PricingTableTotalDueToday)],
             ),
               I(j, q);
           },
           $$slots: { default: !0 },
         });
-        var M = H(A, 2),
+        var M = W(A, 2),
           D = z(M);
         Se(D, {
           size: "body-small",
           children: (j, U) => {
             var q = qe();
-            R(
+            V(
               (F) => ke(q, F),
               [() => t().formatPrice(i(p), r.priceBreakdown.currency)],
             ),
@@ -18971,7 +18971,7 @@ Minimum version required to store current data is: ` +
         return w ? ` (${w})` : "";
       });
     var g = ve(),
-      f = Q(g);
+      f = ee(g);
     {
       var P = (m) => {
           Yb(m, {
@@ -18984,11 +18984,11 @@ Minimum version required to store current data is: ` +
         b = (m) => {
           o(m);
         };
-      W(f, (m) => {
+      Y(f, (m) => {
         i(c) ? m(P) : m(b, !1);
       });
     }
-    I(e, g), ne(), a();
+    I(e, g), ae(), a();
   }
   var lk = B('<div class="rcb-subscribe-to svelte-sdtx9l"><!></div>'),
     ck = B('<span class="rcb-product-description svelte-sdtx9l"><!></span>'),
@@ -19003,9 +19003,9 @@ Minimum version required to store current data is: ` +
   }`,
   };
   function pk(e, r) {
-    te(r, !1), le(e, dk);
-    let t = X(r, "productDetails", 8),
-      n = X(r, "showProductDescription", 8);
+    ne(r, !1), le(e, dk);
+    let t = $(r, "productDetails", 8),
+      n = $(r, "showProductDescription", 8);
     const a = t().productType === ct.Subscription;
     Ln();
     var o = uk(),
@@ -19023,7 +19023,7 @@ Minimum version required to store current data is: ` +
               );
               rt(P, {
                 get key() {
-                  return Qe(J), Ve(() => J.ProductInfoSubscribeTo);
+                  return Qe(Q), Ve(() => Q.ProductInfoSubscribeTo);
                 },
                 get variables() {
                   return i(m);
@@ -19035,11 +19035,11 @@ Minimum version required to store current data is: ` +
         }),
           I(_, g);
       };
-      W(s, (_) => {
+      Y(s, (_) => {
         a && _(l);
       });
     }
-    var c = H(s, 2),
+    var c = W(s, 2),
       u = z(c);
     Se(u, {
       size: "heading-lg",
@@ -19049,7 +19049,7 @@ Minimum version required to store current data is: ` +
           let f = en(() => (Qe(t()), Ve(() => ({ productTitle: t().title }))));
           rt(_, {
             get key() {
-              return Qe(J), Ve(() => J.ProductInfoProductTitle);
+              return Qe(Q), Ve(() => Q.ProductInfoProductTitle);
             },
             get variables() {
               return i(f);
@@ -19059,7 +19059,7 @@ Minimum version required to store current data is: ` +
       },
       $$slots: { default: !0 },
     });
-    var d = H(c, 2);
+    var d = W(c, 2);
     {
       var p = (_) => {
         var g = ck(),
@@ -19075,7 +19075,7 @@ Minimum version required to store current data is: ` +
               );
               rt(P, {
                 get key() {
-                  return Qe(J), Ve(() => J.ProductInfoProductDescription);
+                  return Qe(Q), Ve(() => Q.ProductInfoProductDescription);
                 },
                 get variables() {
                   return i(m);
@@ -19087,11 +19087,11 @@ Minimum version required to store current data is: ` +
         }),
           I(_, g);
       };
-      W(d, (_) => {
+      Y(d, (_) => {
         Qe(n()), Qe(t()), Ve(() => n() && t().description) && _(p);
       });
     }
-    I(e, o), ne();
+    I(e, o), ae();
   }
   var _k = B("<div><!></div>"),
     gk = B("<div><!> <!></div>"),
@@ -19103,8 +19103,8 @@ Minimum version required to store current data is: ` +
     code: ".rcb-product-price-container.svelte-17etw2v {display:flex;flex-direction:column;justify-content:space-between;gap:var(--rc-spacing-gapMedium-mobile);color:var(--rc-color-grey-text-dark);}",
   };
   function hk(e, r) {
-    te(r, !0), le(e, mk);
-    const t = () => pe(o, "$translator", n),
+    ne(r, !0), le(e, mk);
+    const t = () => ge(o, "$translator", n),
       [n, a] = Fe(),
       o = Re(mr),
       s = h(() => {
@@ -19133,7 +19133,7 @@ Minimum version required to store current data is: ` +
         var D, j;
         return (D = r.introPricePhase) != null && D.period
           ? i(l)
-            ? t().translate(J.ProductInfoIntroPricePhasePaidOnce)
+            ? t().translate(Q.ProductInfoIntroPricePhasePaidOnce)
             : (r.introPricePhase &&
                 (j = r.introPricePhase) != null &&
                 j.period &&
@@ -19147,8 +19147,8 @@ Minimum version required to store current data is: ` +
       }),
       p = h(() =>
         i(s)
-          ? J.ProductInfoIntroPricePhaseAfterTrial
-          : J.ProductInfoIntroPricePhase,
+          ? Q.ProductInfoIntroPricePhaseAfterTrial
+          : Q.ProductInfoIntroPricePhase,
       ),
       _ = h(() =>
         t().formatPrice(
@@ -19167,7 +19167,7 @@ Minimum version required to store current data is: ` +
         return t().formatPrice(D, r.priceBreakdown.currency);
       }),
       f = h(() =>
-        i(c) ? J.ProductInfoAfter : i(s) ? J.ProductInfoAfterTrial : null,
+        i(c) ? Q.ProductInfoAfter : i(s) ? Q.ProductInfoAfterTrial : null,
       ),
       P = "heading-lg",
       b = h(() => (i(s) ? "heading-md" : "heading-lg")),
@@ -19187,7 +19187,7 @@ Minimum version required to store current data is: ` +
               }));
               rt(q, {
                 get key() {
-                  return J.ProductInfoFreeTrialDuration;
+                  return Q.ProductInfoFreeTrialDuration;
                 },
                 get variables() {
                   return i(O);
@@ -19199,11 +19199,11 @@ Minimum version required to store current data is: ` +
         }),
           I(D, j);
       };
-      W(k, (D) => {
+      Y(k, (D) => {
         i(s) && D(v);
       });
     }
-    var w = H(k, 2);
+    var w = W(k, 2);
     {
       var S = (D) => {
         var j = gk(),
@@ -19212,44 +19212,44 @@ Minimum version required to store current data is: ` +
           get size() {
             return i(b);
           },
-          children: (O, G) => {
+          children: (O, K) => {
             {
-              let Y = h(() => ({ introPriceDuration: i(u), introPrice: i(_) }));
+              let R = h(() => ({ introPriceDuration: i(u), introPrice: i(_) }));
               rt(O, {
                 get key() {
                   return i(p);
                 },
                 get variables() {
-                  return i(Y);
+                  return i(R);
                 },
               });
             }
           },
           $$slots: { default: !0 },
         });
-        var q = H(U, 2);
+        var q = W(U, 2);
         {
           var F = (O) => {
             Se(O, {
               size: "body-small",
-              children: (G, Y) => {
-                var $ = qe();
-                R(() => ke($, i(d))), I(G, $);
+              children: (K, R) => {
+                var G = qe();
+                V(() => ke(G, i(d))), I(K, G);
               },
               $$slots: { default: !0 },
             });
           };
-          W(q, (O) => {
+          Y(q, (O) => {
             i(d) && O(F);
           });
         }
         I(D, j);
       };
-      W(w, (D) => {
+      Y(w, (D) => {
         i(c) && D(S);
       });
     }
-    var x = H(w, 2),
+    var x = W(w, 2),
       T = z(x);
     Se(T, {
       get size() {
@@ -19257,18 +19257,18 @@ Minimum version required to store current data is: ` +
       },
       children: (D, j) => {
         var U = qe();
-        R(() => ke(U, i(g))), I(D, U);
+        V(() => ke(U, i(g))), I(D, U);
       },
       $$slots: { default: !0 },
     });
-    var E = H(T, 2);
+    var E = W(T, 2);
     {
       var A = (D) => {
         Se(D, {
           size: "body-small",
           children: (j, U) => {
             var q = qe();
-            R(
+            V(
               (F) => ke(q, F),
               [
                 () =>
@@ -19284,12 +19284,12 @@ Minimum version required to store current data is: ` +
           $$slots: { default: !0 },
         });
       };
-      W(E, (D) => {
+      Y(E, (D) => {
         var j;
         (j = r.basePhase) != null && j.period && D(A);
       });
     }
-    var C = H(E, 2);
+    var C = W(E, 2);
     {
       var M = (D) => {
         Se(D, {
@@ -19304,16 +19304,16 @@ Minimum version required to store current data is: ` +
           $$slots: { default: !0 },
         });
       };
-      W(C, (D) => {
+      Y(C, (D) => {
         i(f) && D(M);
       });
     }
-    I(e, y), ne(), a();
+    I(e, y), ae(), a();
   }
   var yk = B("<div><!></div>");
   function vk(e, r) {
-    te(r, !0);
-    const t = () => pe(o, "$translator", n),
+    ne(r, !0);
+    const t = () => ge(o, "$translator", n),
       [n, a] = Fe(),
       o = Re(mr),
       s = h(() => {
@@ -19332,12 +19332,12 @@ Minimum version required to store current data is: ` +
       size: l,
       children: (d, p) => {
         var _ = qe();
-        R(() => ke(_, i(s))), I(d, _);
+        V(() => ke(_, i(s))), I(d, _);
       },
       $$slots: { default: !0 },
     }),
       I(e, c),
-      ne(),
+      ae(),
       a();
   }
   var bk = B(
@@ -19351,11 +19351,11 @@ Minimum version required to store current data is: ` +
   }`,
   };
   function wk(e, r) {
-    te(r, !1), le(e, kk);
-    let t = X(r, "productDetails", 8),
-      n = X(r, "purchaseOption", 8),
-      a = X(r, "showProductDescription", 8),
-      o = X(r, "priceBreakdown", 8);
+    ne(r, !1), le(e, kk);
+    let t = $(r, "productDetails", 8),
+      n = $(r, "purchaseOption", 8),
+      a = $(r, "showProductDescription", 8),
+      o = $(r, "priceBreakdown", 8);
     const s = t().productType === "subscription",
       l = s ? n() : null,
       c = s ? null : n(),
@@ -19395,7 +19395,7 @@ Minimum version required to store current data is: ` +
         return a();
       },
     });
-    var m = H(b, 2);
+    var m = W(b, 2);
     {
       var y = (w) => {
           hk(w, {
@@ -19426,11 +19426,11 @@ Minimum version required to store current data is: ` +
             },
           });
         };
-      W(m, (w) => {
+      Y(m, (w) => {
         s ? w(y) : w(k, !1);
       });
     }
-    var v = H(P, 2);
+    var v = W(P, 2);
     {
       let w = en(() => !!p);
       sk(v, {
@@ -19451,7 +19451,7 @@ Minimum version required to store current data is: ` +
         },
       });
     }
-    I(e, f), ne();
+    I(e, f), ae();
   }
   const mo = (e) => `https://da08ctfrofx1b.cloudfront.net/${e}`;
   var Pk = B("<div><!></div>");
@@ -19472,10 +19472,10 @@ Minimum version required to store current data is: ` +
       sans-serif;overflow-x:hidden;overflow-y:auto;}.rcb-ui-container.fullscreen.svelte-18ddpt0 {position:fixed;top:0;left:0;right:0;bottom:0;overscroll-behavior:none;z-index:1000001;}.rcb-ui-container.inside.svelte-18ddpt0 {position:relative;width:100%;z-index:unset;height:100%;top:0;left:0;}`,
   };
   function $d(e, r) {
-    te(r, !0), le(e, xk);
-    const t = X(r, "brandingAppearance", 3, void 0),
-      n = X(r, "brandFontConfig", 3, void 0),
-      a = X(r, "isInElement", 3, !1),
+    ne(r, !0), le(e, xk);
+    const t = $(r, "brandingAppearance", 3, void 0),
+      n = $(r, "brandFontConfig", 3, void 0),
+      a = $(r, "isInElement", 3, !1),
       o = h(() => new Hn(t()).getTextStyleVars(n())),
       s = h(() => new Hn(t()).spacingStyleVars),
       l = h(() => [i(o), i(s)].join("; ")),
@@ -19498,7 +19498,7 @@ Minimum version required to store current data is: ` +
     let p;
     var _ = z(d);
     ar(_, () => r.children ?? Ne),
-      R(() => {
+      V(() => {
         (p = ir(d, 1, "rcb-ui-container svelte-18ddpt0", null, p, {
           fullscreen: !a(),
           inside: a(),
@@ -19506,7 +19506,7 @@ Minimum version required to store current data is: ` +
           we(d, i(l));
       }),
       I(e, d),
-      ne();
+      ae();
   }
   var Ek = B(
     '<div id="layout-query-container" class="svelte-1ewgunr"><div class="rcb-ui-layout svelte-1ewgunr"><!></div></div>',
@@ -19523,12 +19523,12 @@ Minimum version required to store current data is: ` +
   };
   function Ik(e, r) {
     le(e, Sk);
-    let t = X(r, "style", 8, ""),
-      n = X(r, "children", 8);
+    let t = $(r, "style", 8, ""),
+      n = $(r, "children", 8);
     var a = Ek(),
       o = z(a),
       s = z(o);
-    ar(s, () => n() ?? Ne), R(() => we(o, t())), I(e, a);
+    ar(s, () => n() ?? Ne), V(() => we(o, t())), I(e, a);
   }
   const Tk = (e) => e;
   function Ck(e) {
@@ -19595,7 +19595,7 @@ Minimum version required to store current data is: ` +
       o = z(a),
       s = z(o);
     ar(s, () => r.children ?? Ne),
-      R(() => {
+      V(() => {
         ir(n, 1, `layout-wrapper-outer ${t}`, "svelte-13h5jq9"),
           ir(o, 1, `layout-content ${t}`, "svelte-13h5jq9");
       }),
@@ -19621,8 +19621,8 @@ Minimum version required to store current data is: ` +
   }`,
   };
   function Nk(e, r) {
-    te(r, !0), le(e, jk);
-    const t = X(r, "brandingAppearance", 3, void 0),
+    ne(r, !0), le(e, jk);
+    const t = $(r, "brandingAppearance", 3, void 0),
       n = h(() => new Hn(t()).productInfoStyleVars);
     var a = Ok(),
       o = z(a);
@@ -19630,26 +19630,26 @@ Minimum version required to store current data is: ` +
       location: "navbar",
       children: (s, l) => {
         var c = Mk(),
-          u = Q(c),
+          u = ee(c),
           d = z(u);
         ar(d, () => r.headerContent ?? Ne);
-        var p = H(u, 2);
+        var p = W(u, 2);
         {
           var _ = (g) => {
             var f = zk(),
               P = z(f);
             ar(P, () => r.bodyContent ?? Ne), I(g, f);
           };
-          W(p, (g) => {
+          Y(p, (g) => {
             r.bodyContent && g(_);
           });
         }
         I(s, c);
       },
     }),
-      R(() => we(a, i(n))),
+      V(() => we(a, i(n))),
       I(e, a),
-      ne();
+      ae();
   }
   var Lk = B(
     '<button class="rcb-close-button svelte-8qlvu1" data-testid="close-button"><!></button>',
@@ -19711,22 +19711,22 @@ Minimum version required to store current data is: ` +
   }.rcb-sandbox-banner-actions-wrapper.svelte-bwwvt4 {flex:1;display:flex;justify-content:flex-end;align-items:center;}.rcb-ui-sandbox-banner-link.svelte-bwwvt4 {display:flex;align-items:center;gap:var(--rc-spacing-gapSmall-mobile);line-height:12px;}`,
   };
   function ep(e, r) {
-    te(r, !1), le(e, Xk);
-    let t = X(r, "style", 8, ""),
-      n = X(r, "isInElement", 8, !1),
-      a = X(r, "brandingInfo", 8, null),
+    ne(r, !1), le(e, Xk);
+    let t = $(r, "style", 8, ""),
+      n = $(r, "isInElement", 8, !1),
+      a = $(r, "brandingInfo", 8, null),
       o = Kr(!0);
     function s() {
-      ae.debugLog("closeBanner"), N(o, !1);
+      oe.debugLog("closeBanner"), N(o, !1);
     }
     Ln();
     var l = ve(),
-      c = Q(l);
+      c = ee(l);
     {
       var u = (d) => {
         var p = Kk();
         let _;
-        var g = H(z(p), 2),
+        var g = W(z(p), 2),
           f = z(g);
         Se(f, {
           size: "caption-default",
@@ -19736,14 +19736,14 @@ Minimum version required to store current data is: ` +
           },
           $$slots: { default: !0 },
         });
-        var P = H(g, 2),
+        var P = W(g, 2),
           b = z(P);
         {
           var m = (k) => {
             var v = Gk(),
               w = z(v);
             Hk(w);
-            var S = H(w, 2);
+            var S = W(w, 2);
             Se(S, {
               size: "caption-link",
               children: (x, T) => {
@@ -19752,7 +19752,7 @@ Minimum version required to store current data is: ` +
               },
               $$slots: { default: !0 },
             }),
-              R(() =>
+              V(() =>
                 se(
                   v,
                   "href",
@@ -19764,7 +19764,7 @@ Minimum version required to store current data is: ` +
               ),
               I(k, v);
           };
-          W(b, (k) => {
+          Y(b, (k) => {
             Qe(a()),
               Ve(() => {
                 var v;
@@ -19772,9 +19772,9 @@ Minimum version required to store current data is: ` +
               }) && k(m);
           });
         }
-        var y = H(b, 2);
+        var y = W(b, 2);
         Qd(y, { $$events: { click: s } }),
-          R(() => {
+          V(() => {
             (_ = ir(p, 1, "rcb-ui-sandbox-banner svelte-bwwvt4", null, _, {
               isInElement: n(),
             })),
@@ -19788,11 +19788,11 @@ Minimum version required to store current data is: ` +
           ),
           I(d, p);
       };
-      W(c, (d) => {
+      Y(c, (d) => {
         i(o) && d(u);
       });
     }
-    I(e, l), ne();
+    I(e, l), ae();
   }
   var $k = B('<div class="rcb-ui-main svelte-iuk1gs"><!></div>');
   const Zk = {
@@ -19800,7 +19800,7 @@ Minimum version required to store current data is: ` +
     code: ".rcb-ui-main.svelte-iuk1gs {flex:1;display:flex;background-color:var(--rc-color-background);}",
   };
   function Jk(e, r) {
-    te(r, !0), le(e, Zk);
+    ne(r, !0), le(e, Zk);
     const t = h(() => new Hn(r.brandingAppearance).formStyleVars);
     var n = $k(),
       a = z(n);
@@ -19808,18 +19808,18 @@ Minimum version required to store current data is: ` +
       location: "main-block",
       children: (o, s) => {
         var l = ve(),
-          c = Q(l);
+          c = ee(l);
         ar(c, () => r.children ?? Ne), I(o, l);
       },
     }),
-      R(() => we(n, i(t))),
+      V(() => we(n, i(t))),
       I(e, n),
-      ne();
+      ae();
   }
   var Qk = B("<!> <!>", 1),
     ew = B("<!> <!>", 1);
   function rw(e, r) {
-    te(r, !0);
+    ne(r, !0);
     const t = h(() => {
       var n;
       return Rd((n = r.brandingInfo) == null ? void 0 : n.appearance) ?? "";
@@ -19845,7 +19845,7 @@ Minimum version required to store current data is: ` +
         },
         children: (o, s) => {
           var l = ew(),
-            c = Q(l);
+            c = ee(l);
           {
             var u = (p) => {
               ep(p, {
@@ -19860,18 +19860,18 @@ Minimum version required to store current data is: ` +
                 },
               });
             };
-            W(c, (p) => {
+            Y(c, (p) => {
               r.isSandbox && p(u);
             });
           }
-          var d = H(c, 2);
+          var d = W(c, 2);
           Ik(d, {
             get style() {
               return i(t);
             },
             children: (p, _) => {
               var g = Qk(),
-                f = Q(g);
+                f = ee(g);
               {
                 var P = (m) => {
                   {
@@ -19894,11 +19894,11 @@ Minimum version required to store current data is: ` +
                     });
                   }
                 };
-                W(f, (m) => {
+                Y(f, (m) => {
                   (r.navbarHeaderContent || r.navbarBodyContent) && m(P);
                 });
               }
-              var b = H(f, 2);
+              var b = W(f, 2);
               {
                 let m = h(() => {
                   var y;
@@ -19910,7 +19910,7 @@ Minimum version required to store current data is: ` +
                   },
                   children: (y, k) => {
                     var v = ve(),
-                      w = Q(v);
+                      w = ee(v);
                     ar(w, () => r.mainContent ?? Ne), I(y, v);
                   },
                   $$slots: { default: !0 },
@@ -19925,7 +19925,7 @@ Minimum version required to store current data is: ` +
         $$slots: { default: !0 },
       });
     }
-    ne();
+    ae();
   }
   var tw = B('<source type="image/webp"/>'),
     nw = B(
@@ -19939,7 +19939,7 @@ Minimum version required to store current data is: ` +
   function iw(e, r) {
     le(e, ow);
     var t = ve(),
-      n = Q(t);
+      n = ee(t);
     {
       var a = (s) => {
           var l = nw(),
@@ -19947,20 +19947,20 @@ Minimum version required to store current data is: ` +
           {
             var u = (p) => {
               var _ = tw();
-              R(() => se(_, "srcset", r.srcWebp)), I(p, _);
+              V(() => se(_, "srcset", r.srcWebp)), I(p, _);
             };
-            W(c, (p) => {
+            Y(c, (p) => {
               r.srcWebp && p(u);
             });
           }
-          var d = H(c, 2);
-          R(() => se(d, "src", r.src)), I(s, l);
+          var d = W(c, 2);
+          V(() => se(d, "src", r.src)), I(s, l);
         },
         o = (s) => {
           var l = aw();
           I(s, l);
         };
-      W(n, (s) => {
+      Y(n, (s) => {
         r.src ? s(a) : s(o, !1);
       });
     }
@@ -19999,11 +19999,11 @@ Minimum version required to store current data is: ` +
   };
   function dw(e, r) {
     le(e, uw);
-    let t = X(r, "disabled", 3, !1);
+    let t = $(r, "disabled", 3, !1);
     var n = cw(),
       a = z(n);
     fo(a, { name: "back" }),
-      R(() => (n.disabled = t())),
+      V(() => (n.disabled = t())),
       Zr("click", n, function (o) {
         $c.call(this, r, o);
       }),
@@ -20024,14 +20024,14 @@ Minimum version required to store current data is: ` +
     {
       var a = (s) => {
         var l = pw();
-        R(() => se(l, "srcset", r.srcWebp)), I(s, l);
+        V(() => se(l, "srcset", r.srcWebp)), I(s, l);
       };
-      W(n, (s) => {
+      Y(n, (s) => {
         r.srcWebp && s(a);
       });
     }
-    var o = H(n, 2);
-    R(() => se(o, "src", r.src)), I(e, t);
+    var o = W(n, 2);
+    V(() => se(o, "src", r.src)), I(e, t);
   }
   var mw = B('<div class="rcb-back-wrapper svelte-11a99mf"><!></div>'),
     hw = B('<div class="rcb-close-wrapper svelte-11a99mf"><!></div>'),
@@ -20050,7 +20050,7 @@ Minimum version required to store current data is: ` +
   }`,
   };
   function bw(e, r) {
-    te(r, !0), le(e, vw);
+    ne(r, !0), le(e, vw);
     const t = h(() => lw(r.brandingInfo)),
       n = h(() => i(t).wordmarkSrc),
       a = h(() => i(t).wordmarkSrcWebp),
@@ -20068,11 +20068,11 @@ Minimum version required to store current data is: ` +
           x = z(S);
         dw(x, { $$events: { click: l } }), I(w, S);
       };
-      W(d, (w) => {
+      Y(d, (w) => {
         r.showCloseButton && w(p);
       });
     }
-    var _ = H(d, 2),
+    var _ = W(d, 2),
       g = z(_),
       f = z(g);
     {
@@ -20088,7 +20088,7 @@ Minimum version required to store current data is: ` +
         },
         b = (w) => {
           var S = ve(),
-            x = Q(S);
+            x = ee(S);
           {
             var T = (E) => {
               iw(E, {
@@ -20100,7 +20100,7 @@ Minimum version required to store current data is: ` +
                 },
               });
             };
-            W(
+            Y(
               x,
               (E) => {
                 i(o) !== null && i(s) !== null && E(T);
@@ -20110,18 +20110,18 @@ Minimum version required to store current data is: ` +
           }
           I(w, S);
         };
-      W(f, (w) => {
+      Y(f, (w) => {
         i(n) !== null ? w(P) : w(b, !1);
       });
     }
-    var m = H(f, 2);
+    var m = W(f, 2);
     {
       var y = (w) => {
         Se(w, {
           size: "body-base",
           children: (S, x) => {
             var T = qe();
-            R(() => {
+            V(() => {
               var E;
               return ke(T, (E = r.brandingInfo) == null ? void 0 : E.app_name);
             }),
@@ -20130,36 +20130,36 @@ Minimum version required to store current data is: ` +
           $$slots: { default: !0 },
         });
       };
-      W(m, (w) => {
+      Y(m, (w) => {
         i(n) === null && w(y);
       });
     }
-    var k = H(_, 2);
+    var k = W(_, 2);
     {
       var v = (w) => {
         var S = hw(),
           x = z(S);
         Qd(x, { $$events: { click: l } }), I(w, S);
       };
-      W(k, (w) => {
+      Y(k, (w) => {
         r.showCloseButton && w(v);
       });
     }
-    R(
+    V(
       () =>
         (u = ir(c, 1, "rcb-header-wrapper svelte-11a99mf", null, u, {
           "rcb-with-close-button": r.showCloseButton,
         })),
     ),
       I(e, c),
-      ne();
+      ae();
   }
   var kw = B("<!> <!> <!> <!>", 1);
   function ww(e, r) {
-    te(r, !0);
-    const t = X(r, "onClose", 3, void 0),
+    ne(r, !0);
+    const t = $(r, "onClose", 3, void 0),
       n = al(r.productDetails, r.purchaseOptionToUse);
-    let a = Z(
+    let a = J(
       rr(
         r.defaultPriceBreakdown ?? {
           currency: n.currency,
@@ -20232,16 +20232,16 @@ Minimum version required to store current data is: ` +
       },
       mainContent: (u) => {
         var d = kw(),
-          p = Q(d);
+          p = ee(d);
         {
           var _ = (k) => {
             Vb(k);
           };
-          W(p, (k) => {
+          Y(p, (k) => {
             r.currentPage === "payment-entry-loading" && k(_);
           });
         }
-        var g = H(p, 2);
+        var g = W(p, 2);
         {
           var f = (k) => {
             ub(k, {
@@ -20284,11 +20284,11 @@ Minimum version required to store current data is: ` +
               onPriceBreakdownUpdated: o,
             });
           };
-          W(g, (k) => {
+          Y(g, (k) => {
             r.currentPage === "payment-entry" && k(f);
           });
         }
-        var P = H(g, 2);
+        var P = W(g, 2);
         {
           var b = (k) => {
             {
@@ -20324,11 +20324,11 @@ Minimum version required to store current data is: ` +
               });
             }
           };
-          W(P, (k) => {
+          Y(P, (k) => {
             r.currentPage === "error" && k(b);
           });
         }
-        var m = H(P, 2);
+        var m = W(P, 2);
         {
           var y = (k) => {
             ll(k, {
@@ -20337,7 +20337,7 @@ Minimum version required to store current data is: ` +
               },
             });
           };
-          W(m, (k) => {
+          Y(m, (k) => {
             r.currentPage === "success" && k(y);
           });
         }
@@ -20349,7 +20349,7 @@ Minimum version required to store current data is: ` +
         mainContent: !0,
       },
     }),
-      ne();
+      ae();
   }
   function rp(e) {
     return e.trim() === ""
@@ -20361,26 +20361,26 @@ Minimum version required to store current data is: ` +
   function Pw(e) {
     if (e && !e.match(/^[A-Z]{3}$/)) {
       const r = `Currency code ${e} is not valid. Please provide a valid ISO 4217 currency code.`;
-      throw (ae.errorLog(r), new Be($e.ConfigurationError, r));
+      throw (oe.errorLog(r), new Be($e.ConfigurationError, r));
     }
   }
   function xw(e, r) {
     var x;
-    te(r, !0);
-    const t = X(r, "customTranslations", 19, () => ({})),
-      n = X(r, "skipSuccessPage", 3, !1),
+    ne(r, !0);
+    const t = $(r, "customTranslations", 19, () => ({})),
+      n = $(r, "skipSuccessPage", 3, !1),
       a = r.customerEmail ? rp(r.customerEmail) : null;
-    let o = Z(rr(a ? void 0 : r.customerEmail)),
+    let o = J(rr(a ? void 0 : r.customerEmail)),
       s = r.rcPackage.webBillingProduct,
-      l = Z(null);
+      l = J(null);
     const c = r.rcPackage.webBillingProduct.identifier ?? null;
-    let u = Z("payment-entry-loading"),
-      d = Z(null),
-      p = Z(rr({})),
-      _ = Z(null),
-      g = Z(null),
-      f = Z(null),
-      P = Z(null),
+    let u = J("payment-entry-loading"),
+      d = J(null),
+      p = J(rr({})),
+      _ = J(null),
+      g = J(null),
+      f = J(null),
+      P = J(null),
       b = new yn(t(), r.selectedLocale, r.defaultLocale),
       m = vr(b);
     const y = vr(
@@ -20417,7 +20417,7 @@ Minimum version required to store current data is: ` +
       if (c === null) {
         w(
           new ie(
-            ee.ErrorSettingUpPurchase,
+            re.ErrorSettingUpPurchase,
             "Product ID was not set before purchase.",
           ),
         );
@@ -20443,7 +20443,7 @@ Minimum version required to store current data is: ` +
             N(_, T.management_url, !0);
         })
         .catch((T) => {
-          if (T.errorCode === ee.MissingEmailError)
+          if (T.errorCode === re.MissingEmailError)
             return (
               N(o, void 0),
               r.purchaseOperationHelper
@@ -20498,7 +20498,7 @@ Minimum version required to store current data is: ` +
       },
       S = () => {
         r.onError(
-          i(l) ?? new ie(ee.UnknownError, "Unknown error without state set."),
+          i(l) ?? new ie(re.UnknownError, "Unknown error without state set."),
         );
       };
     {
@@ -20552,7 +20552,7 @@ Minimum version required to store current data is: ` +
         },
       });
     }
-    ne();
+    ae();
   }
   function tp(e, r, t, n, a, o, s) {
     try {
@@ -20678,21 +20678,21 @@ Minimum version required to store current data is: ` +
     try {
       u({}, "");
     } catch {
-      u = function (F, O, G) {
-        return (F[O] = G);
+      u = function (F, O, K) {
+        return (F[O] = K);
       };
     }
-    function d(q, F, O, G) {
-      var Y = F && F.prototype instanceof m ? F : m,
-        $ = Object.create(Y.prototype),
-        oe = new j(G || []);
-      return a($, "_invoke", { value: A(q, O, oe) }), $;
+    function d(q, F, O, K) {
+      var R = F && F.prototype instanceof m ? F : m,
+        G = Object.create(R.prototype),
+        Z = new j(K || []);
+      return a(G, "_invoke", { value: A(q, O, Z) }), G;
     }
     function p(q, F, O) {
       try {
         return { type: "normal", arg: q.call(F, O) };
-      } catch (G) {
-        return { type: "throw", arg: G };
+      } catch (K) {
+        return { type: "throw", arg: K };
       }
     }
     r.wrap = d;
@@ -20720,80 +20720,80 @@ Minimum version required to store current data is: ` +
       });
     }
     function E(q, F) {
-      function O(Y, $, oe, _e) {
-        var fe = p(q[Y], q, $);
-        if (fe.type !== "throw") {
-          var De = fe.arg,
+      function O(R, G, Z, pe) {
+        var _e = p(q[R], q, G);
+        if (_e.type !== "throw") {
+          var De = _e.arg,
             ce = De.value;
           return ce && typeof ce == "object" && n.call(ce, "__await")
             ? F.resolve(ce.__await).then(
                 function (de) {
-                  O("next", de, oe, _e);
+                  O("next", de, Z, pe);
                 },
                 function (de) {
-                  O("throw", de, oe, _e);
+                  O("throw", de, Z, pe);
                 },
               )
             : F.resolve(ce).then(
                 function (de) {
-                  (De.value = de), oe(De);
+                  (De.value = de), Z(De);
                 },
                 function (de) {
-                  return O("throw", de, oe, _e);
+                  return O("throw", de, Z, pe);
                 },
               );
         }
-        _e(fe.arg);
+        pe(_e.arg);
       }
-      var G;
+      var K;
       a(this, "_invoke", {
-        value: function (Y, $) {
-          function oe() {
-            return new F(function (_e, fe) {
-              O(Y, $, _e, fe);
+        value: function (R, G) {
+          function Z() {
+            return new F(function (pe, _e) {
+              O(R, G, pe, _e);
             });
           }
-          return (G = G ? G.then(oe, oe) : oe());
+          return (K = K ? K.then(Z, Z) : Z());
         },
       });
     }
     function A(q, F, O) {
-      var G = _;
-      return function (Y, $) {
-        if (G === f) throw Error("Generator is already running");
-        if (G === P) {
-          if (Y === "throw") throw $;
+      var K = _;
+      return function (R, G) {
+        if (K === f) throw Error("Generator is already running");
+        if (K === P) {
+          if (R === "throw") throw G;
           return { value: e, done: !0 };
         }
-        for (O.method = Y, O.arg = $; ; ) {
-          var oe = O.delegate;
-          if (oe) {
-            var _e = C(oe, O);
-            if (_e) {
-              if (_e === b) continue;
-              return _e;
+        for (O.method = R, O.arg = G; ; ) {
+          var Z = O.delegate;
+          if (Z) {
+            var pe = C(Z, O);
+            if (pe) {
+              if (pe === b) continue;
+              return pe;
             }
           }
           if (O.method === "next") O.sent = O._sent = O.arg;
           else if (O.method === "throw") {
-            if (G === _) throw ((G = P), O.arg);
+            if (K === _) throw ((K = P), O.arg);
             O.dispatchException(O.arg);
           } else O.method === "return" && O.abrupt("return", O.arg);
-          G = f;
-          var fe = p(q, F, O);
-          if (fe.type === "normal") {
-            if (((G = O.done ? P : g), fe.arg === b)) continue;
-            return { value: fe.arg, done: O.done };
+          K = f;
+          var _e = p(q, F, O);
+          if (_e.type === "normal") {
+            if (((K = O.done ? P : g), _e.arg === b)) continue;
+            return { value: _e.arg, done: O.done };
           }
-          fe.type === "throw" &&
-            ((G = P), (O.method = "throw"), (O.arg = fe.arg));
+          _e.type === "throw" &&
+            ((K = P), (O.method = "throw"), (O.arg = _e.arg));
         }
       };
     }
     function C(q, F) {
       var O = F.method,
-        G = q.iterator[O];
-      if (G === e)
+        K = q.iterator[O];
+      if (K === e)
         return (
           (F.delegate = null),
           (O === "throw" &&
@@ -20809,18 +20809,18 @@ Minimum version required to store current data is: ` +
               )))),
           b
         );
-      var Y = p(G, q.iterator, F.arg);
-      if (Y.type === "throw")
-        return (F.method = "throw"), (F.arg = Y.arg), (F.delegate = null), b;
-      var $ = Y.arg;
-      return $
-        ? $.done
-          ? ((F[q.resultName] = $.value),
+      var R = p(K, q.iterator, F.arg);
+      if (R.type === "throw")
+        return (F.method = "throw"), (F.arg = R.arg), (F.delegate = null), b;
+      var G = R.arg;
+      return G
+        ? G.done
+          ? ((F[q.resultName] = G.value),
             (F.next = q.nextLoc),
             F.method !== "return" && ((F.method = "next"), (F.arg = e)),
             (F.delegate = null),
             b)
-          : $
+          : G
         : ((F.method = "throw"),
           (F.arg = new TypeError("iterator result is not an object")),
           (F.delegate = null),
@@ -20848,12 +20848,12 @@ Minimum version required to store current data is: ` +
         if (typeof q.next == "function") return q;
         if (!isNaN(q.length)) {
           var O = -1,
-            G = function Y() {
+            K = function R() {
               for (; ++O < q.length; )
-                if (n.call(q, O)) return (Y.value = q[O]), (Y.done = !1), Y;
-              return (Y.value = e), (Y.done = !0), Y;
+                if (n.call(q, O)) return (R.value = q[O]), (R.done = !1), R;
+              return (R.value = e), (R.done = !0), R;
             };
-          return (G.next = G);
+          return (K.next = K);
         }
       }
       throw new TypeError(typeof q + " is not iterable");
@@ -20886,13 +20886,13 @@ Minimum version required to store current data is: ` +
         return this;
       }),
       (r.AsyncIterator = E),
-      (r.async = function (q, F, O, G, Y) {
-        Y === void 0 && (Y = Promise);
-        var $ = new E(d(q, F, O, G), Y);
+      (r.async = function (q, F, O, K, R) {
+        R === void 0 && (R = Promise);
+        var G = new E(d(q, F, O, K), R);
         return r.isGeneratorFunction(F)
-          ? $
-          : $.next().then(function (oe) {
-              return oe.done ? oe.value : $.next();
+          ? G
+          : G.next().then(function (Z) {
+              return Z.done ? Z.value : G.next();
             });
       }),
       T(x),
@@ -20906,15 +20906,15 @@ Minimum version required to store current data is: ` +
       (r.keys = function (q) {
         var F = Object(q),
           O = [];
-        for (var G in F) O.push(G);
+        for (var K in F) O.push(K);
         return (
           O.reverse(),
-          function Y() {
+          function R() {
             for (; O.length; ) {
-              var $ = O.pop();
-              if ($ in F) return (Y.value = $), (Y.done = !1), Y;
+              var G = O.pop();
+              if (G in F) return (R.value = G), (R.done = !1), R;
             }
-            return (Y.done = !0), Y;
+            return (R.done = !0), R;
           }
         );
       }),
@@ -20948,58 +20948,58 @@ Minimum version required to store current data is: ` +
         dispatchException: function (q) {
           if (this.done) throw q;
           var F = this;
-          function O(fe, De) {
+          function O(_e, De) {
             return (
-              ($.type = "throw"),
-              ($.arg = q),
-              (F.next = fe),
+              (G.type = "throw"),
+              (G.arg = q),
+              (F.next = _e),
               De && ((F.method = "next"), (F.arg = e)),
               !!De
             );
           }
-          for (var G = this.tryEntries.length - 1; G >= 0; --G) {
-            var Y = this.tryEntries[G],
-              $ = Y.completion;
-            if (Y.tryLoc === "root") return O("end");
-            if (Y.tryLoc <= this.prev) {
-              var oe = n.call(Y, "catchLoc"),
-                _e = n.call(Y, "finallyLoc");
-              if (oe && _e) {
-                if (this.prev < Y.catchLoc) return O(Y.catchLoc, !0);
-                if (this.prev < Y.finallyLoc) return O(Y.finallyLoc);
-              } else if (oe) {
-                if (this.prev < Y.catchLoc) return O(Y.catchLoc, !0);
+          for (var K = this.tryEntries.length - 1; K >= 0; --K) {
+            var R = this.tryEntries[K],
+              G = R.completion;
+            if (R.tryLoc === "root") return O("end");
+            if (R.tryLoc <= this.prev) {
+              var Z = n.call(R, "catchLoc"),
+                pe = n.call(R, "finallyLoc");
+              if (Z && pe) {
+                if (this.prev < R.catchLoc) return O(R.catchLoc, !0);
+                if (this.prev < R.finallyLoc) return O(R.finallyLoc);
+              } else if (Z) {
+                if (this.prev < R.catchLoc) return O(R.catchLoc, !0);
               } else {
-                if (!_e) throw Error("try statement without catch or finally");
-                if (this.prev < Y.finallyLoc) return O(Y.finallyLoc);
+                if (!pe) throw Error("try statement without catch or finally");
+                if (this.prev < R.finallyLoc) return O(R.finallyLoc);
               }
             }
           }
         },
         abrupt: function (q, F) {
           for (var O = this.tryEntries.length - 1; O >= 0; --O) {
-            var G = this.tryEntries[O];
+            var K = this.tryEntries[O];
             if (
-              G.tryLoc <= this.prev &&
-              n.call(G, "finallyLoc") &&
-              this.prev < G.finallyLoc
+              K.tryLoc <= this.prev &&
+              n.call(K, "finallyLoc") &&
+              this.prev < K.finallyLoc
             ) {
-              var Y = G;
+              var R = K;
               break;
             }
           }
-          Y &&
+          R &&
             (q === "break" || q === "continue") &&
-            Y.tryLoc <= F &&
-            F <= Y.finallyLoc &&
-            (Y = null);
-          var $ = Y ? Y.completion : {};
+            R.tryLoc <= F &&
+            F <= R.finallyLoc &&
+            (R = null);
+          var G = R ? R.completion : {};
           return (
-            ($.type = q),
-            ($.arg = F),
-            Y
-              ? ((this.method = "next"), (this.next = Y.finallyLoc), b)
-              : this.complete($)
+            (G.type = q),
+            (G.arg = F),
+            R
+              ? ((this.method = "next"), (this.next = R.finallyLoc), b)
+              : this.complete(G)
           );
         },
         complete: function (q, F) {
@@ -21026,12 +21026,12 @@ Minimum version required to store current data is: ` +
           for (var F = this.tryEntries.length - 1; F >= 0; --F) {
             var O = this.tryEntries[F];
             if (O.tryLoc === q) {
-              var G = O.completion;
-              if (G.type === "throw") {
-                var Y = G.arg;
+              var K = O.completion;
+              if (K.type === "throw") {
+                var R = K.arg;
                 D(O);
               }
-              return Y;
+              return R;
             }
           }
           throw Error("illegal catch attempt");
@@ -21253,11 +21253,11 @@ Minimum version required to store current data is: ` +
   }
   class Ww {
     constructor(r, t, n = 10) {
-      V(this, "paddleInstance");
-      V(this, "backend");
-      V(this, "eventsTracker");
-      V(this, "maxNumberAttempts");
-      V(this, "waitMSBetweenAttempts", 1e3);
+      H(this, "paddleInstance");
+      H(this, "backend");
+      H(this, "eventsTracker");
+      H(this, "maxNumberAttempts");
+      H(this, "waitMSBetweenAttempts", 1e3);
       (this.backend = r),
         (this.eventsTracker = t),
         (this.maxNumberAttempts = n);
@@ -21266,7 +21266,7 @@ Minimum version required to store current data is: ` +
       var a;
       if ((a = this.paddleInstance) != null && a.Initialized)
         return (
-          ae.debugLog(
+          oe.debugLog(
             "Paddle already initialized, returning existing instance",
           ),
           this.paddleInstance
@@ -21274,22 +21274,22 @@ Minimum version required to store current data is: ` +
       const n = t ? "sandbox" : "production";
       try {
         const o = await Hw({ token: r, version: "v1", environment: n });
-        if (!o) throw new ie(ee.UnknownError, "Paddle client not found");
+        if (!o) throw new ie(re.UnknownError, "Paddle client not found");
         return (
           (this.paddleInstance = o),
-          ae.debugLog(`Paddle initialized with environment: ${n}`),
+          oe.debugLog(`Paddle initialized with environment: ${n}`),
           o
         );
       } catch (o) {
         throw o instanceof ie
           ? o
-          : new ie(ee.UnknownError, `Error initializing Paddle: ${o}`);
+          : new ie(re.UnknownError, `Error initializing Paddle: ${o}`);
       }
     }
     getPaddleInstance() {
       var r;
       if (!((r = this.paddleInstance) != null && r.Initialized))
-        throw new ie(ee.UnknownError, "Paddle not initialized.");
+        throw new ie(re.UnknownError, "Paddle not initialized.");
       return this.paddleInstance;
     }
     async startCheckout({
@@ -21324,10 +21324,10 @@ Minimum version required to store current data is: ` +
         throw c instanceof Be
           ? ie.fromPurchasesError(
               c,
-              ee.ErrorSettingUpPurchase,
+              re.ErrorSettingUpPurchase,
               c.errorCode === $e.InvalidCredentialsError,
             )
-          : new ie(ee.UnknownError, `Error starting Paddle checkout: ${c}`);
+          : new ie(re.UnknownError, `Error starting Paddle checkout: ${c}`);
       }
     }
     async purchase({
@@ -21356,10 +21356,10 @@ Minimum version required to store current data is: ` +
                 P instanceof ie
                   ? d(P)
                   : P instanceof Be
-                    ? d(ie.fromPurchasesError(P, ee.UnknownError))
+                    ? d(ie.fromPurchasesError(P, re.UnknownError))
                     : d(
                         new ie(
-                          ee.UnknownError,
+                          re.UnknownError,
                           `Paddle event handler error: ${P}`,
                         ),
                       );
@@ -21383,19 +21383,19 @@ Minimum version required to store current data is: ` +
         try {
           s.Checkout.open(p);
         } catch (_) {
-          d(new ie(ee.UnknownError, `Failed to open Paddle checkout: ${_}`));
+          d(new ie(re.UnknownError, `Failed to open Paddle checkout: ${_}`));
         }
       });
     }
     async pollOperationStatus(r) {
       if (!r)
-        throw new ie(ee.ErrorSettingUpPurchase, "No purchase in progress");
+        throw new ie(re.ErrorSettingUpPurchase, "No purchase in progress");
       return new Promise((t, n) => {
         const a = (o = 1) => {
           if (o > this.maxNumberAttempts) {
             n(
               new ie(
-                ee.UnknownError,
+                re.UnknownError,
                 "Max attempts reached trying to get successful purchase status",
               ),
             );
@@ -21420,7 +21420,7 @@ Minimum version required to store current data is: ` +
                   if (!l || !c || !u) {
                     n(
                       new ie(
-                        ee.UnknownError,
+                        re.UnknownError,
                         "Missing required fields in operation response.",
                       ),
                     );
@@ -21441,12 +21441,12 @@ Minimum version required to store current data is: ` +
             })
             .catch((s) => {
               if (s instanceof Be) {
-                const l = ie.fromPurchasesError(s, ee.NetworkError);
+                const l = ie.fromPurchasesError(s, re.NetworkError);
                 n(l);
               } else
                 n(
                   new ie(
-                    ee.NetworkError,
+                    re.NetworkError,
                     `Failed to get checkout status: ${s}`,
                   ),
                 );
@@ -21460,8 +21460,8 @@ Minimum version required to store current data is: ` +
     e instanceof ie
       ? e
       : e instanceof Be
-        ? ie.fromPurchasesError(e, ee.UnknownError)
-        : new ie(ee.UnknownError, r);
+        ? ie.fromPurchasesError(e, re.UnknownError)
+        : new ie(re.UnknownError, r);
   var Yw = B(
     '<!> <div class="rcb-fullscreen-wrapper svelte-skuziz"><div class="rcb-fullscreen-content svelte-skuziz"><!></div></div>',
     1,
@@ -21471,8 +21471,8 @@ Minimum version required to store current data is: ` +
     code: ".rcb-fullscreen-wrapper.svelte-skuziz {width:100%;min-height:100%;display:flex;flex-direction:column;align-items:center;}.rcb-fullscreen-content.svelte-skuziz {flex:1;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--rc-color-grey-text-dark);}",
   };
   function cp(e, r) {
-    te(r, !0), le(e, Gw);
-    const t = () => pe(o, "$brandingAppearanceStore", n),
+    ne(r, !0), le(e, Gw);
+    const t = () => ge(o, "$brandingAppearanceStore", n),
       [n, a] = Fe(),
       o = Re(xn),
       s = h(() => {
@@ -21503,7 +21503,7 @@ Minimum version required to store current data is: ` +
         },
         children: (d, p) => {
           var _ = Yw(),
-            g = Q(_);
+            g = ee(_);
           {
             var f = (y) => {
               ep(y, {
@@ -21518,21 +21518,21 @@ Minimum version required to store current data is: ` +
                 },
               });
             };
-            W(g, (y) => {
+            Y(g, (y) => {
               r.isSandbox && y(f);
             });
           }
-          var P = H(g, 2),
+          var P = W(g, 2),
             b = z(P),
             m = z(b);
           ar(m, () => r.mainContent ?? Ne),
-            R(() => we(P, `${i(l) ?? ""}; background-color: ${i(c) ?? ""}`)),
+            V(() => we(P, `${i(l) ?? ""}; background-color: ${i(c) ?? ""}`)),
             I(d, _);
         },
         $$slots: { default: !0 },
       });
     }
-    ne(), a();
+    ae(), a();
   }
   var Kw = B("<!> <!> <!>", 1),
     Xw = B('<div class="rcb-ui-loading-container svelte-1r889ax"><!></div>');
@@ -21541,8 +21541,8 @@ Minimum version required to store current data is: ` +
     code: ".rcb-ui-loading-container.svelte-1r889ax {display:flex;flex-direction:column;align-items:center;}",
   };
   function Zw(e, r) {
-    te(r, !0), le(e, $w);
-    const t = () => pe(o, "$translator", n),
+    ne(r, !0), le(e, $w);
+    const t = () => ge(o, "$translator", n),
       [n, a] = Fe(),
       o = Re(mr);
     cp(e, {
@@ -21557,7 +21557,7 @@ Minimum version required to store current data is: ` +
       },
       mainContent: (l) => {
         var c = ve(),
-          u = Q(c);
+          u = ee(c);
         {
           var d = (_) => {
               var g = Xw(),
@@ -21567,29 +21567,29 @@ Minimum version required to store current data is: ` +
                 align: "center",
                 children: (P, b) => {
                   var m = Kw(),
-                    y = Q(m);
+                    y = ee(m);
                   $s(y, { color: "var(--rc-color-grey-text-dark)" });
-                  var k = H(y, 2);
+                  var k = W(y, 2);
                   Se(k, {
                     size: "heading-md",
                     children: (w, S) => {
                       var x = qe();
-                      R(
+                      V(
                         (T) => ke(x, T),
-                        [() => t().translate(J.LoadingPageProcessingPayment)],
+                        [() => t().translate(Q.LoadingPageProcessingPayment)],
                       ),
                         I(w, x);
                     },
                     $$slots: { default: !0 },
                   });
-                  var v = H(k, 2);
+                  var v = W(k, 2);
                   Se(v, {
                     size: "body-small",
                     children: (w, S) => {
                       var x = qe();
-                      R(
+                      V(
                         (T) => ke(x, T),
-                        [() => t().translate(J.LoadingPageKeepPageOpen)],
+                        [() => t().translate(Q.LoadingPageKeepPageOpen)],
                       ),
                         I(w, x);
                     },
@@ -21603,7 +21603,7 @@ Minimum version required to store current data is: ` +
             },
             p = (_) => {
               var g = ve(),
-                f = Q(g);
+                f = ee(g);
               {
                 var P = (m) => {
                     ll(m, {
@@ -21615,7 +21615,7 @@ Minimum version required to store current data is: ` +
                   },
                   b = (m) => {
                     var y = ve(),
-                      k = Q(y);
+                      k = ee(y);
                     {
                       var v = (w) => {
                         {
@@ -21655,7 +21655,7 @@ Minimum version required to store current data is: ` +
                           });
                         }
                       };
-                      W(
+                      Y(
                         k,
                         (w) => {
                           r.currentPage === "error" && w(v);
@@ -21665,7 +21665,7 @@ Minimum version required to store current data is: ` +
                     }
                     I(m, y);
                   };
-                W(
+                Y(
                   f,
                   (m) => {
                     r.currentPage === "success" ? m(P) : m(b, !1);
@@ -21675,7 +21675,7 @@ Minimum version required to store current data is: ` +
               }
               I(_, g);
             };
-          W(u, (_) => {
+          Y(u, (_) => {
             r.currentPage === "loading" ? _(d) : _(p, !1);
           });
         }
@@ -21683,24 +21683,24 @@ Minimum version required to store current data is: ` +
       },
       $$slots: { mainContent: !0 },
     }),
-      ne(),
+      ae(),
       a();
   }
   function Jw(e, r) {
     var k;
-    te(r, !0);
-    const t = X(r, "customTranslations", 19, () => ({})),
-      n = X(r, "skipSuccessPage", 3, !1);
+    ne(r, !0);
+    const t = $(r, "customTranslations", 19, () => ({})),
+      n = $(r, "skipSuccessPage", 3, !1);
     let a = new yn(t(), r.selectedLocale, r.defaultLocale),
       o = vr(a);
     const s = vr(
       ((k = r.brandingInfo) == null ? void 0 : k.appearance) ?? null,
     );
     nr(mr, o), nr(xn, s), nr(po, r.eventsTracker);
-    let l = Z(!1),
-      c = Z(null),
-      u = Z(null),
-      d = Z("waiting");
+    let l = J(!1),
+      c = J(null),
+      u = J(null),
+      d = J("waiting");
     Cr(() => {
       i(d) === "success" && i(c) && n() && r.onFinished(i(c));
     });
@@ -21709,7 +21709,7 @@ Minimum version required to store current data is: ` +
       },
       _ = () => {
         r.onError(
-          i(u) ?? new ie(ee.UnknownError, "Unknown error without state set."),
+          i(u) ?? new ie(re.UnknownError, "Unknown error without state set."),
         ),
           r.unmountPaddlePurchaseUi();
       };
@@ -21785,7 +21785,7 @@ Minimum version required to store current data is: ` +
         }
       });
     var b = ve(),
-      m = Q(b);
+      m = ee(b);
     {
       var y = (v) => {
         Zw(v, {
@@ -21811,11 +21811,11 @@ Minimum version required to store current data is: ` +
           closeWithError: _,
         });
       };
-      W(m, (v) => {
+      Y(m, (v) => {
         i(d) !== "waiting" && v(y);
       });
     }
-    I(e, b), ne();
+    I(e, b), ae();
   }
   var Qw = B(
     '<div class="stripe-checkout-container svelte-1kxsl49" data-testid="stripe-checkout-container"><div class="stripe-checkout-mount svelte-1kxsl49" data-testid="stripe-checkout-mount"></div></div>',
@@ -21825,7 +21825,7 @@ Minimum version required to store current data is: ` +
     code: ".stripe-checkout-container.svelte-1kxsl49 {width:100%;min-height:400px;display:flex;flex-direction:column;}.stripe-checkout-mount.svelte-1kxsl49 {width:100%;flex:1;}",
   };
   function rP(e, r) {
-    te(r, !0), le(e, eP);
+    ne(r, !0), le(e, eP);
     let t,
       n = null;
     async function a() {
@@ -21836,7 +21836,7 @@ Minimum version required to store current data is: ` +
           l instanceof ie
             ? l
             : new ie(
-                ee.ErrorSettingUpPurchase,
+                re.ErrorSettingUpPurchase,
                 l instanceof Error ? l.message : "Failed to complete checkout",
               ),
         );
@@ -21856,9 +21856,9 @@ Minimum version required to store current data is: ` +
       } catch (l) {
         r.onError(
           l instanceof Error
-            ? new ie(ee.ErrorSettingUpPurchase, l.message)
+            ? new ie(re.ErrorSettingUpPurchase, l.message)
             : new ie(
-                ee.ErrorSettingUpPurchase,
+                re.ErrorSettingUpPurchase,
                 "Failed to initialize Stripe Checkout",
               ),
         );
@@ -21875,7 +21875,7 @@ Minimum version required to store current data is: ` +
       () => t,
     ),
       I(e, o),
-      ne();
+      ae();
   }
   var tP = B('<div class="stripe-checkout-wrapper svelte-zapbpj"><!></div>'),
     nP = B("<!> <!>", 1),
@@ -21890,9 +21890,9 @@ Minimum version required to store current data is: ` +
   }`,
   };
   function sP(e, r) {
-    te(r, !0), le(e, iP);
-    const t = () => pe(s, "$brandingAppearanceStore", a),
-      n = () => pe(d, "$translator", a),
+    ne(r, !0), le(e, iP);
+    const t = () => ge(s, "$brandingAppearanceStore", a),
+      n = () => ge(d, "$translator", a),
       [a, o] = Fe(),
       s = Re(xn),
       l = h(() => t() ?? void 0),
@@ -21916,11 +21916,11 @@ Minimum version required to store current data is: ` +
       },
       mainContent: (_) => {
         var g = ve(),
-          f = Q(g);
+          f = ee(g);
         {
           var P = (m) => {
               var y = ve(),
-                k = Q(y);
+                k = ee(y);
               {
                 var v = (w) => {
                   var S = tP(),
@@ -21936,12 +21936,12 @@ Minimum version required to store current data is: ` +
                       return r.onError;
                     },
                   }),
-                    R(() =>
+                    V(() =>
                       we(S, `${i(c) ?? ""}; background-color: ${i(u) ?? ""}`),
                     ),
                     I(w, S);
                 };
-                W(k, (w) => {
+                Y(k, (w) => {
                   r.stripeBillingParams && w(v);
                 });
               }
@@ -21949,7 +21949,7 @@ Minimum version required to store current data is: ` +
             },
             b = (m) => {
               var y = ve(),
-                k = Q(y);
+                k = ee(y);
               {
                 var v = (S) => {
                     var x = oP(),
@@ -21959,49 +21959,49 @@ Minimum version required to store current data is: ` +
                       align: "center",
                       children: (E, A) => {
                         var C = aP(),
-                          M = Q(C);
+                          M = ee(C);
                         $s(M, { color: "var(--rc-color-grey-text-dark)" });
-                        var D = H(M, 2);
+                        var D = W(M, 2);
                         {
                           var j = (U) => {
                             var q = nP(),
-                              F = Q(q);
+                              F = ee(q);
                             Se(F, {
                               size: "heading-md",
-                              children: (G, Y) => {
-                                var $ = qe();
-                                R(
-                                  (oe) => ke($, oe),
+                              children: (K, R) => {
+                                var G = qe();
+                                V(
+                                  (Z) => ke(G, Z),
                                   [
                                     () =>
                                       n().translate(
-                                        J.LoadingPageProcessingPayment,
+                                        Q.LoadingPageProcessingPayment,
                                       ),
                                   ],
                                 ),
-                                  I(G, $);
+                                  I(K, G);
                               },
                               $$slots: { default: !0 },
                             });
-                            var O = H(F, 2);
+                            var O = W(F, 2);
                             Se(O, {
                               size: "body-small",
-                              children: (G, Y) => {
-                                var $ = qe();
-                                R(
-                                  (oe) => ke($, oe),
+                              children: (K, R) => {
+                                var G = qe();
+                                V(
+                                  (Z) => ke(G, Z),
                                   [
                                     () =>
-                                      n().translate(J.LoadingPageKeepPageOpen),
+                                      n().translate(Q.LoadingPageKeepPageOpen),
                                   ],
                                 ),
-                                  I(G, $);
+                                  I(K, G);
                               },
                               $$slots: { default: !0 },
                             }),
                               I(U, q);
                           };
-                          W(D, (U) => {
+                          Y(D, (U) => {
                             r.currentPage === "purchasing" && U(j);
                           });
                         }
@@ -22013,7 +22013,7 @@ Minimum version required to store current data is: ` +
                   },
                   w = (S) => {
                     var x = ve(),
-                      T = Q(x);
+                      T = ee(x);
                     {
                       var E = (C) => {
                           ll(C, {
@@ -22025,7 +22025,7 @@ Minimum version required to store current data is: ` +
                         },
                         A = (C) => {
                           var M = ve(),
-                            D = Q(M);
+                            D = ee(M);
                           {
                             var j = (U) => {
                               {
@@ -22065,7 +22065,7 @@ Minimum version required to store current data is: ` +
                                 });
                               }
                             };
-                            W(
+                            Y(
                               D,
                               (U) => {
                                 r.currentPage === "error" && U(j);
@@ -22075,7 +22075,7 @@ Minimum version required to store current data is: ` +
                           }
                           I(C, M);
                         };
-                      W(
+                      Y(
                         T,
                         (C) => {
                           r.currentPage === "success" ? C(E) : C(A, !1);
@@ -22085,7 +22085,7 @@ Minimum version required to store current data is: ` +
                     }
                     I(S, x);
                   };
-                W(
+                Y(
                   k,
                   (S) => {
                     r.currentPage === "loading" ||
@@ -22098,7 +22098,7 @@ Minimum version required to store current data is: ` +
               }
               I(m, y);
             };
-          W(f, (m) => {
+          Y(f, (m) => {
             r.currentPage === "stripe-checkout" ? m(P) : m(b, !1);
           });
         }
@@ -22106,14 +22106,14 @@ Minimum version required to store current data is: ` +
       },
       $$slots: { mainContent: !0 },
     }),
-      ne(),
+      ae(),
       o();
   }
   function lP(e, r) {
     var k;
-    te(r, !0);
-    const t = X(r, "customTranslations", 19, () => ({})),
-      n = X(r, "skipSuccessPage", 3, !1);
+    ne(r, !0);
+    const t = $(r, "customTranslations", 19, () => ({})),
+      n = $(r, "skipSuccessPage", 3, !1);
     let a = r.rcPackage.webBillingProduct,
       o = new yn(t(), r.selectedLocale, r.defaultLocale),
       s = vr(o);
@@ -22122,11 +22122,11 @@ Minimum version required to store current data is: ` +
       ((k = r.brandingInfo) == null ? void 0 : k.appearance) ?? null,
     );
     nr(xn, l);
-    let c = Z(!1),
-      u = Z(null),
-      d = Z(null),
-      p = Z("loading"),
-      _ = Z(null);
+    let c = J(!1),
+      u = J(null),
+      d = J(null),
+      p = J("loading"),
+      _ = J(null);
     const g = () => {
         if (i(p) === "stripe-checkout") {
           N(p, "purchasing"),
@@ -22147,7 +22147,7 @@ Minimum version required to store current data is: ` +
       },
       P = () => {
         r.onError(
-          i(d) ?? new ie(ee.UnknownError, "Unknown error without state set."),
+          i(d) ?? new ie(re.UnknownError, "Unknown error without state set."),
         );
       };
     let b = null,
@@ -22165,7 +22165,7 @@ Minimum version required to store current data is: ` +
       if (!v) {
         f(
           new ie(
-            ee.ErrorSettingUpPurchase,
+            re.ErrorSettingUpPurchase,
             "Product ID was not set before purchase.",
           ),
         );
@@ -22189,7 +22189,7 @@ Minimum version required to store current data is: ` +
         if (!x.stripe_billing_params) {
           f(
             new ie(
-              ee.ErrorSettingUpPurchase,
+              re.ErrorSettingUpPurchase,
               "Missing Stripe Checkout parameters",
             ),
           );
@@ -22238,7 +22238,7 @@ Minimum version required to store current data is: ` +
         onError: f,
         closeWithError: P,
       }),
-      ne();
+      ae();
   }
   function up(e) {
     return e == null ? !0 : new Date(e) > new Date();
@@ -22572,9 +22572,9 @@ Minimum version required to store current data is: ` +
     Yn = "/rcbilling/v1";
   class SP {
     constructor(r) {
-      V(this, "appUserId");
-      V(this, "method", "GET");
-      V(this, "name", "getOfferings");
+      H(this, "appUserId");
+      H(this, "method", "GET");
+      H(this, "name", "getOfferings");
       this.appUserId = r;
     }
     urlPath() {
@@ -22584,12 +22584,12 @@ Minimum version required to store current data is: ` +
   }
   class IP {
     constructor(r, t, n, a) {
-      V(this, "method", "GET");
-      V(this, "name", "getProducts");
-      V(this, "appUserId");
-      V(this, "productIds");
-      V(this, "currency");
-      V(this, "discountCode");
+      H(this, "method", "GET");
+      H(this, "name", "getProducts");
+      H(this, "appUserId");
+      H(this, "productIds");
+      H(this, "currency");
+      H(this, "discountCode");
       (this.appUserId = r),
         (this.productIds = t),
         (this.currency = n),
@@ -22607,9 +22607,9 @@ Minimum version required to store current data is: ` +
   }
   class TP {
     constructor(r) {
-      V(this, "method", "GET");
-      V(this, "name", "getCustomerInfo");
-      V(this, "appUserId");
+      H(this, "method", "GET");
+      H(this, "name", "getCustomerInfo");
+      H(this, "appUserId");
       this.appUserId = r;
     }
     urlPath() {
@@ -22619,8 +22619,8 @@ Minimum version required to store current data is: ` +
   }
   class CP {
     constructor() {
-      V(this, "method", "POST");
-      V(this, "name", "identify");
+      H(this, "method", "POST");
+      H(this, "name", "identify");
     }
     urlPath() {
       return `${vo}/identify`;
@@ -22628,8 +22628,8 @@ Minimum version required to store current data is: ` +
   }
   class DP {
     constructor() {
-      V(this, "method", "GET");
-      V(this, "name", "getBrandingInfo");
+      H(this, "method", "GET");
+      H(this, "name", "getBrandingInfo");
     }
     urlPath() {
       return `${Yn}/branding`;
@@ -22637,8 +22637,8 @@ Minimum version required to store current data is: ` +
   }
   class AP {
     constructor() {
-      V(this, "method", "POST");
-      V(this, "name", "postCheckoutPrepare");
+      H(this, "method", "POST");
+      H(this, "name", "postCheckoutPrepare");
     }
     urlPath() {
       return `${Yn}/checkout/prepare`;
@@ -22646,8 +22646,8 @@ Minimum version required to store current data is: ` +
   }
   class qP {
     constructor() {
-      V(this, "method", "POST");
-      V(this, "name", "postCheckoutStart");
+      H(this, "method", "POST");
+      H(this, "name", "postCheckoutStart");
     }
     urlPath() {
       return `${Yn}/checkout/start`;
@@ -22655,9 +22655,9 @@ Minimum version required to store current data is: ` +
   }
   class FP {
     constructor(r) {
-      V(this, "method", "POST");
-      V(this, "name", "postCheckoutCalculateTax");
-      V(this, "operationSessionId");
+      H(this, "method", "POST");
+      H(this, "name", "postCheckoutCalculateTax");
+      H(this, "operationSessionId");
       this.operationSessionId = r;
     }
     urlPath() {
@@ -22666,9 +22666,9 @@ Minimum version required to store current data is: ` +
   }
   class zP {
     constructor(r) {
-      V(this, "method", "POST");
-      V(this, "name", "postCheckoutComplete");
-      V(this, "operationSessionId");
+      H(this, "method", "POST");
+      H(this, "name", "postCheckoutComplete");
+      H(this, "operationSessionId");
       this.operationSessionId = r;
     }
     urlPath() {
@@ -22677,9 +22677,9 @@ Minimum version required to store current data is: ` +
   }
   class MP {
     constructor(r) {
-      V(this, "method", "GET");
-      V(this, "name", "getCheckoutStatus");
-      V(this, "operationSessionId");
+      H(this, "method", "GET");
+      H(this, "name", "getCheckoutStatus");
+      H(this, "operationSessionId");
       this.operationSessionId = r;
     }
     urlPath() {
@@ -22688,9 +22688,9 @@ Minimum version required to store current data is: ` +
   }
   class OP {
     constructor(r) {
-      V(this, "method", "POST");
-      V(this, "name", "setAttributes");
-      V(this, "appUserId");
+      H(this, "method", "POST");
+      H(this, "name", "setAttributes");
+      H(this, "appUserId");
       this.appUserId = r;
     }
     urlPath() {
@@ -22700,8 +22700,8 @@ Minimum version required to store current data is: ` +
   }
   class jP {
     constructor() {
-      V(this, "method", "POST");
-      V(this, "name", "postReceipt");
+      H(this, "method", "POST");
+      H(this, "name", "postReceipt");
     }
     urlPath() {
       return "/v1/receipts";
@@ -22709,9 +22709,9 @@ Minimum version required to store current data is: ` +
   }
   class NP {
     constructor(r) {
-      V(this, "method", "GET");
-      V(this, "name", "getVirtualCurrencies");
-      V(this, "appUserId");
+      H(this, "method", "GET");
+      H(this, "name", "getVirtualCurrencies");
+      H(this, "appUserId");
       this.appUserId = r;
     }
     urlPath() {
@@ -22722,10 +22722,10 @@ Minimum version required to store current data is: ` +
   const kl = {};
   class LP {
     constructor(r, t = kl, n) {
-      V(this, "API_KEY");
-      V(this, "httpConfig");
-      V(this, "isSandbox");
-      V(this, "purchasesContext");
+      H(this, "API_KEY");
+      H(this, "httpConfig");
+      H(this, "isSandbox");
+      H(this, "purchasesContext");
       (this.API_KEY = r),
         (this.httpConfig = t),
         (this.isSandbox = mi(r)),
@@ -23011,7 +23011,7 @@ Minimum version required to store current data is: ` +
     const a = e.current_offering_id ? (n[e.current_offering_id] ?? null) : null;
     return (
       Object.keys(n).length == 0 &&
-        ae.debugLog(
+        oe.debugLog(
           "Empty offerings. Please make sure you've configured offerings correctly in the RevenueCat dashboard and that the products are properly configured.",
         ),
       { all: n, current: a }
@@ -23199,7 +23199,7 @@ Minimum version required to store current data is: ` +
     return e !== ct.Subscription && r != null;
   }
   function Cp(e, r, t, n = !1) {
-    return t.translate(J.PaywallVariablesPricePerPeriod, {
+    return t.translate(Q.PaywallVariablesPricePerPeriod, {
       formattedPrice: e,
       period: r.base.period
         ? r.base.period.number === 1
@@ -23302,7 +23302,7 @@ Minimum version required to store current data is: ` +
         c["product.relative_discount"] =
           g < 1
             ? ""
-            : t.translate(J.PaywallVariablesSubRelativeDiscount, {
+            : t.translate(Q.PaywallVariablesSubRelativeDiscount, {
                 discount: g.toFixed(0),
               });
       }
@@ -23314,9 +23314,9 @@ Minimum version required to store current data is: ` +
         (c["product.price_per_period"] = o),
         (c["product.price_per_period_abbreviated"] = o),
         (c["product.price_per_month"] = o),
-        (c["product.period_with_unit"] = t.translate(J.PeriodsLifetime)),
-        (c["product.period_in_months"] = t.translate(J.PeriodsLifetime)),
-        (c["product.periodly"] = t.translate(J.PeriodsLifetime)),
+        (c["product.period_with_unit"] = t.translate(Q.PeriodsLifetime)),
+        (c["product.period_in_months"] = t.translate(Q.PeriodsLifetime)),
+        (c["product.periodly"] = t.translate(Q.PeriodsLifetime)),
         (c["product.price_per_week"] = ""),
         (c["product.relative_discount"] = ""),
         (c["product.period"] = ""),
@@ -23422,15 +23422,15 @@ Minimum version required to store current data is: ` +
   m1();
   class h1 {
     constructor(r, t, n, a) {
-      V(this, "initialDelay");
-      V(this, "maxDelay");
-      V(this, "jitterPercent");
-      V(this, "callback");
-      V(this, "currentDelay");
-      V(this, "timeoutId");
-      V(this, "executingCallback", !1);
-      V(this, "stopped", !1);
-      V(this, "currentFlushPromise", null);
+      H(this, "initialDelay");
+      H(this, "maxDelay");
+      H(this, "jitterPercent");
+      H(this, "callback");
+      H(this, "currentDelay");
+      H(this, "timeoutId");
+      H(this, "executingCallback", !1);
+      H(this, "stopped", !1);
+      H(this, "currentFlushPromise", null);
       (this.initialDelay = r),
         (this.currentDelay = r),
         (this.maxDelay = t),
@@ -23440,7 +23440,7 @@ Minimum version required to store current data is: ` +
     tryFlush() {
       if (!this.stopped) {
         if (this.backingOff()) {
-          ae.debugLog("Backing off, not flushing");
+          oe.debugLog("Backing off, not flushing");
           return;
         }
         this.clearTimeout(), this.executeCallbackWithRetries().catch(() => {});
@@ -23480,7 +23480,7 @@ Minimum version required to store current data is: ` +
     backoff() {
       const r = this.currentDelay,
         t = Math.min(this.currentDelay * 2, this.maxDelay);
-      ae.debugLog(`Backing next off to ${r}ms delay`),
+      oe.debugLog(`Backing next off to ${r}ms delay`),
         this.clearTimeout(),
         (this.currentDelay = t),
         this.schedule(r);
@@ -23492,7 +23492,7 @@ Minimum version required to store current data is: ` +
     async executeCallbackWithRetries(r) {
       if (this.executingCallback)
         return (
-          ae.debugLog("Callback already running, rescheduling"),
+          oe.debugLog("Callback already running, rescheduling"),
           this.schedule(),
           !0
         );
@@ -23531,9 +23531,9 @@ Minimum version required to store current data is: ` +
   }
   class Fp {
     constructor(r) {
-      V(this, "id");
-      V(this, "timestamp");
-      V(this, "data");
+      H(this, "id");
+      H(this, "timestamp");
+      H(this, "data");
       (this.id = Vn()), (this.timestamp = Date.now()), (this.data = r);
     }
     toJSON() {
@@ -23618,16 +23618,16 @@ Minimum version required to store current data is: ` +
     zp = 50 * 1024;
   class P1 {
     constructor(r) {
-      V(this, "apiKey");
-      V(this, "eventsQueue", []);
-      V(this, "eventsUrl");
-      V(this, "flushManager");
-      V(this, "traceId");
-      V(this, "appUserId");
-      V(this, "isSilent");
-      V(this, "rcSource");
-      V(this, "workflowContext");
-      V(this, "isDisposed", !1);
+      H(this, "apiKey");
+      H(this, "eventsQueue", []);
+      H(this, "eventsUrl");
+      H(this, "flushManager");
+      H(this, "traceId");
+      H(this, "appUserId");
+      H(this, "isSilent");
+      H(this, "rcSource");
+      H(this, "workflowContext");
+      H(this, "isDisposed", !1);
       var t;
       (this.apiKey = r.apiKey),
         (this.eventsUrl = `${((t = r.httpConfig) == null ? void 0 : t.eventsURL) ?? yP}/v1/events`),
@@ -23652,25 +23652,25 @@ Minimum version required to store current data is: ` +
     }
     trackPaywallEvent(r) {
       if (this.isSilent) {
-        ae.verboseLog("Skipping event tracking, the EventsTracker is silent");
+        oe.verboseLog("Skipping event tracking, the EventsTracker is silent");
         return;
       }
       try {
         const t = new Fp(r);
-        ae.debugLog(
+        oe.debugLog(
           `[PaywallEvent] Queuing ${r.type} (queue size: ${this.eventsQueue.length + 1}, url: ${this.eventsUrl})`,
         ),
-          ae.debugLog(`[PaywallEvent] Payload: ${JSON.stringify(t.toJSON())}`),
+          oe.debugLog(`[PaywallEvent] Payload: ${JSON.stringify(t.toJSON())}`),
           this.eventsQueue.push(t),
           this.flushManager.tryFlush();
       } catch (t) {
-        ae.errorLog(`Error while tracking paywall event ${r.type}: ${t}`);
+        oe.errorLog(`Error while tracking paywall event ${r.type}: ${t}`);
       }
     }
     trackEvent(r) {
       var t;
       if (this.isSilent) {
-        ae.verboseLog("Skipping event tracking, the EventsTracker is silent");
+        oe.verboseLog("Skipping event tracking, the EventsTracker is silent");
         return;
       }
       try {
@@ -23685,7 +23685,7 @@ Minimum version required to store current data is: ` +
         });
         this.eventsQueue.push(n), this.flushManager.tryFlush();
       } catch (n) {
-        ae.errorLog(`Error while tracking event ${r.eventName}: ${n}`);
+        oe.errorLog(`Error while tracking event ${r.eventName}: ${n}`);
       }
     }
     dispose() {
@@ -23695,7 +23695,7 @@ Minimum version required to store current data is: ` +
           this.flushManager
             .flushUntilDrain({ ignoreDisposed: !0 })
             .catch((r) => {
-              ae.debugLog(`Failed to flush events on dispose: ${r}`);
+              oe.debugLog(`Failed to flush events on dispose: ${r}`);
             }),
         (this.isDisposed = !0));
     }
@@ -23724,7 +23724,7 @@ Minimum version required to store current data is: ` +
         else if (r.length === 0) {
           const l = n instanceof Fp ? n.data.type : n.data.eventName;
           return (
-            ae.warnLog(`Event exceeds keepalive size limit (${a} bytes): ${l}`),
+            oe.warnLog(`Event exceeds keepalive size limit (${a} bytes): ${l}`),
             this.eventsQueue.shift(),
             null
           );
@@ -23742,10 +23742,10 @@ Minimum version required to store current data is: ` +
       if (!t) return Promise.resolve(this.eventsQueue.length === 0);
       const n = JSON.stringify({ events: t });
       return (
-        ae.debugLog(
+        oe.debugLog(
           `[EventsTracker] Flushing ${t.length} event(s) to ${this.eventsUrl}`,
         ),
-        ae.debugLog(`[EventsTracker] Body: ${n}`),
+        oe.debugLog(`[EventsTracker] Body: ${n}`),
         fetch(this.eventsUrl, {
           method: qp.POST,
           headers: Pp(this.apiKey),
@@ -23754,7 +23754,7 @@ Minimum version required to store current data is: ` +
         })
           .then((a) => {
             if (
-              (ae.debugLog(`[EventsTracker] Flush response: ${a.status}`),
+              (oe.debugLog(`[EventsTracker] Flush response: ${a.status}`),
               a.status === 200 || a.status === 201)
             )
               return (
@@ -23763,12 +23763,12 @@ Minimum version required to store current data is: ` +
                 this.eventsQueue.length === 0
               );
             throw (
-              (ae.debugLog("Events failed to flush due to server error"),
+              (oe.debugLog("Events failed to flush due to server error"),
               new Error("Events failed to flush due to server error"))
             );
           })
           .catch((a) => {
-            throw (ae.debugLog(`[EventsTracker] Flush error: ${a}`), a);
+            throw (oe.debugLog(`[EventsTracker] Flush error: ${a}`), a);
           })
       );
     }
@@ -23829,16 +23829,16 @@ Minimum version required to store current data is: ` +
   }`,
   };
   function D1(e, r) {
-    te(r, !1), le(e, C1);
-    let t = X(r, "productIdentifier", 8),
-      n = X(r, "productType", 8),
-      a = X(r, "basePrice", 8),
-      o = X(r, "freeTrialPeriod", 8, void 0),
-      s = X(r, "introPriceFormatted", 8, void 0),
-      l = X(r, "discountFormatted", 8, void 0),
-      c = X(r, "onValidPurchase", 8),
-      u = X(r, "onFailedPurchase", 8),
-      d = X(r, "onCancel", 8);
+    ne(r, !1), le(e, C1);
+    let t = $(r, "productIdentifier", 8),
+      n = $(r, "productType", 8),
+      a = $(r, "basePrice", 8),
+      o = $(r, "freeTrialPeriod", 8, void 0),
+      s = $(r, "introPriceFormatted", 8, void 0),
+      l = $(r, "discountFormatted", 8, void 0),
+      c = $(r, "onValidPurchase", 8),
+      u = $(r, "onFailedPurchase", 8),
+      d = $(r, "onCancel", 8);
     function p(F) {
       F.target === F.currentTarget && d()();
     }
@@ -23846,52 +23846,52 @@ Minimum version required to store current data is: ` +
     var _ = T1(),
       g = z(_),
       f = z(g),
-      P = H(z(f), 2),
+      P = W(z(f), 2),
       b = z(P),
       m = z(b),
-      y = H(z(m)),
-      k = H(m, 2),
-      v = H(z(k)),
-      w = H(k, 2),
-      S = H(z(w)),
-      x = H(w, 2);
+      y = W(z(m)),
+      k = W(m, 2),
+      v = W(z(k)),
+      w = W(k, 2),
+      S = W(z(w)),
+      x = W(w, 2);
     {
       var T = (F) => {
         var O = E1(),
-          G = H(z(O));
-        R(() => ke(G, ` ${o() ?? ""}`)), I(F, O);
+          K = W(z(O));
+        V(() => ke(K, ` ${o() ?? ""}`)), I(F, O);
       };
-      W(x, (F) => {
+      Y(x, (F) => {
         o() && F(T);
       });
     }
-    var E = H(x, 2);
+    var E = W(x, 2);
     {
       var A = (F) => {
         var O = S1(),
-          G = H(z(O));
-        R(() => ke(G, ` ${s() ?? ""}`)), I(F, O);
+          K = W(z(O));
+        V(() => ke(K, ` ${s() ?? ""}`)), I(F, O);
       };
-      W(E, (F) => {
+      Y(E, (F) => {
         s() && F(A);
       });
     }
-    var C = H(E, 2);
+    var C = W(E, 2);
     {
       var M = (F) => {
         var O = I1(),
-          G = H(z(O));
-        R(() => ke(G, ` ${l() ?? ""}`)), I(F, O);
+          K = W(z(O));
+        V(() => ke(K, ` ${l() ?? ""}`)), I(F, O);
       };
-      W(C, (F) => {
+      Y(C, (F) => {
         l() && F(M);
       });
     }
-    var D = H(P, 2),
+    var D = W(P, 2),
       j = z(D),
-      U = H(j, 2),
-      q = H(U, 2);
-    R(() => {
+      U = W(j, 2),
+      q = W(U, 2);
+    V(() => {
       ke(y, ` ${t() ?? ""}`), ke(v, ` ${n() ?? ""}`), ke(S, ` ${a() ?? ""}`);
     }),
       Zr("click", j, function (...F) {
@@ -23908,7 +23908,7 @@ Minimum version required to store current data is: ` +
       }),
       Zr("click", _, p),
       I(e, _),
-      ne();
+      ae();
   }
   async function Mp(e, r, t, n) {
     const a = new Date(),
@@ -23970,7 +23970,7 @@ Minimum version required to store current data is: ` +
               : m.formattedPrice,
           onValidPurchase: async () => {
             f(),
-              ae.debugLog(
+              oe.debugLog(
                 "[Test store] Performing test purchase. This purchase won't appear in production.",
               );
             try {
@@ -23981,7 +23981,7 @@ Minimum version required to store current data is: ` +
           },
           onFailedPurchase: () => {
             f(),
-              ae.debugLog(
+              oe.debugLog(
                 "[Test store] Purchase failure simulated successfully in Test Store.",
               ),
               p(
@@ -24001,8 +24001,8 @@ Minimum version required to store current data is: ` +
   }
   class q1 {
     constructor() {
-      V(this, "virtualCurrenciesCache", new Map());
-      V(this, "CACHE_EXPIRY_MS", 5 * 60 * 1e3);
+      H(this, "virtualCurrenciesCache", new Map());
+      H(this, "CACHE_EXPIRY_MS", 5 * 60 * 1e3);
     }
     invalidateAllCaches() {
       this.virtualCurrenciesCache.clear();
@@ -24067,7 +24067,7 @@ Minimum version required to store current data is: ` +
       const t =
         ((n = e.subscriptionOptions) == null ? void 0 : n[r]) ||
         e.defaultSubscriptionOption;
-      if (!t) throw new ie(ee.ErrorSettingUpPurchase);
+      if (!t) throw new ie(re.ErrorSettingUpPurchase);
       return t;
     },
     N1 = (e, r) => {
@@ -24100,7 +24100,7 @@ Minimum version required to store current data is: ` +
       );
     },
     jp = (e, r, t, n, a, o) => {
-      if (!r.elements_configuration) throw new ie(ee.ErrorSettingUpPurchase);
+      if (!r.elements_configuration) throw new ie(re.ErrorSettingUpPurchase);
       return (
         Ze.updateElementsConfiguration(e, r.elements_configuration),
         { expOptions: Op(n, a, t, o) }
@@ -24108,7 +24108,7 @@ Minimum version required to store current data is: ` +
     },
     B1 = async (e, r, t, n, a, o) => {
       var b, m;
-      if (!e.elements_configuration) throw new ie(ee.ErrorSettingUpPurchase);
+      if (!e.elements_configuration) throw new ie(re.ErrorSettingUpPurchase);
       const s = e.stripe_account_id,
         l = e.publishable_api_key,
         c = Ze.getStripeLocale(a.bcp47Locale || a.fallbackBcp47Locale),
@@ -24120,7 +24120,7 @@ Minimum version required to store current data is: ` +
             : m.matchMedia("(max-width: 767px)").matches);
       let p = "mobile";
       if ((d ? (p = "mobile") : (p = "desktop"), !s || !l))
-        throw new ie(ee.ErrorSettingUpPurchase);
+        throw new ie(re.ErrorSettingUpPurchase);
       const _ = e.elements_configuration,
         { stripe: g, elements: f } = await Ze.initializeStripe(
           s,
@@ -24137,18 +24137,18 @@ Minimum version required to store current data is: ` +
   var U1 = B("<div><!></div>");
   function R1(e, r) {
     var T;
-    te(r, !0);
+    ne(r, !0);
     const t = "express_purchase_button";
     let n = vr(r.translator);
     const a = vr(
       ((T = r.brandingInfo) == null ? void 0 : T.appearance) ?? null,
     );
     nr(mr, n), nr(xn, a);
-    let o = Z(!0),
-      s = Z(!1),
-      l = Z(null),
-      c = Z(null),
-      u = Z(null);
+    let o = J(!0),
+      s = J(!1),
+      l = J(null),
+      c = J(null),
+      u = J(null);
     const d = (E) => {
       const A = Cd({
         errorCode: E.getErrorCode().toString(),
@@ -24173,7 +24173,7 @@ Minimum version required to store current data is: ` +
       }
       if (!E.stripe_gateway_params) {
         const C = new ie(
-          ee.ErrorSettingUpPurchase,
+          re.ErrorSettingUpPurchase,
           "We couldn’t download Stripe params for this purchase. Please try again.",
         );
         d(C);
@@ -24224,7 +24224,7 @@ Minimum version required to store current data is: ` +
         r.eventsTracker.trackSDKEvent(A),
           d(
             new ie(
-              ee.ErrorSettingUpPurchase,
+              re.ErrorSettingUpPurchase,
               "Failed to initialize payment form",
               E.message,
             ),
@@ -24284,7 +24284,7 @@ Minimum version required to store current data is: ` +
             r.eventsTracker.trackSDKEvent(j),
               d(
                 new ie(
-                  ee.ErrorSettingUpPurchase,
+                  re.ErrorSettingUpPurchase,
                   "Failed to complete payment",
                   D.message,
                 ),
@@ -24315,7 +24315,7 @@ Minimum version required to store current data is: ` +
               locale: r.translator.selectedLocale,
             }),
             M = C.management_url;
-          if (!i(l)) throw new ie(ee.ErrorSettingUpPurchase);
+          if (!i(l)) throw new ie(re.ErrorSettingUpPurchase);
           const { expOptions: D } = jp(
             i(l),
             C.gateway_params,
@@ -24326,7 +24326,7 @@ Minimum version required to store current data is: ` +
           );
           return { applePay: D.applePay };
         } catch (C) {
-          throw (d(C instanceof ie ? C : new ie(ee.ErrorSettingUpPurchase)), C);
+          throw (d(C instanceof ie ? C : new ie(re.ErrorSettingUpPurchase)), C);
         }
       },
       y = (E) => {
@@ -24373,17 +24373,17 @@ Minimum version required to store current data is: ` +
           });
         }
       };
-      W(S, (E) => {
+      Y(S, (E) => {
         !i(o) && i(l) && i(u) && r.brandingInfo && E(x);
       });
     }
-    I(e, w), ne();
+    I(e, w), ae();
   }
   class V1 {
     constructor(r, t, n) {
       Ce(this, Ma);
-      V(this, "button");
-      Te(this, Ma, Z(rr({ props: n })));
+      H(this, "button");
+      Te(this, Ma, J(rr({ props: n })));
       const o = {
         updatePurchase: (s, l) => {
           this.changePackage(s, l);
@@ -24482,17 +24482,17 @@ Minimum version required to store current data is: ` +
   const gr = class gr {
     constructor(r, t, n = kl, a = Il, o, s, l) {
       e_(Ci, 5, this);
-      V(this, "_API_KEY");
-      V(this, "_appUserId");
-      V(this, "_brandingInfo", null);
-      V(this, "_loadingResourcesPromise", null);
-      V(this, "_flags");
-      V(this, "_context");
-      V(this, "backend");
-      V(this, "purchaseOperationHelper");
-      V(this, "eventsTracker");
-      V(this, "_checkoutRenderer");
-      V(this, "inMemoryCache");
+      H(this, "_API_KEY");
+      H(this, "_appUserId");
+      H(this, "_brandingInfo", null);
+      H(this, "_loadingResourcesPromise", null);
+      H(this, "_flags");
+      H(this, "_context");
+      H(this, "backend");
+      H(this, "purchaseOperationHelper");
+      H(this, "eventsTracker");
+      H(this, "_checkoutRenderer");
+      H(this, "inMemoryCache");
       var c;
       (this._API_KEY = r),
         (this._appUserId = t),
@@ -24500,11 +24500,11 @@ Minimum version required to store current data is: ` +
         (this._context = o),
         (this._checkoutRenderer = l),
         mi(r)
-          ? ae.debugLog(
+          ? oe.debugLog(
               "Initializing Purchases SDK with Web billing sandbox API Key",
             )
           : Wn(r) &&
-            ae.debugLog(
+            oe.debugLog(
               "Initializing Purchases SDK with RC Test store API Key.",
             ),
         (this.eventsTracker = new P1({
@@ -24526,10 +24526,10 @@ Minimum version required to store current data is: ` +
         this.eventsTracker.trackSDKEvent({ eventName: Rr.SDKInitialized });
     }
     static setLogLevel(r) {
-      ae.setLogLevel(r);
+      oe.setLogLevel(r);
     }
     static setLogHandler(r) {
-      ae.setLogHandler(r);
+      oe.setLogHandler(r);
     }
     static setPlatformInfo(r) {
       gr._platformInfo = r;
@@ -24549,7 +24549,7 @@ Minimum version required to store current data is: ` +
     }
     static configure(r, t, n, a) {
       gr.instance !== void 0 &&
-        ae.warnLog(
+        oe.warnLog(
           "Purchases is already initialized. You normally should only configure Purchases once. Creating and returning new instance.",
         );
       let o;
@@ -24596,11 +24596,11 @@ Minimum version required to store current data is: ` +
     }
     async preload() {
       if (this.hasLoadedResources()) {
-        ae.verboseLog("Purchases resources are loaded. Skipping.");
+        oe.verboseLog("Purchases resources are loaded. Skipping.");
         return;
       }
       if (this._loadingResourcesPromise !== null) {
-        ae.verboseLog("Purchases resources are loading. Waiting."),
+        oe.verboseLog("Purchases resources are loading. Waiting."),
           await this._loadingResourcesPromise;
         return;
       }
@@ -24610,7 +24610,7 @@ Minimum version required to store current data is: ` +
             let t = `${r}`;
             r instanceof Be &&
               (t = `${r.message}. ${r.underlyingErrorMessage ? `Underlying error: ${r.underlyingErrorMessage}` : ""}`),
-              ae.errorLog(`Error fetching branding info: ${t}`);
+              oe.errorLog(`Error fetching branding info: ${t}`);
           })
           .finally(() => {
             this._loadingResourcesPromise = null;
@@ -24620,7 +24620,7 @@ Minimum version required to store current data is: ` +
     }
     async fetchAndCacheBrandingInfo() {
       if (Wn(this._API_KEY)) {
-        ae.warnLog(
+        oe.warnLog(
           "Branding info is not available for RC Test Store API keys.",
         );
         return;
@@ -24742,7 +24742,7 @@ Minimum version required to store current data is: ` +
             return;
           }
           if (!Y1(w.url, w.method)) {
-            ae.warnLog(
+            oe.warnLog(
               "Blocked complete-workflow navigation to a disallowed URL.",
             );
             return;
@@ -24779,36 +24779,64 @@ Minimum version required to store current data is: ` +
               n && s.parentNode && s.parentNode.removeChild(s);
           },
           M = () => {
-            ae.debugLog("Purchase cancelled by user"),
+            oe.debugLog("Purchase cancelled by user"),
               C(),
               S(new Be($e.UserCancelledError)),
-              this.eventsTracker.flushAllEvents().catch((q) => {
-                ae.debugLog(`Failed to flush paywall events on close: ${q}`);
+              this.eventsTracker.flushAllEvents().catch((R) => {
+                oe.debugLog(`Failed to flush paywall events on close: ${R}`);
               });
           },
-          D = (q) => {
+          D = (R) => {
             C(),
-              w(q),
-              this.eventsTracker.flushAllEvents().catch((F) => {
-                ae.debugLog(
-                  `Failed to flush paywall events after purchase: ${F}`,
+              w(R),
+              this.eventsTracker.flushAllEvents().catch((G) => {
+                oe.debugLog(
+                  `Failed to flush paywall events after purchase: ${G}`,
                 );
               });
           },
-          j = (q) => (F) => {
-            var O;
-            F instanceof Be &&
-              F.errorCode === $e.UserCancelledError &&
+          j = (R) => (G) => {
+            var Z;
+            G instanceof Be &&
+              G.errorCode === $e.UserCancelledError &&
               g("paywall_cancel"),
-              ae.errorLog(`${q}: ${F}`),
-              (O = r.onPurchaseError) == null || O.call(r, F);
+              oe.errorLog(`${R}: ${G}`),
+              (Z = r.onPurchaseError) == null || Z.call(r, G);
           },
           U = this.getWalletButtonRender(
             l,
             D,
             r.customerEmail,
             j("Error presenting express purchase button"),
-          );
+          ),
+          q = r.onSelectedPackageChanged;
+        let F;
+        const O = (R) => {
+            if (!q || R === F) return;
+            F = R;
+            const G = l.availablePackages.find((Z) => Z.identifier === R);
+            G && q(G);
+          },
+          K = q
+            ? (R, G) => {
+                O(G.selectedPackageId);
+                const Z = U == null ? void 0 : U(R, G);
+                return {
+                  destroy: () => {
+                    var pe;
+                    return (pe = Z == null ? void 0 : Z.destroy) == null
+                      ? void 0
+                      : pe.call(Z);
+                  },
+                  update: (pe) => {
+                    var _e;
+                    O(pe.selectedPackageId),
+                      (_e = Z == null ? void 0 : Z.update) == null ||
+                        _e.call(Z, pe);
+                  },
+                };
+              }
+            : U;
         (s.innerHTML = ""),
           (x = ma(Rh, {
             target: s,
@@ -24828,21 +24856,21 @@ Minimum version required to store current data is: ` +
                 M();
               },
               onRestorePurchasesClicked: m,
-              onPurchaseClicked: (q) => {
+              onPurchaseClicked: (R) => {
                 if (r.onPurchaseClicked) {
-                  const F = l.availablePackages.find((O) => O.identifier === q);
-                  F && r.onPurchaseClicked(F);
+                  const G = l.availablePackages.find((Z) => Z.identifier === R);
+                  G && r.onPurchaseClicked(G);
                   return;
                 }
-                f(q).then(D).catch(j("Error performing purchase"));
+                f(R).then(D).catch(j("Error performing purchase"));
               },
-              onError: (q) => {
-                C(), S(q);
+              onError: (R) => {
+                C(), S(R);
               },
               variablesPerPackage: k,
               infoPerPackage: v,
               hideBackButtons: r.hideBackButtons,
-              walletButtonRender: U,
+              walletButtonRender: K,
               customVariables: r.customVariables,
             },
           })),
@@ -24924,7 +24952,7 @@ Minimum version required to store current data is: ` +
               mode: "express_purchase_button",
             });
             this.eventsTracker.trackSDKEvent(k),
-              ae.debugLog("Purchase finished");
+              oe.debugLog("Purchase finished");
             const v = {
               customerInfo: await this._getCustomerInfoForUserId(u),
               redemptionInfo: y.redemptionInfo,
@@ -25025,7 +25053,7 @@ Minimum version required to store current data is: ` +
         } = r,
         p = this.resolveHTMLTarget(a),
         _ = this._appUserId;
-      ae.debugLog(`Presenting Stripe checkout for package ${t.identifier}`);
+      oe.debugLog(`Presenting Stripe checkout for package ${t.identifier}`);
       const g = c || u,
         f = n ?? t.webBillingProduct.defaultPurchaseOption,
         P = si({
@@ -25117,7 +25145,7 @@ Minimum version required to store current data is: ` +
         } = r,
         d = this.resolveHTMLTarget(a),
         p = this._appUserId;
-      ae.debugLog(`Presenting purchase form for package ${t.identifier}`);
+      oe.debugLog(`Presenting purchase form for package ${t.identifier}`);
       const _ = l || c,
         g = n ?? t.webBillingProduct.defaultPurchaseOption,
         f = si({
@@ -25211,7 +25239,7 @@ Minimum version required to store current data is: ` +
         } = r,
         u = this.resolveHTMLTarget(c),
         d = this._appUserId;
-      ae.debugLog(`Presenting Paddle checkout for package ${t.identifier}`);
+      oe.debugLog(`Presenting Paddle checkout for package ${t.identifier}`);
       const p = n ?? t.webBillingProduct.defaultPurchaseOption,
         g = {
           source: "paddle",
@@ -25312,7 +25340,7 @@ Minimum version required to store current data is: ` +
         this.eventsTracker.trackSDKEvent(o),
           Kn().removeEventListener("popstate", a),
           t == null || t(),
-          ae.debugLog("Purchase cancelled by user"),
+          oe.debugLog("Purchase cancelled by user"),
           r(new Be($e.UserCancelledError));
       };
       return a;
@@ -25322,7 +25350,7 @@ Minimum version required to store current data is: ` +
         const l = Dd({ redemptionInfo: s.redemptionInfo });
         this.eventsTracker.trackSDKEvent(l),
           this.inMemoryCache.invalidateAllCaches(),
-          ae.debugLog("Purchase finished"),
+          oe.debugLog("Purchase finished"),
           a == null || a();
         const c = {
           customerInfo: await this._getCustomerInfoForUserId(t),
@@ -25382,7 +25410,7 @@ Minimum version required to store current data is: ` +
     async identifyUser(r) {
       if ((wl(r), r === this._appUserId))
         return (
-          ae.debugLog(
+          oe.debugLog(
             `aliasUser called with the current appUserID: ${r}. Ignoring.`,
           ),
           { customerInfo: await this.getCustomerInfo(), wasCreated: !1 }
@@ -25407,7 +25435,7 @@ Minimum version required to store current data is: ` +
         n[o] === void 0 && a.push(o);
       }),
         a.length > 0 &&
-          ae.debugLog(`Could not find product data for product ids:
+          oe.debugLog(`Could not find product data for product ids:
         ${a.join()}.
         Please check that your product configuration is correct.`);
     }
@@ -25430,7 +25458,7 @@ Minimum version required to store current data is: ` +
       gr.instance === this
         ? (this.eventsTracker && this.eventsTracker.dispose(),
           (gr.instance = void 0))
-        : ae.warnLog(
+        : oe.warnLog(
             "Trying to close a Purchases instance that is not the current instance. Ignoring.",
           );
     }
@@ -25440,11 +25468,11 @@ Minimum version required to store current data is: ` +
     }
     async _getVirtualCurrenciesForUserId(r) {
       const t = this.inMemoryCache.getCachedVirtualCurrencies(r);
-      if (t) return ae.debugLog("Vending VirtualCurrencies from cache."), t;
+      if (t) return oe.debugLog("Vending VirtualCurrencies from cache."), t;
       const n = await this.backend.getVirtualCurrencies(r),
         a = z1(n);
       return (
-        ae.debugLog("VirtualCurrencies updated from the network."),
+        oe.debugLog("VirtualCurrencies updated from the network."),
         this.inMemoryCache.cacheVirtualCurrencies(r, a),
         a
       );
@@ -25463,8 +25491,8 @@ Minimum version required to store current data is: ` +
     Al(Ci, 1, "presentExpressPurchaseButton", Kp, gr),
     Al(Ci, 1, "purchase", Gp, gr),
     Dl(Ci, gr),
-    V(gr, "_platformInfo"),
-    V(gr, "instance");
+    H(gr, "_platformInfo"),
+    H(gr, "instance");
   let ki = gr;
   var Bp = "basil",
     G1 = function (r) {
@@ -25619,16 +25647,16 @@ Minimum version required to store current data is: ` +
       { value: "Module" },
     ),
   );
-  (re.CustomVariableValue = zh),
-    (re.ErrorCode = $e),
-    (re.LogLevel = Ur),
-    (re.OfferingKeyword = Pl),
-    (re.PackageType = Yd),
-    (re.PeriodUnit = he),
-    (re.ProductType = ct),
-    (re.Purchases = ki),
-    (re.PurchasesError = Be),
-    (re.ReservedCustomerAttribute = Np),
-    (re.UninitializedPurchasesError = Jc),
-    Object.defineProperty(re, Symbol.toStringTag, { value: "Module" });
+  (te.CustomVariableValue = zh),
+    (te.ErrorCode = $e),
+    (te.LogLevel = Ur),
+    (te.OfferingKeyword = Pl),
+    (te.PackageType = Yd),
+    (te.PeriodUnit = he),
+    (te.ProductType = ct),
+    (te.Purchases = ki),
+    (te.PurchasesError = Be),
+    (te.ReservedCustomerAttribute = Np),
+    (te.UninitializedPurchasesError = Jc),
+    Object.defineProperty(te, Symbol.toStringTag, { value: "Module" });
 });

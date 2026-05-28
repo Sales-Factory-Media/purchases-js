@@ -775,12 +775,43 @@ export class Purchases {
         paywallParams.onPurchaseError?.(error);
       };
 
-      const walletButtonRender = this.getWalletButtonRender(
+      const baseWalletButtonRender = this.getWalletButtonRender(
         offering,
         onSuccess,
         paywallParams.customerEmail,
         onError("Error presenting express purchase button"),
       );
+
+      // Wrap walletButtonRender so callers can observe selection changes
+      // through `onSelectedPackageChanged`. The wallet button slot's Svelte
+      // action receives `{ selectedPackageId }` reactively — Svelte calls
+      // `update` whenever the paywall's internal store changes — so this is
+      // the cleanest hook for "user picked a different plan" without
+      // patching the closed purchases-ui-js Paywall component.
+      const onSelectedPackageChanged = paywallParams.onSelectedPackageChanged;
+      let lastNotifiedPackageId: string | undefined;
+      const notifySelectionChange = (selectedPackageId: string) => {
+        if (!onSelectedPackageChanged) return;
+        if (selectedPackageId === lastNotifiedPackageId) return;
+        lastNotifiedPackageId = selectedPackageId;
+        const pkg = offering.availablePackages.find(
+          (p) => p.identifier === selectedPackageId,
+        );
+        if (pkg) onSelectedPackageChanged(pkg);
+      };
+      const walletButtonRender = onSelectedPackageChanged
+        ? (((element, params) => {
+            notifySelectionChange(params.selectedPackageId);
+            const inner = baseWalletButtonRender?.(element, params);
+            return {
+              destroy: () => inner?.destroy?.(),
+              update: (updateParams) => {
+                notifySelectionChange(updateParams.selectedPackageId);
+                inner?.update?.(updateParams);
+              },
+            };
+          }) as typeof baseWalletButtonRender)
+        : baseWalletButtonRender;
 
       certainHTMLTarget.innerHTML = "";
       component = mount(Paywall, {

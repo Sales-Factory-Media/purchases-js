@@ -108,7 +108,7 @@ var fl = (e) => [, , , Ip((e == null ? void 0 : e[_l("metadata")]) ?? null)],
               Ea((s = l.init)) && v.unshift(s));
     return p || ci(e, a), y && li(a, t, y), g ? (p ^ 4 ? o : y) : a;
   },
-  V = (e, r, t) => gl(e, typeof r != "symbol" ? r + "" : r, t),
+  H = (e, r, t) => gl(e, typeof r != "symbol" ? r + "" : r, t),
   di = (e, r, t) => r.has(e) || Hn("Cannot " + t),
   Dp = (e, r) =>
     Object(r) !== r
@@ -220,8 +220,8 @@ const wr = 2,
   $n = new (class extends Error {
     constructor() {
       super(...arguments);
-      V(this, "name", "StaleReactionError");
-      V(
+      H(this, "name", "StaleReactionError");
+      H(
         this,
         "message",
         "The reaction that called `getAbortSignal()` was re-run or destroyed",
@@ -296,7 +296,7 @@ function Be(e) {
 function Je(e, r) {
   return nu().set(e, r), r;
 }
-function re(e, r = !1, t) {
+function te(e, r = !1, t) {
   Re = {
     p: Re,
     i: !1,
@@ -307,7 +307,7 @@ function re(e, r = !1, t) {
     l: ba && !r ? { s: null, u: null, $: [] } : null,
   };
 }
-function te(e) {
+function ne(e) {
   var r =
       /** @type {ComponentContext} */
       Re,
@@ -403,19 +403,19 @@ var aa, oa, xn, En, Ya, ia, sa, tt, Ki, Xi, su, lu;
 const Wo = class Wo {
   constructor() {
     Ie(this, tt);
-    V(this, "committed", !1);
+    H(this, "committed", !1);
     /**
      * The current values of any sources that are updated in this batch
      * They keys of this map are identical to `this.#previous`
      * @type {Map<Source, any>}
      */
-    V(this, "current", /* @__PURE__ */ new Map());
+    H(this, "current", /* @__PURE__ */ new Map());
     /**
      * The values of any sources that are updated in this batch _before_ those updates took place.
      * They keys of this map are identical to `this.#current`
      * @type {Map<Source, any>}
      */
-    V(this, "previous", /* @__PURE__ */ new Map());
+    H(this, "previous", /* @__PURE__ */ new Map());
     /**
      * When the batch is committed (and the DOM is updated), we need to remove old branches
      * and append new ones by calling the functions added inside (if/each/key/etc) blocks
@@ -456,8 +456,8 @@ const Wo = class Wo {
      * is committed — we skip over these during `process`
      * @type {Set<Effect>}
      */
-    V(this, "skipped_effects", /* @__PURE__ */ new Set());
-    V(this, "is_fork", !1);
+    H(this, "skipped_effects", /* @__PURE__ */ new Set());
+    H(this, "is_fork", !1);
   }
   is_deferred() {
     return this.is_fork || L(this, En) > 0;
@@ -821,8 +821,8 @@ class b_ {
   constructor(r, t, n) {
     Ie(this, fr);
     /** @type {Boundary | null} */
-    V(this, "parent");
-    V(this, "is_pending", !1);
+    H(this, "parent");
+    H(this, "is_pending", !1);
     /** @type {TemplateNode} */
     Ie(this, Zr);
     /** @type {TemplateNode | null} */
@@ -1363,7 +1363,7 @@ function Fn(e, r) {
   return t;
 }
 // @__NO_SIDE_EFFECTS__
-function Z(e, r) {
+function J(e, r) {
   const t = Fn(e);
   return qu(t), t;
 }
@@ -1464,7 +1464,7 @@ function Ze(e) {
   if (r !== Xp && r !== $p) return e;
   var t = /* @__PURE__ */ new Map(),
     n = $o(e),
-    a = /* @__PURE__ */ Z(0),
+    a = /* @__PURE__ */ J(0),
     o = qn,
     s = (l) => {
       if (qn === o) return l();
@@ -1478,7 +1478,7 @@ function Ze(e) {
     n &&
       t.set(
         "length",
-        /* @__PURE__ */ Z(
+        /* @__PURE__ */ J(
           /** @type {any[]} */
           e.length,
         ),
@@ -1497,7 +1497,7 @@ function Ze(e) {
           return (
             d === void 0
               ? (d = s(() => {
-                  var p = /* @__PURE__ */ Z(u.value);
+                  var p = /* @__PURE__ */ J(u.value);
                   return t.set(c, p), p;
                 }))
               : j(d, u.value, !0),
@@ -1508,7 +1508,7 @@ function Ze(e) {
           var u = t.get(c);
           if (u === void 0) {
             if (c in l) {
-              const d = s(() => /* @__PURE__ */ Z(_r));
+              const d = s(() => /* @__PURE__ */ J(_r));
               t.set(c, d), za(a);
             }
           } else j(u, _r), za(a);
@@ -1524,7 +1524,7 @@ function Ze(e) {
               (!p || ((g = on(l, c)) != null && g.writable)) &&
               ((d = s(() => {
                 var f = Ze(p ? l[c] : _r),
-                  P = /* @__PURE__ */ Z(f);
+                  P = /* @__PURE__ */ J(f);
                 return P;
               })),
               t.set(c, d)),
@@ -1565,7 +1565,7 @@ function Ze(e) {
             u === void 0 &&
               ((u = s(() => {
                 var g = d ? Ze(l[c]) : _r,
-                  f = /* @__PURE__ */ Z(g);
+                  f = /* @__PURE__ */ J(g);
                 return f;
               })),
               t.set(c, u));
@@ -1584,11 +1584,11 @@ function Ze(e) {
               f !== void 0
                 ? j(f, _r)
                 : g in l &&
-                  ((f = s(() => /* @__PURE__ */ Z(_r))), t.set(g + "", f));
+                  ((f = s(() => /* @__PURE__ */ J(_r))), t.set(g + "", f));
             }
           if (p === void 0)
             (!_ || ((k = on(l, c)) != null && k.writable)) &&
-              ((p = s(() => /* @__PURE__ */ Z(void 0))),
+              ((p = s(() => /* @__PURE__ */ J(void 0))),
               j(p, Ze(u)),
               t.set(c, p));
           else {
@@ -1672,13 +1672,13 @@ function ro(e) {
 function z(e, r) {
   return /* @__PURE__ */ Ur(e);
 }
-function Q(e, r = !1) {
+function ee(e, r = !1) {
   {
     var t = /* @__PURE__ */ Ur(e);
     return t instanceof Comment && t.data === "" ? /* @__PURE__ */ ro(t) : t;
   }
 }
-function H(e, r = 1, t = !1) {
+function W(e, r = 1, t = !1) {
   let n = e;
   for (; r--; ) n = /** @type {TemplateNode} */ /* @__PURE__ */ ro(n);
   return n;
@@ -1836,7 +1836,7 @@ function z_(e) {
 function no(e, r = 0) {
   return ut(Ja | r, e, !0);
 }
-function R(e, r = [], t = [], n = []) {
+function V(e, r = [], t = [], n = []) {
   _u(n, r, t, (a) => {
     ut(Ja, () => e(...a.map(i)), !0);
   });
@@ -2614,7 +2614,7 @@ function K_(
           },
           (_) => {
             if (o) {
-              re({});
+              te({});
               var g =
                 /** @type {ComponentContext} */
                 Re;
@@ -2624,7 +2624,7 @@ function K_(
               (Fo = s),
               (u = e(_, n) || {}),
               (Fo = !0),
-              o && te();
+              o && ne();
           },
         ),
         () => {
@@ -2658,7 +2658,7 @@ class ei {
    */
   constructor(r, t = !0) {
     /** @type {TemplateNode} */
-    V(this, "anchor");
+    H(this, "anchor");
     /** @type {Map<Batch, Key>} */
     Ie(this, it, /* @__PURE__ */ new Map());
     /**
@@ -2813,7 +2813,7 @@ function X_(e) {
     e.l;
   return r.u ?? (r.u = { a: [], b: [], m: [] });
 }
-function W(e, r, t = !1) {
+function Y(e, r, t = !1) {
   var n = new ei(e),
     a = t ? qt : 0;
   function o(s, l) {
@@ -2973,7 +2973,7 @@ function Z_(e, r, t, n, a) {
       (v = /** @type {EachItem} */ l.get(P).e),
       e.outrogroups !== null)
     )
-      for (const G of e.outrogroups) G.pending.delete(v), G.done.delete(v);
+      for (const K of e.outrogroups) K.pending.delete(v), K.done.delete(v);
     if ((v.f & Bt) !== 0)
       if (((v.f ^= Bt), v === c)) Aa(v, null, t);
       else {
@@ -3031,9 +3031,9 @@ function Z_(e, r, t, n, a) {
     (v.f & Bt) === 0 && _.push(v), (d = v), (c = v.next);
   }
   if (e.outrogroups !== null) {
-    for (const G of e.outrogroups)
-      G.pending.size === 0 &&
-        (ts(Zo(G.done)), (N = e.outrogroups) == null || N.delete(G));
+    for (const K of e.outrogroups)
+      K.pending.size === 0 &&
+        (ts(Zo(K.done)), (N = e.outrogroups) == null || N.delete(K));
     e.outrogroups.size === 0 && (e.outrogroups = null);
   }
   if (c !== null || u !== void 0) {
@@ -3055,10 +3055,10 @@ function Z_(e, r, t, n, a) {
   }
   o &&
     gn(() => {
-      var G, Y;
+      var K, R;
       if (p !== void 0)
         for (v of p)
-          (Y = (G = v.nodes) == null ? void 0 : G.a) == null || Y.apply();
+          (R = (K = v.nodes) == null ? void 0 : K.a) == null || R.apply();
     });
 }
 function J_(e, r, t, n, a, o, s, l) {
@@ -3109,7 +3109,7 @@ function Jt(e, r, t) {
 function fn(e, r, t = !1, n = !1, a = !1) {
   var o = e,
     s = "";
-  R(() => {
+  V(() => {
     var l =
       /** @type {Effect} */
       Ne;
@@ -3905,7 +3905,7 @@ const Xo = class Xo {
       )
     );
   }) /** @static */,
-  V(Xo, "entries", /* @__PURE__ */ new WeakMap());
+  H(Xo, "entries", /* @__PURE__ */ new WeakMap());
 let zo = Xo;
 var pg = /* @__PURE__ */ new zo({
     box: "content-box",
@@ -4096,7 +4096,7 @@ function gg(e) {
 }
 let go = !1,
   os = Symbol();
-function _e(e, r, t) {
+function ge(e, r, t) {
   const n =
     t[r] ??
     (t[r] = {
@@ -4215,7 +4215,7 @@ const hg = {
 function We(...e) {
   return new Proxy({ props: e }, hg);
 }
-function X(e, r, t, n) {
+function $(e, r, t, n) {
   var k;
   var a = !ba || (t & Np) !== 0,
     o = (t & Lp) !== 0,
@@ -4464,17 +4464,17 @@ class na {
   }
   static convertPurchaseFlowErrorCodeToErrorCode(r) {
     switch (r) {
-      case ee.ErrorSettingUpPurchase:
+      case re.ErrorSettingUpPurchase:
         return 2;
-      case ee.ErrorChargingPayment:
+      case re.ErrorChargingPayment:
         return 20;
-      case ee.NetworkError:
+      case re.NetworkError:
         return 10;
-      case ee.MissingEmailError:
+      case re.MissingEmailError:
         return 4;
-      case ee.AlreadyPurchasedError:
+      case re.AlreadyPurchasedError:
         return 6;
-      case ee.InvalidPaddleAPIKeyError:
+      case re.InvalidPaddleAPIKeyError:
         return 11;
       default:
         return 0;
@@ -4541,7 +4541,7 @@ var Qn = /* @__PURE__ */ ((e) => (
 class je extends Error {
   constructor(t, n, a, o) {
     super(n);
-    V(
+    H(
       this,
       "toString",
       () =>
@@ -4641,7 +4641,7 @@ class ae {
     this.log(r, Or.Verbose);
   }
 }
-V(ae, "logLevel", Or.Silent), V(ae, "logHandler", null);
+H(ae, "logLevel", Or.Silent), H(ae, "logHandler", null);
 function $u(e) {
   var r;
   return e.operation.redemption_info
@@ -4654,31 +4654,31 @@ function $u(e) {
 }
 function Zu(e, r) {
   if (e == null) {
-    r(new oe(ee.UnknownError, "Got an error status but error field is empty."));
+    r(new oe(re.UnknownError, "Got an error status but error field is empty."));
     return;
   }
   switch (e.code) {
     case Xn.SetupIntentCreationFailed:
-      r(new oe(ee.ErrorSettingUpPurchase, "Setup intent creation failed"));
+      r(new oe(re.ErrorSettingUpPurchase, "Setup intent creation failed"));
       return;
     case Xn.PaymentMethodCreationFailed:
-      r(new oe(ee.ErrorSettingUpPurchase, "Payment method creation failed"));
+      r(new oe(re.ErrorSettingUpPurchase, "Payment method creation failed"));
       return;
     case Xn.PaymentChargeFailed:
-      r(new oe(ee.ErrorChargingPayment, "Payment charge failed"));
+      r(new oe(re.ErrorChargingPayment, "Payment charge failed"));
       return;
     case Xn.SetupIntentCompletionFailed:
-      r(new oe(ee.ErrorSettingUpPurchase, "Setup intent completion failed"));
+      r(new oe(re.ErrorSettingUpPurchase, "Setup intent completion failed"));
       return;
     case Xn.AlreadyPurchased:
-      r(new oe(ee.AlreadyPurchasedError, "Purchased was already completed"));
+      r(new oe(re.AlreadyPurchasedError, "Purchased was already completed"));
       return;
     default:
-      r(new oe(ee.UnknownError, "Unknown error code received"));
+      r(new oe(re.UnknownError, "Unknown error code received"));
       return;
   }
 }
-var ee = /* @__PURE__ */ ((e) => (
+var re = /* @__PURE__ */ ((e) => (
   (e[(e.ErrorSettingUpPurchase = 0)] = "ErrorSettingUpPurchase"),
   (e[(e.ErrorChargingPayment = 1)] = "ErrorChargingPayment"),
   (e[(e.UnknownError = 2)] = "UnknownError"),
@@ -4691,7 +4691,7 @@ var ee = /* @__PURE__ */ ((e) => (
     "StripeMissingRequiredPermission"),
   (e[(e.InvalidPaddleAPIKeyError = 9)] = "InvalidPaddleAPIKeyError"),
   e
-))(ee || {});
+))(re || {});
 class oe extends Error {
   constructor(r, t, n, a, o, s) {
     super(t),
@@ -4744,11 +4744,11 @@ class oe extends Error {
 }
 class bg {
   constructor(r, t, n = 10) {
-    V(this, "operationSessionId", null);
-    V(this, "backend");
-    V(this, "eventsTracker");
-    V(this, "maxNumberAttempts");
-    V(this, "waitMSBetweenAttempts", 1e3);
+    H(this, "operationSessionId", null);
+    H(this, "backend");
+    H(this, "eventsTracker");
+    H(this, "maxNumberAttempts");
+    H(this, "waitMSBetweenAttempts", 1e3);
     (this.backend = r), (this.eventsTracker = t), (this.maxNumberAttempts = n);
   }
   async prepareCheckout(r, t) {
@@ -9440,7 +9440,7 @@ const pr = "rcb-ui-translator",
     "pricing_table.discount": "Giảm giá",
     "pricing_table.subtotal": "Tổng cộng",
   };
-var J = /* @__PURE__ */ ((e) => (
+var Q = /* @__PURE__ */ ((e) => (
   (e.PeriodsWeek = "periods.week"),
   (e.PeriodsMonth = "periods.month"),
   (e.PeriodsYear = "periods.year"),
@@ -9574,7 +9574,7 @@ var J = /* @__PURE__ */ ((e) => (
   (e.PriceUpdateTrialMessage = "price_update.trial_message"),
   (e.ApplePayFreeTrial = "apple_pay.free_trial"),
   e
-))(J || {});
+))(Q || {});
 const Qg = {
   en: vg,
   es: kg,
@@ -9740,7 +9740,7 @@ const cn = (e, r, t, n = {}) => {
   };
 class pn {
   constructor(r = {}, t = xr, n = xr) {
-    V(this, "locales", {});
+    H(this, "locales", {});
     (this.selectedLocale = t), (this.defaultLocale = n);
     const a = {};
     Object.entries(Qg).forEach(([o, s]) => {
@@ -10084,9 +10084,9 @@ const Yr = (e, r) => {
       : (t ?? !0);
   };
 function gf(e, r) {
-  re(r, !0);
-  const t = () => _e(l, "$selectedState", a),
-    n = () => _e(g, "$inputSatisfied", a),
+  te(r, !0);
+  const t = () => ge(l, "$selectedState", a),
+    n = () => ge(g, "$inputSatisfied", a),
     [a, o] = ze(),
     s = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     l = Wr(),
@@ -10134,7 +10134,7 @@ function gf(e, r) {
         : void 0,
     );
   var y = he(),
-    k = Q(y);
+    k = ee(y);
   {
     var b = (w) => {
       {
@@ -10153,11 +10153,11 @@ function gf(e, r) {
         );
       }
     };
-    W(k, (w) => {
+    Y(k, (w) => {
       i(v) && w(b);
     });
   }
-  I(e, y), te(), o();
+  I(e, y), ne(), o();
 }
 const sd = 1e3,
   is = "light",
@@ -10622,10 +10622,10 @@ const jf = {
   code: "input.svelte-1jt8aoh::placeholder {color:var(--placeholder-color);background:var(--placeholder-background);background-clip:var(--placeholder-background-clip);-webkit-background-clip:var(--placeholder-webkit-background-clip);text-align:var(--placeholder-text-align);font-weight:var(--placeholder-font-weight);font-size:var(--placeholder-font-size);font-family:var(--placeholder-font-family);}",
 };
 function Lf(e, r) {
-  re(r, !0), se(e, jf);
-  const t = () => _e(u, "$hoverState", o),
-    n = () => _e(c, "$selectedState", o),
-    a = () => _e(ne, "$variables", o),
+  te(r, !0), se(e, jf);
+  const t = () => ge(u, "$hoverState", o),
+    n = () => ge(c, "$selectedState", o),
+    a = () => ge(Z, "$variables", o),
     [o, s] = ze(),
     l = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]);
   console.log("Hello");
@@ -10660,13 +10660,13 @@ function Lf(e, r) {
     q = /* @__PURE__ */ h(() => i(d).background_color),
     F = Gr(),
     O = /* @__PURE__ */ h(F),
-    { uiConfig: G, onInputChanged: Y } = Xt(),
-    $ = /* @__PURE__ */ h(() => {
+    { uiConfig: K, onInputChanged: R } = Xt(),
+    G = /* @__PURE__ */ h(() => {
       var De, He;
-      const ue = G.app.fonts[i(S) ?? ""],
+      const ue = K.app.fonts[i(S) ?? ""],
         ke = (De = ue == null ? void 0 : ue.web) == null ? void 0 : De.family,
-        we = G.app.fonts[i(C) ?? ""],
-        pe = (He = we == null ? void 0 : we.web) == null ? void 0 : He.family,
+        we = K.app.fonts[i(C) ?? ""],
+        _e = (He = we == null ? void 0 : we.web) == null ? void 0 : He.family,
         Pe = ls(i(O), i(U));
       return Ve({
         display: r.visible === !1 ? "none" : "flex",
@@ -10692,13 +10692,13 @@ function Lf(e, r) {
         "--placeholder-font-weight": i(M) ?? ma.regular,
         "--placeholder-font-size": `${i(D)}px`,
         "--placeholder-font-family": ss(i(C) ?? "")
-          ? Ba(pe ?? "")
+          ? Ba(_e ?? "")
           : "sans-serif",
       });
     }),
-    ne = oo(),
+    Z = oo(),
     { getLocalizedString: de } = pd(),
-    ge = /* @__PURE__ */ h(() => bd(de(i(p)), a())),
+    pe = /* @__PURE__ */ h(() => bd(de(i(p)), a())),
     Te = /* @__PURE__ */ h(() => {
       switch (r.keyboard_type) {
         case "decimal":
@@ -10713,17 +10713,17 @@ function Lf(e, r) {
       }
     });
   var le = Nf();
-  (le.__input = (ue) => (Y == null ? void 0 : Y(i(f), ue.currentTarget.value))),
-    R(() => {
+  (le.__input = (ue) => (R == null ? void 0 : R(i(f), ue.currentTarget.value))),
+    V(() => {
       ie(le, "type", i(Te)),
-        ie(le, "placeholder", i(ge)),
+        ie(le, "placeholder", i(pe)),
         (le.required = i(P)),
         ie(le, "inputmode", i(_)),
         ie(le, "autocapitalize", i(g)),
-        ve(le, i($));
+        ve(le, i(G));
     }),
     I(e, le),
-    te(),
+    ne(),
     s();
 }
 Pa(["input"]);
@@ -10773,7 +10773,7 @@ function Bf() {
   return Be(vd);
 }
 function Uf(e, r) {
-  re(r, !0);
+  te(r, !0);
   const t = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     { stack: n, field_id: a, required: o = !1, selection_range: s = null } = t,
     c = td()[a] ?? [],
@@ -10791,7 +10791,7 @@ function Uf(e, r) {
       return n;
     },
   }),
-    te();
+    ne();
 }
 var Rf = /* @__PURE__ */ B(
   '<div class="option-wrapper svelte-h2jvn5"><!></div>',
@@ -10801,8 +10801,8 @@ const Vf = {
   code: ".option-wrapper.svelte-h2jvn5 {display:contents;}",
 };
 function Hf(e, r) {
-  re(r, !0), se(e, Vf);
-  const t = () => _e(p, "$isDisabled", n),
+  te(r, !0), se(e, Vf);
+  const t = () => ge(p, "$isDisabled", n),
     [n, a] = ze(),
     o = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     { stack: s, option_id: l } = o,
@@ -10838,11 +10838,11 @@ function Hf(e, r) {
     Rr("mouseenter", m, g),
     Rr("mouseleave", m, f),
     I(e, m),
-    te(),
+    ne(),
     a();
 }
 function Wf(e, r) {
-  re(r, !0);
+  te(r, !0);
   const t = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     { stack: n, field_id: a, required: o = !1, selection_range: s = null } = t,
     c = td()[a] ?? [],
@@ -10860,7 +10860,7 @@ function Wf(e, r) {
       return n;
     },
   }),
-    te();
+    ne();
 }
 function Yf(e) {
   return e && e.__esModule && Object.prototype.hasOwnProperty.call(e, "default")
@@ -12177,26 +12177,26 @@ function um() {
       q = Math.floor(C / M),
       F = q + 1,
       O = U - q,
-      G = new c(O);
-    let Y = 0;
-    const $ = new Array(M),
-      ne = new Array(M);
+      K = new c(O);
+    let R = 0;
+    const G = new Array(M),
+      Z = new Array(M);
     let de = 0;
-    const ge = new Uint8Array(S.buffer);
+    const pe = new Uint8Array(S.buffer);
     for (let we = 0; we < M; we++) {
-      const pe = we < N ? q : F;
-      ($[we] = ge.slice(Y, Y + pe)),
-        (ne[we] = G.encode($[we])),
-        (Y += pe),
-        (de = Math.max(de, pe));
+      const _e = we < N ? q : F;
+      (G[we] = pe.slice(R, R + _e)),
+        (Z[we] = K.encode(G[we])),
+        (R += _e),
+        (de = Math.max(de, _e));
     }
     const Te = new Uint8Array(E);
     let le = 0,
       ue,
       ke;
     for (ue = 0; ue < de; ue++)
-      for (ke = 0; ke < M; ke++) ue < $[ke].length && (Te[le++] = $[ke][ue]);
-    for (ue = 0; ue < O; ue++) for (ke = 0; ke < M; ke++) Te[le++] = ne[ke][ue];
+      for (ke = 0; ke < M; ke++) ue < G[ke].length && (Te[le++] = G[ke][ue]);
+    for (ue = 0; ue < O; ue++) for (ke = 0; ke < M; ke++) Te[le++] = Z[ke][ue];
     return Te;
   }
   function w(S, x, T, E) {
@@ -12536,17 +12536,17 @@ const hm = {
   code: ".qr-wrapper.svelte-17abt6h {display:flex;justify-content:center;align-items:center;align-self:center;width:fit-content;margin:0 auto;background-color:#ffffff;border-radius:8px;padding:16px;}.qr-code.svelte-17abt6h {display:block;width:128px;height:128px;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;}",
 };
 function ym(e, r) {
-  re(r, !0), se(e, hm);
-  const t = () => _e(o, "$variables", n),
+  te(r, !0), se(e, hm);
+  const t = () => ge(o, "$variables", n),
     [n, a] = ze(),
     o = oo(),
     s = /* @__PURE__ */ h(() => {
       var f;
       return (f = t()) == null ? void 0 : f["success.redemption_url"];
     });
-  let l = /* @__PURE__ */ Z(!0),
-    c = /* @__PURE__ */ Z(""),
-    u = /* @__PURE__ */ Z(!1);
+  let l = /* @__PURE__ */ J(!0),
+    c = /* @__PURE__ */ J(""),
+    u = /* @__PURE__ */ J(!1);
   ir(() => {
     const f = window.matchMedia("(max-width: 767px)");
     j(l, f.matches, !0);
@@ -12579,7 +12579,7 @@ function ym(e, r) {
           }));
     });
   var d = he(),
-    p = Q(d);
+    p = ee(d);
   {
     var _ = (f) => {
         ur(
@@ -12593,14 +12593,14 @@ function ym(e, r) {
       },
       g = (f) => {
         var P = he(),
-          v = Q(P);
+          v = ee(P);
         {
           var m = (y) => {
             var k = mm(),
               b = z(k);
-            R(() => ie(b, "src", i(c))), I(y, k);
+            V(() => ie(b, "src", i(c))), I(y, k);
           };
-          W(
+          Y(
             v,
             (y) => {
               i(c) && y(m);
@@ -12610,32 +12610,32 @@ function ym(e, r) {
         }
         I(f, P);
       };
-    W(p, (f) => {
+    Y(p, (f) => {
       (i(l) || i(u)) && i(s) ? f(_) : f(g, !1);
     });
   }
-  I(e, d), te(), a();
+  I(e, d), ne(), a();
 }
 function bm(e, r) {
-  const t = X(r, "style", 3, ""),
-    n = X(r, "component", 3, "p");
+  const t = $(r, "style", 3, ""),
+    n = $(r, "component", 3, "p");
   var a = he(),
-    o = Q(a);
+    o = ee(a);
   js(o, n, !1, (s, l) => {
     Bs(s, () => ({ style: t() }));
     var c = he(),
-      u = Q(c);
+      u = ee(c);
     Qe(u, () => r.children ?? Oe), I(l, c);
   }),
     I(e, a);
 }
 var vm = /* @__PURE__ */ B("<span><!></span>");
 function cs(e, r) {
-  re(r, !0);
-  const t = () => _e(u, "$selectedState", s),
-    n = () => _e(d, "$packageInfo", s),
-    a = () => _e(y, "$variables", s),
-    o = () => _e(_, "$selectedPackageId", s),
+  te(r, !0);
+  const t = () => ge(u, "$selectedState", s),
+    n = () => ge(d, "$packageInfo", s),
+    a = () => ge(y, "$variables", s),
+    o = () => ge(_, "$selectedPackageId", s),
     [s, l] = ze(),
     c = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     u = Wr(),
@@ -12676,7 +12676,7 @@ function cs(e, r) {
     ),
     S = /* @__PURE__ */ h(() => Of(i(b)));
   var x = he(),
-    T = Q(x);
+    T = ee(x);
   {
     var E = (A) => {
       var C = vm(),
@@ -12688,19 +12688,19 @@ function cs(e, r) {
         component: "span",
         children: (D, N) => {
           var U = he(),
-            q = Q(U);
+            q = ee(U);
           fn(q, () => i(S)), I(D, U);
         },
         $$slots: { default: !0 },
       }),
-        R(() => ve(C, i(m))),
+        V(() => ve(C, i(m))),
         I(A, C);
     };
-    W(T, (A) => {
+    Y(T, (A) => {
       i(w) && A(E);
     });
   }
-  I(e, x), te(), l();
+  I(e, x), ne(), l();
 }
 function km(e) {
   switch (e) {
@@ -12729,14 +12729,14 @@ const xm = {
 };
 function Ni(e, r) {
   se(e, xm);
-  const t = X(r, "hidden", 3, !1);
+  const t = $(r, "hidden", 3, !1);
   var n = Pm(),
     a = z(n);
   ur(
     a,
     We(() => r.page),
   ),
-    R(() => {
+    V(() => {
       ie(n, "aria-label", `Slide ${r.index + 1} of ${r.pages}`),
         ie(n, "aria-current", r.selected),
         ie(n, "aria-hidden", t());
@@ -12750,11 +12750,11 @@ const Im = {
   code: ".control.svelte-xno6xu {align-self:center;display:flex;flex-direction:row;align-items:center;justify-content:center;}",
 };
 function Tm(e, r) {
-  re(r, !0), se(e, Im);
-  const t = X(r, "background_color", 3, null),
-    n = X(r, "border", 3, null),
-    a = X(r, "shape", 3, null),
-    o = X(r, "shadow", 3, null),
+  te(r, !0), se(e, Im);
+  const t = $(r, "background_color", 3, null),
+    n = $(r, "border", 3, null),
+    a = $(r, "shape", 3, null),
+    o = $(r, "shadow", 3, null),
     s = Gr(),
     l = /* @__PURE__ */ h(s);
   function c(f) {
@@ -12793,12 +12793,12 @@ function Tm(e, r) {
     Wt,
     (f, P, v) => {
       var m = Em();
-      R(() => ve(m, v === r.selected ? i(p) : i(d))), I(f, m);
+      V(() => ve(m, v === r.selected ? i(p) : i(d))), I(f, m);
     },
   ),
-    R(() => ve(g, i(_))),
+    V(() => ve(g, i(_))),
     I(e, g),
-    te();
+    ne();
 }
 var Cm = /* @__PURE__ */ B(
   '<div class="carousel svelte-19yhef4"><div class="slider svelte-19yhef4" role="region" aria-label="Feature carousel" aria-roledescription="carousel" aria-live="polite"><!> <!> <!></div> <!></div>',
@@ -12808,8 +12808,8 @@ const Dm = {
   code: ".carousel.svelte-19yhef4 {max-width:100%;display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;}.slider.svelte-19yhef4 {display:flex;flex-direction:row;flex-wrap:nowrap;transition-property:transform;transition-duration:500ms;transition-timing-function:ease-in-out;transition-delay:2500ms;transform:translateX(0);cursor:grab;&:active {cursor:grabbing;user-select:none;}}",
 };
 function Am(e, r) {
-  re(r, !0), se(e, Dm);
-  const t = () => _e(s, "$selectedState", n),
+  te(r, !0), se(e, Dm);
+  const t = () => ge(s, "$selectedState", n),
     [n, a] = ze(),
     o = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     s = Wr(),
@@ -12878,8 +12878,8 @@ function Am(e, r) {
       }
     });
   let M = null,
-    D = /* @__PURE__ */ Z(0),
-    N = /* @__PURE__ */ Z(0),
+    D = /* @__PURE__ */ J(0),
+    N = /* @__PURE__ */ J(0),
     U = /* @__PURE__ */ h(() => 2 * i(m) + i(v)),
     q = /* @__PURE__ */ h(() => i(N) - i(U));
   function F(ce = !0, Ue) {
@@ -12894,51 +12894,51 @@ function Am(e, r) {
   function O() {
     M !== null && (M.style.transition = "none");
   }
-  const G = /* @__PURE__ */ h(() => (i(b) ? 2 : 0));
-  function Y(ce) {
+  const K = /* @__PURE__ */ h(() => (i(b) ? 2 : 0));
+  function R(ce) {
     M !== null && (M.style.transform = `translateX(${ce}px)`);
   }
-  function $(ce) {
+  function G(ce) {
     if (M === null) return;
-    ce += i(G);
+    ce += i(K);
     const Ue = ce * -i(q);
-    Y(Ue);
+    R(Ue);
   }
-  function ne(ce) {
-    (ce %= i(c).length + i(G)), F(!0), $(ce);
+  function Z(ce) {
+    (ce %= i(c).length + i(K)), F(!0), G(ce);
   }
   function de() {
     i(w) != null &&
       requestAnimationFrame(() => {
-        ne(i(D) + 1);
+        Z(i(D) + 1);
       });
   }
   ir(() => {
     const ce = i(c).at(i(k)) !== void 0 ? i(k) : 0;
-    j(D, ce, !0), O(), $(i(D)), de();
+    j(D, ce, !0), O(), G(i(D)), de();
   });
-  function ge(ce) {
-    return Math.round(ce / -i(q)) - i(G);
+  function pe(ce) {
+    return Math.round(ce / -i(q)) - i(K);
   }
   function Te() {
     const ce = mo(M),
-      Ue = ge(ce);
+      Ue = pe(ce);
     j(D, (Ue + i(c).length) % i(c).length),
       O(),
-      $(i(D)),
+      G(i(D)),
       requestAnimationFrame(() => {
         de();
       });
   }
-  let le = /* @__PURE__ */ Z(0);
+  let le = /* @__PURE__ */ J(0);
   function ue(ce) {
     ce.currentTarget.setPointerCapture(ce.pointerId), j(le, mo(M), !0);
   }
   function ke(ce) {
     ce.currentTarget.releasePointerCapture(ce.pointerId);
     const Xe = mo(M),
-      Sr = ge(Xe);
-    F(!1, 500), $(Sr);
+      Sr = pe(Xe);
+    F(!1, 500), G(Sr);
   }
   function we(ce) {
     if (!ce.currentTarget.hasPointerCapture(ce.pointerId)) return;
@@ -12947,11 +12947,11 @@ function Am(e, r) {
         : [-(i(c).length - 1) * i(q), 0],
       nt = mo(M),
       Nt = wm(nt + ce.movementX, Xe, Sr),
-      at = ge(Nt);
-    j(D, (at + i(c).length) % i(c).length), Y(Nt), O();
+      at = pe(Nt);
+    j(D, (at + i(c).length) % i(c).length), R(Nt), O();
   }
-  var pe = Cm(),
-    Pe = z(pe);
+  var _e = Cm(),
+    Pe = z(_e);
   (Pe.__pointerdown = ue), (Pe.__pointerup = ke), (Pe.__pointermove = we);
   var De = z(Pe);
   Dt(
@@ -12980,7 +12980,7 @@ function Am(e, r) {
       }
     },
   );
-  var He = H(De, 2);
+  var He = W(De, 2);
   Dt(
     He,
     17,
@@ -13004,7 +13004,7 @@ function Am(e, r) {
       }
     },
   );
-  var fe = H(He, 2);
+  var fe = W(He, 2);
   Dt(
     fe,
     17,
@@ -13036,7 +13036,7 @@ function Am(e, r) {
       (ce) => (M = ce),
       () => M,
     );
-  var Ae = H(Pe, 2);
+  var Ae = W(Pe, 2);
   {
     var Ar = (ce) => {
       Tm(
@@ -13051,24 +13051,24 @@ function Am(e, r) {
         }),
       );
     };
-    W(Ae, (ce) => {
+    Y(Ae, (ce) => {
       i(y) != null && ce(Ar);
     });
   }
-  R(() => {
-    ve(pe, i(T)), ve(Pe, i(E));
+  V(() => {
+    ve(_e, i(T)), ve(Pe, i(E));
   }),
     Rr("transitionend", Pe, Te),
     ri(Pe, "clientWidth", (ce) => j(N, ce)),
-    I(e, pe),
-    te(),
+    I(e, _e),
+    ne(),
     a();
 }
 Pa(["pointerdown", "pointerup", "pointermove"]);
 var qm = /* @__PURE__ */ B("<div><div></div></div>");
 function Id(e, r) {
-  re(r, !0);
-  const t = () => _e(s, "$selectedState", n),
+  te(r, !0);
+  const t = () => ge(s, "$selectedState", n),
     [n, a] = ze(),
     o = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     s = Wr(),
@@ -13120,11 +13120,11 @@ function Id(e, r) {
     );
   var b = qm(),
     w = z(b);
-  R(() => {
+  V(() => {
     ve(b, i(m)), ve(w, i(k));
   }),
     I(e, b),
-    te(),
+    ne(),
     a();
 }
 const Td = Symbol("selected");
@@ -13137,19 +13137,19 @@ function Ys() {
   return e;
 }
 function zm(e, r) {
-  re(r, !0);
-  const t = () => _e(o, "$control", n),
+  te(r, !0);
+  const t = () => ge(o, "$control", n),
     [n, a] = ze(),
     { control: o } = Ys();
   ur(
     e,
     We(() => t().stack),
   ),
-    te(),
+    ne(),
     a();
 }
 function Mm(e, r) {
-  re(r, !0);
+  te(r, !0);
   const { selectedTabId: t, selectTab: n } = Ys();
   ti(lt(t, (o) => o === r.tab_id)),
     ur(
@@ -13160,7 +13160,7 @@ function Mm(e, r) {
         },
       }),
     ),
-    te();
+    ne();
 }
 var Om = /* @__PURE__ */ B(
   '<div role="button" tabindex="0" aria-label="Toggle" class="toggle svelte-1rcis20"><div class="thumb svelte-1rcis20"></div></div>',
@@ -13172,9 +13172,9 @@ const Nm = {
       background-color 300ms ease;}`,
 };
 function jm(e, r) {
-  re(r, !0), se(e, Nm);
-  const t = () => _e(l, "$selectedState", a),
-    n = () => _e(g, "$isActive", a),
+  te(r, !0), se(e, Nm);
+  const t = () => ge(l, "$selectedState", a),
+    n = () => ge(g, "$isActive", a),
     [a, o] = ze(),
     s = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     l = Wr(),
@@ -13210,19 +13210,19 @@ function jm(e, r) {
   var w = Om();
   (w.__click = k), (w.__keydown = b);
   var S = z(w);
-  R(() => {
+  V(() => {
     ve(w, i(m)), ve(S, i(y));
   }),
     I(e, w),
-    te(),
+    ne(),
     o();
 }
 Pa(["click", "keydown"]);
 var Lm = /* @__PURE__ */ B("<div><!></div>");
 function Bm(e, r) {
-  re(r, !0);
-  const t = () => _e(d, "$selectedState", a),
-    n = () => _e(x, "$tab", a),
+  te(r, !0);
+  const t = () => ge(d, "$selectedState", a),
+    n = () => ge(x, "$tab", a),
     [a, o] = ze(),
     s = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     { control: l, tabs: c, default_tab_id: u } = s,
@@ -13279,11 +13279,11 @@ function Bm(e, r) {
         We(() => n().stack),
       );
     };
-    W(A, (M) => {
+    Y(A, (M) => {
       n() !== void 0 && M(C);
     });
   }
-  R(() => ve(E, i(w))), I(e, E), te(), o();
+  V(() => ve(E, i(w))), I(e, E), ne(), o();
 }
 const Um = Object.freeze({
     leading: "flex-start",
@@ -13365,8 +13365,8 @@ var Ym = /* @__PURE__ */ B(
   '<div><div style="flex-grow: 1; width:100%;"></div></div>',
 );
 function Gm(e, r) {
-  re(r, !0);
-  const t = () => _e(l, "$selectedPackageId", n),
+  te(r, !0);
+  const t = () => ge(l, "$selectedPackageId", n),
     [n, a] = ze(),
     {
       walletButtonRender: o,
@@ -13408,7 +13408,7 @@ function Gm(e, r) {
     })),
     m = /* @__PURE__ */ h(() => Ve(i(v)));
   var y = he(),
-    k = Q(y);
+    k = ee(y);
   {
     var b = (w) => {
       var S = Ym(),
@@ -13421,14 +13421,14 @@ function Gm(e, r) {
           onReady: r.onWalletButtonReady ?? s,
         }),
       ),
-        R(() => ve(S, i(m))),
+        V(() => ve(S, i(m))),
         I(w, S);
     };
-    W(k, (w) => {
+    Y(k, (w) => {
       o && t() && w(b);
     });
   }
-  I(e, y), te(), a();
+  I(e, y), ne(), a();
 }
 var Km = /* @__PURE__ */ B(
   '<div class="wallet-skeleton svelte-17xofmj">&nbsp;</div>',
@@ -13454,7 +13454,7 @@ const Xm = {
   }`,
 };
 function $m(e, r) {
-  re(r, !0), se(e, Xm);
+  te(r, !0), se(e, Xm);
   const t = { width: { type: "fill" }, height: { type: "fit" } },
     n = {
       type: "vertical",
@@ -13511,11 +13511,11 @@ function $m(e, r) {
       }),
     );
   var y = Km();
-  ie(y, "aria-hidden", !0), R(() => ve(y, i(m))), I(e, y), te();
+  ie(y, "aria-hidden", !0), V(() => ve(y, i(m))), I(e, y), ne();
 }
 var Zm = /* @__PURE__ */ B("<!> <!>", 1);
 function Jm(e, r) {
-  re(r, !0);
+  te(r, !0);
   const t = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     {
       wallet_unknown_stack: n,
@@ -13525,8 +13525,8 @@ function Jm(e, r) {
       ...l
     } = t,
     { walletButtonRender: c, ...u } = Xt();
-  let d = /* @__PURE__ */ Z(void 0),
-    p = /* @__PURE__ */ Z(!!c);
+  let d = /* @__PURE__ */ J(void 0),
+    p = /* @__PURE__ */ J(!!c);
   ad({
     walletButtonRender: c,
     ...u,
@@ -13554,7 +13554,7 @@ function Jm(e, r) {
     We(() => P, {
       children: (v, m) => {
         var y = Zm(),
-          k = Q(y);
+          k = ee(y);
         {
           let x = /* @__PURE__ */ h(() => ({
             ...a,
@@ -13565,7 +13565,7 @@ function Jm(e, r) {
             We(() => i(x)),
           );
         }
-        var b = H(k, 2);
+        var b = W(k, 2);
         {
           var w = (x) => {
               ur(
@@ -13575,7 +13575,7 @@ function Jm(e, r) {
             },
             S = (x) => {
               var T = he(),
-                E = Q(T);
+                E = ee(T);
               {
                 var A = (C) => {
                   ur(
@@ -13583,7 +13583,7 @@ function Jm(e, r) {
                     We(() => o),
                   );
                 };
-                W(
+                Y(
                   E,
                   (C) => {
                     i(g) && C(A);
@@ -13593,7 +13593,7 @@ function Jm(e, r) {
               }
               I(x, T);
             };
-          W(b, (x) => {
+          Y(b, (x) => {
             i(p) ? x(w) : x(S, !1);
           });
         }
@@ -13602,10 +13602,10 @@ function Jm(e, r) {
       $$slots: { default: !0 },
     }),
   ),
-    te();
+    ne();
 }
 function Ma(e, r) {
-  re(r, !0);
+  te(r, !0);
   const t = {
       button: gf,
       carousel: Am,
@@ -13646,11 +13646,11 @@ function Ma(e, r) {
     c = /* @__PURE__ */ h(() => i(s)[1]);
   var u = { getComponentClass: n },
     d = he(),
-    p = Q(d);
+    p = ee(d);
   {
     var _ = (g) => {
       var f = he(),
-        P = Q(f);
+        P = ee(f);
       Q_(
         P,
         () => i(l),
@@ -13666,11 +13666,11 @@ function Ma(e, r) {
       ),
         I(g, f);
     };
-    W(p, (g) => {
+    Y(p, (g) => {
       i(l) && g(_);
     });
   }
-  return I(e, d), te(u);
+  return I(e, d), ne(u);
 }
 var Qm = /* @__PURE__ */ B("<div><!></div>"),
   eh = /* @__PURE__ */ B("<div><!></div>"),
@@ -13683,9 +13683,9 @@ const nh = {
   code: '.stack.svelte-15hkl96 {appearance:none;position:relative;&[role="button"] {cursor:pointer;}&::before {content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:var(--overlay);}}',
 };
 function ur(e, r) {
-  re(r, !0), se(e, nh);
-  const t = () => _e(_, "$hoverState", a),
-    n = () => _e(p, "$selectedState", a),
+  te(r, !0), se(e, nh);
+  const t = () => ge(_, "$hoverState", a),
+    n = () => ge(p, "$selectedState", a),
     [a, o] = ze(),
     s = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     { onclick: l, children: c, class: u, testId: d } = s,
@@ -13730,13 +13730,13 @@ function ur(e, r) {
     ),
     D = (F) => {
       if (F === 0 || i(v).type !== "zlayer") return "";
-      const { justifyContent: O, alignItems: G } = Hm(i(v).alignment);
+      const { justifyContent: O, alignItems: K } = Hm(i(v).alignment);
       return Ve({
         position: "absolute",
         inset: 0,
         display: "flex",
         "justify-content": O,
-        "align-items": G,
+        "align-items": K,
         "z-index": F + 1,
       });
     },
@@ -13745,7 +13745,7 @@ function ur(e, r) {
       return Ve(Wm(i(E), (F = i(S)) == null ? void 0 : F.width));
     });
   var U = he(),
-    q = Q(U);
+    q = ee(U);
   js(
     q,
     () => (l !== void 0 ? "button" : "div"),
@@ -13765,10 +13765,10 @@ function ur(e, r) {
         void 0,
         "svelte-15hkl96",
       );
-      var G = th(),
-        Y = Q(G);
+      var K = th(),
+        R = ee(K);
       {
-        var $ = (le) => {
+        var G = (le) => {
           var ue = Qm(),
             ke = z(ue);
           Ma(ke, {
@@ -13776,14 +13776,14 @@ function ur(e, r) {
               return i(E).stack;
             },
           }),
-            R(() => ve(ue, i(N))),
+            V(() => ve(ue, i(N))),
             I(le, ue);
         };
-        W(Y, (le) => {
-          i(E) && le($);
+        Y(R, (le) => {
+          i(E) && le(G);
         });
       }
-      var ne = H(Y, 2);
+      var Z = W(R, 2);
       {
         var de = (le) => {
             var ue = rh();
@@ -13792,7 +13792,7 @@ function ur(e, r) {
               21,
               () => i(f),
               Wt,
-              (ke, we, pe) => {
+              (ke, we, _e) => {
                 var Pe = eh(),
                   De = z(Pe);
                 Ma(De, {
@@ -13800,40 +13800,40 @@ function ur(e, r) {
                     return i(we);
                   },
                 }),
-                  R((He) => ve(Pe, He), [() => D(pe)]),
+                  V((He) => ve(Pe, He), [() => D(_e)]),
                   I(ke, Pe);
               },
             ),
               I(le, ue);
           },
-          ge = (le) => {
+          pe = (le) => {
             var ue = he(),
-              ke = Q(ue);
+              ke = ee(ue);
             Dt(
               ke,
               17,
               () => i(f),
               Wt,
-              (we, pe) => {
+              (we, _e) => {
                 Ma(we, {
                   get nodeData() {
-                    return i(pe);
+                    return i(_e);
                   },
                 });
               },
             ),
               I(le, ue);
           };
-        W(ne, (le) => {
-          i(v).type === "zlayer" ? le(de) : le(ge, !1);
+        Y(Z, (le) => {
+          i(v).type === "zlayer" ? le(de) : le(pe, !1);
         });
       }
-      var Te = H(ne, 2);
-      c == null || c(Te), I(O, G);
+      var Te = W(Z, 2);
+      c == null || c(Te), I(O, K);
     },
   ),
     I(e, U),
-    te(),
+    ne(),
     o();
 }
 function ho(e) {
@@ -13879,11 +13879,11 @@ function hc(e) {
   return new Date(e).getTime() <= r.getTime();
 }
 function ah(e, r) {
-  re(r, !0);
+  te(r, !0);
   const t = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     { countdown_stack: n, end_stack: a } = t;
-  let o = /* @__PURE__ */ Z(Ze(mc(r.style.date))),
-    s = /* @__PURE__ */ Z(Ze(hc(r.style.date)));
+  let o = /* @__PURE__ */ J(Ze(mc(r.style.date))),
+    s = /* @__PURE__ */ J(Ze(hc(r.style.date)));
   const l = oo(),
     c = gr(i(o)),
     u = lt([l, c], ([p, _]) => ({ ...p, ..._ }));
@@ -13899,7 +13899,7 @@ function ah(e, r) {
     e,
     We(() => i(d)),
   ),
-    te();
+    ne();
 }
 var oh = /* @__PURE__ */ B('<div class="svelte-z3itx2"><!></div>');
 const ih = {
@@ -13914,7 +13914,7 @@ function Cd(e, r) {
     n,
     We(() => r.stack),
   ),
-    R(() => ve(t, `z-index: ${sd};`)),
+    V(() => ve(t, `z-index: ${sd};`)),
     I(e, t);
 }
 var sh = /* @__PURE__ */ B('<div class="svelte-vemb6a"><!></div>');
@@ -13938,7 +13938,7 @@ var ch = /* @__PURE__ */ sr("<circle></circle>"),
   ph = /* @__PURE__ */ sr("<path></path>"),
   _h = /* @__PURE__ */ sr("<!><!><!><!>", 1);
 function jo(e, r) {
-  re(r, !0);
+  te(r, !0);
   const t = /* @__PURE__ */ h(() => {
       var y;
       if (((y = r.shape) == null ? void 0 : y.type) !== "rectangle")
@@ -13957,11 +13957,11 @@ function jo(e, r) {
     s = /* @__PURE__ */ h(() => i(n)[2]),
     l = /* @__PURE__ */ h(() => i(n)[3]);
   var c = _h(),
-    u = Q(c);
+    u = ee(c);
   {
     var d = (m) => {
       var y = ch();
-      R(
+      V(
         (k) => {
           ie(y, "cx", r.width / 2), ie(y, "cy", r.height / 2), ie(y, "r", k);
         },
@@ -13969,16 +13969,16 @@ function jo(e, r) {
       ),
         I(m, y);
     };
-    W(u, (m) => {
+    Y(u, (m) => {
       var y;
       ((y = r.shape) == null ? void 0 : y.type) === "circle" && m(d);
     });
   }
-  var p = H(u);
+  var p = W(u);
   {
     var _ = (m) => {
       var y = uh();
-      R(() =>
+      V(() =>
         ie(
           y,
           "d",
@@ -13987,16 +13987,16 @@ function jo(e, r) {
       ),
         I(m, y);
     };
-    W(p, (m) => {
+    Y(p, (m) => {
       var y;
       ((y = r.shape) == null ? void 0 : y.type) === "concave" && m(_);
     });
   }
-  var g = H(p);
+  var g = W(p);
   {
     var f = (m) => {
       var y = dh();
-      R(() =>
+      V(() =>
         ie(
           y,
           "d",
@@ -14005,16 +14005,16 @@ function jo(e, r) {
       ),
         I(m, y);
     };
-    W(g, (m) => {
+    Y(g, (m) => {
       var y;
       ((y = r.shape) == null ? void 0 : y.type) === "convex" && m(f);
     });
   }
-  var P = H(g);
+  var P = W(g);
   {
     var v = (m) => {
       var y = ph();
-      R(() =>
+      V(() =>
         ie(
           y,
           "d",
@@ -14026,14 +14026,14 @@ function jo(e, r) {
       ),
         I(m, y);
     };
-    W(P, (m) => {
+    Y(P, (m) => {
       var y, k;
       (((y = r.shape) == null ? void 0 : y.type) === "rectangle" ||
         ((k = r.shape) == null ? void 0 : k.type) === void 0) &&
         m(v);
     });
   }
-  I(e, c), te();
+  I(e, c), ne();
 }
 var gh = /* @__PURE__ */ sr(
     '<linearGradient x1="0" y1="0" x2="100%" y2="100%"><stop offset="0%"></stop><stop offset="100%"></stop></linearGradient>',
@@ -14044,27 +14044,27 @@ var gh = /* @__PURE__ */ sr(
   yh = /* @__PURE__ */ sr("<radialGradient></radialGradient>"),
   bh = /* @__PURE__ */ sr("<!><!><!>", 1);
 function Ad(e, r) {
-  re(r, !0);
+  te(r, !0);
   var t = bh(),
-    n = Q(t);
+    n = ee(t);
   {
     var a = (u) => {
       var d = gh(),
         p = z(d),
-        _ = H(p);
-      R(() => {
+        _ = W(p);
+      V(() => {
         ie(d, "id", r.id),
           ie(p, "stop-color", r.overlay.value),
           ie(_, "stop-color", r.overlay.value);
       }),
         I(u, d);
     };
-    W(n, (u) => {
+    Y(n, (u) => {
       var d;
       ((d = r.overlay) == null ? void 0 : d.type) === "hex" && u(a);
     });
   }
-  var o = H(n);
+  var o = W(n);
   {
     var s = (u) => {
       var d = mh();
@@ -14075,14 +14075,14 @@ function Ad(e, r) {
         Wt,
         (p, _) => {
           var g = fh();
-          R(() => {
+          V(() => {
             ie(g, "offset", `${i(_).percent}%`),
               ie(g, "stop-color", i(_).color);
           }),
             I(p, g);
         },
       ),
-        R(() => {
+        V(() => {
           ie(d, "id", r.id),
             ie(
               d,
@@ -14092,12 +14092,12 @@ function Ad(e, r) {
         }),
         I(u, d);
     };
-    W(o, (u) => {
+    Y(o, (u) => {
       var d;
       ((d = r.overlay) == null ? void 0 : d.type) === "linear" && u(s);
     });
   }
-  var l = H(o);
+  var l = W(o);
   {
     var c = (u) => {
       var d = yh();
@@ -14108,22 +14108,22 @@ function Ad(e, r) {
         Wt,
         (p, _) => {
           var g = hh();
-          R(() => {
+          V(() => {
             ie(g, "offset", `${i(_).percent}%`),
               ie(g, "stop-color", i(_).color);
           }),
             I(p, g);
         },
       ),
-        R(() => ie(d, "id", r.id)),
+        V(() => ie(d, "id", r.id)),
         I(u, d);
     };
-    W(l, (u) => {
+    Y(l, (u) => {
       var d;
       ((d = r.overlay) == null ? void 0 : d.type) === "radial" && u(c);
     });
   }
-  I(e, t), te();
+  I(e, t), ne();
 }
 var vh = /* @__PURE__ */ sr('<use fill="transparent"></use>'),
   kh = /* @__PURE__ */ sr(
@@ -14138,8 +14138,8 @@ const xh = {
   code: "img.svelte-tludmu {width:100%;height:100%;object-fit:contain;object-position:center;}",
 };
 function Eh(e, r) {
-  re(r, !0), se(e, xh);
-  const t = () => _e(s, "$selectedState", n),
+  te(r, !0), se(e, xh);
+  const t = () => ge(s, "$selectedState", n),
     [n, a] = ze(),
     o = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     s = Wr(),
@@ -14160,8 +14160,8 @@ function Eh(e, r) {
     y = Gr(),
     k = /* @__PURE__ */ h(y),
     b = /* @__PURE__ */ h(() => Yt(i(k), i(u)));
-  let w = /* @__PURE__ */ Z(0),
-    S = /* @__PURE__ */ Z(Ze({ height: 0, width: 0 }));
+  let w = /* @__PURE__ */ J(0),
+    S = /* @__PURE__ */ J(Ze({ height: 0, width: 0 }));
   Er(() => {
     if (i(b).width || i(b).height) {
       j(S, { height: i(b).height, width: i(b).width }, !0);
@@ -14194,7 +14194,7 @@ function Eh(e, r) {
         "flex-shrink": i(d).width.type === "fixed" ? 0 : 1,
       }),
     );
-  let E = /* @__PURE__ */ Z(null);
+  let E = /* @__PURE__ */ J(null);
   const A = /* @__PURE__ */ h(() => {
       var fe, Ae;
       return [
@@ -14216,10 +14216,10 @@ function Eh(e, r) {
     q = /* @__PURE__ */ h(() => i(P) && Yt(i(k), i(P)));
   var F = Ph(),
     O = z(F),
-    G = z(O),
-    Y = z(G),
-    $ = z(Y);
-  jo($, {
+    K = z(O),
+    R = z(K),
+    G = z(R);
+  jo(G, {
     get shape() {
       return i(p);
     },
@@ -14230,8 +14230,8 @@ function Eh(e, r) {
       return i(D);
     },
   });
-  var ne = H(Y),
-    de = z(ne);
+  var Z = W(R),
+    de = z(Z);
   jo(de, {
     get shape() {
       return i(p);
@@ -14243,10 +14243,10 @@ function Eh(e, r) {
       return i(D);
     },
   });
-  var ge = H(ne);
+  var pe = W(Z);
   {
     let fe = /* @__PURE__ */ h(() => `${i(c)}-overlay`);
-    Ad(ge, {
+    Ad(pe, {
       get id() {
         return i(fe);
       },
@@ -14255,34 +14255,34 @@ function Eh(e, r) {
       },
     });
   }
-  var Te = H(G);
+  var Te = W(K);
   {
     var le = (fe) => {
       var Ae = vh();
-      R(() => ie(Ae, "href", `#${i(c)}-border`)), I(fe, Ae);
+      V(() => ie(Ae, "href", `#${i(c)}-border`)), I(fe, Ae);
     };
-    W(Te, (fe) => {
+    Y(Te, (fe) => {
       i(v) && i(v).width > 0 && fe(le);
     });
   }
-  var ue = H(Te),
+  var ue = W(Te),
     ke = z(ue),
     we = z(ke),
-    pe = H(ke);
+    _e = W(ke);
   {
     var Pe = (fe) => {
       var Ae = kh();
-      R(() => ie(Ae, "fill", `url(#${i(c)}-overlay)`)), I(fe, Ae);
+      V(() => ie(Ae, "fill", `url(#${i(c)}-overlay)`)), I(fe, Ae);
     };
-    W(pe, (fe) => {
+    Y(_e, (fe) => {
       i(q) && fe(Pe);
     });
   }
-  var De = H(pe);
+  var De = W(_e);
   {
     var He = (fe) => {
       var Ae = wh();
-      R(
+      V(
         (Ar) => {
           ie(Ae, "href", `#${i(c)}-border`),
             ie(Ae, "stroke", Ar),
@@ -14292,17 +14292,17 @@ function Eh(e, r) {
       ),
         I(fe, Ae);
     };
-    W(De, (fe) => {
+    Y(De, (fe) => {
       i(v) && i(v).width > 0 && fe(He);
     });
   }
-  R(
+  V(
     (fe) => {
       ve(F, i(T)),
         ie(O, "viewBox", i(N)),
         ve(O, i(U)),
-        ie(Y, "id", `${i(c)}-path`),
-        ie(ne, "id", `${i(c)}-border`),
+        ie(R, "id", `${i(c)}-path`),
+        ie(Z, "id", `${i(c)}-border`),
         ie(ue, "clip-path", `url(#${i(c)}-path)`),
         ie(we, "src", i(b).original),
         ve(we, `object-fit:${fe ?? ""}`);
@@ -14312,17 +14312,17 @@ function Eh(e, r) {
     Ku(O, "contentRect", (fe) => j(E, fe)),
     ri(F, "clientWidth", (fe) => j(w, fe)),
     I(e, F),
-    te(),
+    ne(),
     a();
 }
 function Sh(e, r) {
-  re(r, !0);
-  const t = () => _e(d, "$selectedPackageId", c),
-    n = () => _e(p, "$variablesPerPackage", c),
-    a = () => _e(m, "$fallbackVariables", c),
-    o = () => _e(_, "$baseVariables", c),
-    s = () => _e(g, "$infoPerPackage", c),
-    l = () => _e(b, "$fallbackPackageInfo", c),
+  te(r, !0);
+  const t = () => ge(d, "$selectedPackageId", c),
+    n = () => ge(p, "$variablesPerPackage", c),
+    a = () => ge(m, "$fallbackVariables", c),
+    o = () => ge(_, "$baseVariables", c),
+    s = () => ge(g, "$infoPerPackage", c),
+    l = () => ge(b, "$fallbackPackageInfo", c),
     [c, u] = ze(),
     {
       selectedPackageId: d,
@@ -14367,7 +14367,7 @@ function Sh(e, r) {
       e,
       We(() => r.stack, { onclick: v }),
     ),
-    te(),
+    ne(),
     u();
 }
 var yc;
@@ -14426,8 +14426,8 @@ const Ch = {
   code: ".backdrop.svelte-1waqqtj {position:absolute;inset:0 0 0 0;width:100%;height:100%;background-color:#0000003f;display:flex;flex-direction:column;}.sheet.svelte-1waqqtj {position:absolute;inset:auto 0 0 0;transition-property:transform;transition-duration:225ms;transition-timing-function:cubic-bezier(0, 0, 0.2, 1);transform:translateY(100%);&.visible {transform:translateY(0);}}",
 };
 function Dh(e, r) {
-  re(r, !0), se(e, Ch);
-  const t = () => _e(l, "$selectedState", n),
+  te(r, !0), se(e, Ch);
+  const t = () => ge(l, "$selectedState", n),
     [n, a] = ze(),
     o = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     { stack: s } = o,
@@ -14450,7 +14450,7 @@ function Dh(e, r) {
     ),
     { onButtonAction: v } = Xt();
   let m,
-    y = /* @__PURE__ */ Z(!1);
+    y = /* @__PURE__ */ J(!1);
   ir(() => {
     requestAnimationFrame(() => {
       j(y, !0);
@@ -14482,12 +14482,12 @@ function Dh(e, r) {
       (C) => (m = C),
       () => m,
     ),
-    R(() => {
+    V(() => {
       ve(T, i(f)), rr(E, 1, Ls(i(x)), "svelte-1waqqtj"), ve(E, i(P));
     }),
     Rr("transitionend", E, b),
     I(e, T),
-    te(),
+    ne(),
     a();
 }
 Pa(["click", "keydown"]);
@@ -14524,15 +14524,15 @@ const Fh = {
     .paywall h6 {text-wrap:balance;}`,
 };
 function zh(e, r) {
-  re(r, !0), se(e, Fh);
-  const t = () => _e(y, "$selectedPackageId", n),
+  te(r, !0), se(e, Fh);
+  const t = () => ge(y, "$selectedPackageId", n),
     [n, a] = ze(),
-    o = X(r, "variablesPerPackage", 19, () => ({})),
-    s = X(r, "globalVariables", 19, () => ({})),
-    l = X(r, "infoPerPackage", 19, () => ({})),
-    c = X(r, "hideBackButtons", 3, !1),
-    u = X(r, "initialInputSelections", 19, () => ({})),
-    d = X(r, "customVariables", 19, () => ({})),
+    o = $(r, "variablesPerPackage", 19, () => ({})),
+    s = $(r, "globalVariables", 19, () => ({})),
+    l = $(r, "infoPerPackage", 19, () => ({})),
+    c = $(r, "hideBackButtons", 3, !1),
+    u = $(r, "initialInputSelections", 19, () => ({})),
+    d = $(r, "customVariables", 19, () => ({})),
     p = vf(() => r.preferredColorMode),
     _ = /* @__PURE__ */ h(p),
     {
@@ -14547,27 +14547,27 @@ function zh(e, r) {
       localizations: P,
     })),
     y = gr(uf(v)),
-    k = ($) => {
+    k = (G) => {
       var de;
-      const ne = t();
-      ne !== void 0 &&
-        ((de = r.onPurchaseClicked) == null || de.call(r, ne, $ ?? ""));
+      const Z = t();
+      Z !== void 0 &&
+        ((de = r.onPurchaseClicked) == null || de.call(r, Z, G ?? ""));
     };
-  let b = /* @__PURE__ */ Z(void 0);
-  const w = ($, ne) => {
-      var de, ge, Te, le, ue, ke, we;
-      switch ($.type) {
+  let b = /* @__PURE__ */ J(void 0);
+  const w = (G, Z) => {
+      var de, pe, Te, le, ue, ke, we;
+      switch (G.type) {
         case "workflow":
-          ne && ((de = r.onActionTriggered) == null || de.call(r, ne));
+          Z && ((de = r.onActionTriggered) == null || de.call(r, Z));
           return;
         case "complete_workflow": {
-          const pe = m($.url.url_lid);
-          if (!pe) return;
-          (ge = r.onCompleteWorkflowNavigate) == null ||
-            ge.call(r, {
-              url: pe,
-              method: $.url.method,
-              url_query_params: $.url_query_params,
+          const _e = m(G.url.url_lid);
+          if (!_e) return;
+          (pe = r.onCompleteWorkflowNavigate) == null ||
+            pe.call(r, {
+              url: _e,
+              method: G.url.method,
+              url_query_params: G.url_query_params,
             });
           return;
         }
@@ -14578,7 +14578,7 @@ function zh(e, r) {
           (le = r.onRestorePurchasesClicked) == null || le.call(r);
           return;
       }
-      switch ($.destination) {
+      switch (G.destination) {
         case "customer_center":
           (ue = r.onVisitCustomerCenterClicked) == null || ue.call(r);
           return;
@@ -14588,11 +14588,11 @@ function zh(e, r) {
         case "privacy_policy":
         case "terms":
         case "url":
-          const pe = m($.url.url_lid);
-          pe && ((we = r.onNavigateToUrlClicked) == null || we.call(r, pe));
+          const _e = m(G.url.url_lid);
+          _e && ((we = r.onNavigateToUrlClicked) == null || we.call(r, _e));
           return;
         case "sheet":
-          j(b, $.sheet ?? void 0, !0);
+          j(b, G.sheet ?? void 0, !0);
           return;
         case "offer_code":
         case "web_paywall_link":
@@ -14614,12 +14614,12 @@ function zh(e, r) {
   });
   const x = sf();
   lf(x), cf(u());
-  const T = lt(y, ($) => {
-    const ne = o()[$ || ""];
-    return { ...s(), ...S, ...ne };
+  const T = lt(y, (G) => {
+    const Z = o()[G || ""];
+    return { ...s(), ...S, ...Z };
   });
   Hs(T);
-  const E = lt(y, ($) => l()[$ || ""]);
+  const E = lt(y, (G) => l()[G || ""]);
   gd(E);
   const A = /* @__PURE__ */ h(() => Ve(hn(i(_), null, v.background)));
   ir(() => {
@@ -14631,20 +14631,20 @@ function zh(e, r) {
     q =
       (U == null ? void 0 : U.type) === "image" && U.size.width.type === "fill",
     F = !!N && q;
-  let O = /* @__PURE__ */ Z(0);
-  var G = he(),
-    Y = Q(G);
+  let O = /* @__PURE__ */ J(0);
+  var K = he(),
+    R = ee(K);
   pu(
-    Y,
+    R,
     {
       get onerror() {
         return r.onError;
       },
     },
-    ($) => {
-      var ne = qh(),
-        de = Q(ne),
-        ge = z(de);
+    (G) => {
+      var Z = qh(),
+        de = ee(Z),
+        pe = z(de);
       {
         var Te = (De) => {
           var He = Ah(),
@@ -14653,21 +14653,21 @@ function zh(e, r) {
             fe,
             We(() => N),
           ),
-            R(() => ve(He, `z-index: ${sd};`)),
+            V(() => ve(He, `z-index: ${sd};`)),
             ri(He, "clientHeight", (Ae) => j(O, Ae)),
             I(De, He);
         };
-        W(ge, (De) => {
+        Y(pe, (De) => {
           N && De(Te);
         });
       }
-      var le = H(ge, 2),
+      var le = W(pe, 2),
         ue = z(le);
       ur(
         ue,
         We(() => M, { class: "paywall-content-scroll" }),
       );
-      var ke = H(ue, 2);
+      var ke = W(ue, 2);
       {
         var we = (De) => {
           Cd(
@@ -14675,11 +14675,11 @@ function zh(e, r) {
             We(() => D),
           );
         };
-        W(ke, (De) => {
+        Y(ke, (De) => {
           D && De(we);
         });
       }
-      var pe = H(de, 2);
+      var _e = W(de, 2);
       {
         var Pe = (De) => {
           Dh(
@@ -14687,11 +14687,11 @@ function zh(e, r) {
             We(() => i(b)),
           );
         };
-        W(pe, (De) => {
+        Y(_e, (De) => {
           i(b) && De(Pe);
         });
       }
-      R(
+      V(
         (De) => {
           rr(de, 1, Ls(i(C)), "svelte-ox0uei"), ve(de, i(A)), ve(le, De);
         },
@@ -14707,15 +14707,15 @@ function zh(e, r) {
               .join(" "),
         ],
       ),
-        I($, ne);
+        I(G, Z);
     },
   ),
-    I(e, G),
-    te(),
+    I(e, K),
+    ne(),
     a();
 }
 function Mh(e, r) {
-  re(r, !0);
+  te(r, !0);
   const t = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     { stack: n } = t,
     { onPurchase: a } = Xt();
@@ -14729,7 +14729,7 @@ function Mh(e, r) {
       },
     }),
   ),
-    te();
+    ne();
 }
 function Oh(e) {
   return {
@@ -14759,8 +14759,8 @@ function Nh(e, r) {
 var jh = /* @__PURE__ */ B("<div><div></div></div>"),
   Lh = /* @__PURE__ */ B("<div><!> <div><!></div></div> <div><!> <!></div>", 1);
 function Bh(e, r) {
-  re(r, !0);
-  const t = () => _e(s, "$selectedState", n),
+  te(r, !0);
+  const t = () => ge(s, "$selectedState", n),
     [n, a] = ze(),
     o = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     s = Wr(),
@@ -14809,34 +14809,34 @@ function Bh(e, r) {
       return Ve({ width: "100%", height: "100%", background: U });
     });
   var w = Lh(),
-    S = Q(w),
+    S = ee(w),
     x = z(S);
   {
     var T = (U) => {
       var q = jh(),
         F = z(q);
-      R(() => {
+      V(() => {
         ve(q, i(k)), ve(F, i(b));
       }),
         I(U, q);
     };
-    W(x, (U) => {
+    Y(x, (U) => {
       i(p) && U(T);
     });
   }
-  var E = H(x, 2),
+  var E = W(x, 2),
     A = z(E);
   Id(
     A,
     We(() => i(c)),
   );
-  var C = H(S, 2),
+  var C = W(S, 2),
     M = z(C);
   cs(
     M,
     We(() => i(u)),
   );
-  var D = H(M, 2);
+  var D = W(M, 2);
   {
     var N = (U) => {
       cs(
@@ -14844,21 +14844,21 @@ function Bh(e, r) {
         We(() => i(d)),
       );
     };
-    W(D, (U) => {
+    Y(D, (U) => {
       i(d) && U(N);
     });
   }
-  R(() => {
+  V(() => {
     ve(S, v), ve(E, m), ve(C, i(y));
   }),
     I(e, w),
-    te(),
+    ne(),
     a();
 }
 var Uh = /* @__PURE__ */ B("<div></div>");
 function Rh(e, r) {
-  re(r, !0);
-  const t = () => _e(s, "$selectedState", n),
+  te(r, !0);
+  const t = () => ge(s, "$selectedState", n),
     [n, a] = ze(),
     o = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     s = Wr(),
@@ -14902,7 +14902,7 @@ function Rh(e, r) {
       ),
     );
   var y = he(),
-    k = Q(y);
+    k = ee(y);
   {
     var b = (w) => {
       var S = Uh();
@@ -14925,14 +14925,14 @@ function Rh(e, r) {
           );
         },
       ),
-        R(() => ve(S, i(m))),
+        V(() => ve(S, i(m))),
         I(w, S);
     };
-    W(k, (w) => {
+    Y(k, (w) => {
       i(c).length && w(b);
     });
   }
-  I(e, y), te(), a();
+  I(e, y), ne(), a();
 }
 var Vh = /* @__PURE__ */ B('<img alt="" class="svelte-1r0umk2"/>'),
   Hh = /* @__PURE__ */ B(
@@ -14953,8 +14953,8 @@ const Xh = {
   img.svelte-1r0umk2 {width:100%;height:100%;object-fit:contain;object-position:center;}`,
 };
 function $h(e, r) {
-  re(r, !0), se(e, Xh);
-  const t = () => _e(s, "$selectedState", n),
+  te(r, !0), se(e, Xh);
+  const t = () => ge(s, "$selectedState", n),
     [n, a] = ze(),
     o = /* @__PURE__ */ lr(r, ["$$slots", "$$events", "$$legacy"]),
     s = Wr(),
@@ -14981,11 +14981,11 @@ function $h(e, r) {
     T = /* @__PURE__ */ h(x),
     E = /* @__PURE__ */ h(() => (i(u) ? Yt(i(T), i(u)) : null)),
     A = /* @__PURE__ */ h(() => (i(d) ? Yt(i(T), i(d)) : null));
-  let C = /* @__PURE__ */ Z(0),
-    M = /* @__PURE__ */ Z(Ze({ height: 0, width: 0 })),
-    D = /* @__PURE__ */ Z(null),
-    N = /* @__PURE__ */ Z(!1),
-    U = /* @__PURE__ */ Z(!1);
+  let C = /* @__PURE__ */ J(0),
+    M = /* @__PURE__ */ J(Ze({ height: 0, width: 0 })),
+    D = /* @__PURE__ */ J(null),
+    N = /* @__PURE__ */ J(!1),
+    U = /* @__PURE__ */ J(!1);
   Er(() => {
     if (i(E)) {
       if (i(E).width && i(E).height) {
@@ -15057,26 +15057,26 @@ function $h(e, r) {
         "flex-shrink": i(p).width.type === "fixed" ? 0 : 1,
       }),
     );
-  let O = /* @__PURE__ */ Z(null);
-  const G = /* @__PURE__ */ h(() => {
+  let O = /* @__PURE__ */ J(null);
+  const K = /* @__PURE__ */ h(() => {
       var me, qe;
       return [
         ((me = i(O)) == null ? void 0 : me.width) ?? 0,
         ((qe = i(O)) == null ? void 0 : qe.height) ?? 0,
       ];
     }),
-    Y = /* @__PURE__ */ h(() => Jo(i(G), 2)),
-    $ = /* @__PURE__ */ h(() => i(Y)[0]),
-    ne = /* @__PURE__ */ h(() => i(Y)[1]),
-    de = /* @__PURE__ */ h(() => `0 0 ${i($)} ${i(ne)}`),
-    ge = /* @__PURE__ */ h(() => {
-      var K;
-      if (!((K = i(y)) != null && K.color)) return "";
+    R = /* @__PURE__ */ h(() => Jo(i(K), 2)),
+    G = /* @__PURE__ */ h(() => i(R)[0]),
+    Z = /* @__PURE__ */ h(() => i(R)[1]),
+    de = /* @__PURE__ */ h(() => `0 0 ${i(G)} ${i(Z)}`),
+    pe = /* @__PURE__ */ h(() => {
+      var X;
+      if (!((X = i(y)) != null && X.color)) return "";
       const { x: me, y: qe, radius: Pr, color: Kr } = i(y),
         $t = br(i(T), Kr);
       return `filter:drop-shadow(${me}px ${qe}px ${Pr}px ${$t})`;
     }),
-    Te = /* @__PURE__ */ h(() => (i(ge) ? `${i(F)};${i(ge)}` : i(F))),
+    Te = /* @__PURE__ */ h(() => (i(pe) ? `${i(F)};${i(pe)}` : i(F))),
     le = /* @__PURE__ */ h(() => {
       var me, qe;
       return Ve({
@@ -15122,13 +15122,13 @@ function $h(e, r) {
       });
   });
   var we = Kh(),
-    pe = z(we),
-    Pe = z(pe),
+    _e = z(we),
+    Pe = z(_e),
     De = z(Pe);
   {
     var He = (me) => {
         var qe = Vh();
-        R(
+        V(
           (Pr) => {
             ie(qe, "src", i(A).original), ve(qe, `object-fit:${Pr ?? ""}`);
           },
@@ -15138,28 +15138,28 @@ function $h(e, r) {
       },
       fe = (me) => {
         var qe = he(),
-          Pr = Q(qe);
+          Pr = ee(qe);
         {
           var Kr = ($t) => {
-            var K = Hh();
+            var X = Hh();
             ao(
-              K,
+              X,
               (xe) => j(D, xe),
               () => i(D),
             ),
-              R(
+              V(
                 (xe) => {
-                  ie(K, "src", i(E).url),
-                    ve(K, `object-fit:${xe ?? ""}`),
-                    (K.loop = i(b)),
-                    (K.muted = i(w)),
-                    (K.controls = i(S) || i(U));
+                  ie(X, "src", i(E).url),
+                    ve(X, `object-fit:${xe ?? ""}`),
+                    (X.loop = i(b)),
+                    (X.muted = i(w)),
+                    (X.controls = i(S) || i(U));
                 },
                 [() => No(i(g))],
               ),
-              I($t, K);
+              I($t, X);
           };
-          W(
+          Y(
             Pr,
             ($t) => {
               i(E) && $t(Kr);
@@ -15169,11 +15169,11 @@ function $h(e, r) {
         }
         I(me, qe);
       };
-    W(De, (me) => {
+    Y(De, (me) => {
       i(ke) && i(A) ? me(He) : me(fe, !1);
     });
   }
-  var Ae = H(Pe, 2),
+  var Ae = W(Pe, 2),
     Ar = z(Ae),
     ce = z(Ar),
     Ue = z(ce);
@@ -15182,26 +15182,26 @@ function $h(e, r) {
       return i(_);
     },
     get width() {
-      return i($);
+      return i(G);
     },
     get height() {
-      return i(ne);
+      return i(Z);
     },
   });
-  var Xe = H(ce),
+  var Xe = W(ce),
     Sr = z(Xe);
   jo(Sr, {
     get shape() {
       return i(_);
     },
     get width() {
-      return i($);
+      return i(G);
     },
     get height() {
-      return i(ne);
+      return i(Z);
     },
   });
-  var nt = H(Xe);
+  var nt = W(Xe);
   {
     let me = /* @__PURE__ */ h(() => `${i(c)}-overlay`);
     Ad(nt, {
@@ -15213,32 +15213,32 @@ function $h(e, r) {
       },
     });
   }
-  var Nt = H(Ar);
+  var Nt = W(Ar);
   {
     var at = (me) => {
       var qe = Wh();
-      R(() => ie(qe, "href", `#${i(c)}-border`)), I(me, qe);
+      V(() => ie(qe, "href", `#${i(c)}-border`)), I(me, qe);
     };
-    W(Nt, (me) => {
+    Y(Nt, (me) => {
       i(m) && i(m).width > 0 && me(at);
     });
   }
-  var bn = H(Nt),
+  var bn = W(Nt),
     dt = z(bn);
   {
     var Vn = (me) => {
       var qe = Yh();
-      R(() => ie(qe, "fill", `url(#${i(c)}-overlay)`)), I(me, qe);
+      V(() => ie(qe, "fill", `url(#${i(c)}-overlay)`)), I(me, qe);
     };
-    W(dt, (me) => {
+    Y(dt, (me) => {
       i(ue) && me(Vn);
     });
   }
-  var lo = H(dt);
+  var lo = W(dt);
   {
     var co = (me) => {
       var qe = Gh();
-      R(
+      V(
         (Pr) => {
           ie(qe, "href", `#${i(c)}-border`),
             ie(qe, "stroke", Pr),
@@ -15248,11 +15248,11 @@ function $h(e, r) {
       ),
         I(me, qe);
     };
-    W(lo, (me) => {
+    Y(lo, (me) => {
       i(m) && i(m).width > 0 && me(co);
     });
   }
-  R(() => {
+  V(() => {
     ve(we, i(Te)),
       ve(Pe, i(le)),
       ie(Ae, "viewBox", i(de)),
@@ -15263,7 +15263,7 @@ function $h(e, r) {
     Ku(Ae, "contentRect", (me) => j(O, me)),
     ri(we, "clientWidth", (me) => j(C, me)),
     I(e, we),
-    te(),
+    ne(),
     a();
 }
 var Zh = /* @__PURE__ */ B("<span><!></span>");
@@ -15314,11 +15314,11 @@ const Jh = {
 };
 function Qh(e, r) {
   se(e, Jh);
-  const t = X(r, "size", 3, "body-base");
+  const t = $(r, "size", 3, "body-base");
   var n = Zh(),
     a = z(n);
   Qe(a, () => r.children ?? Oe),
-    R(() =>
+    V(() =>
       rr(n, 1, `rcb-typography rcb-typography-${t() ?? ""}`, "svelte-2r2gh1"),
     ),
     I(e, n);
@@ -15735,7 +15735,7 @@ const uy = (e, r, t, n = Xs) => {
       .join(" ");
 let by = class {
   constructor(r) {
-    V(this, "brandingAppearance");
+    H(this, "brandingAppearance");
     r ? (this.brandingAppearance = r) : (this.brandingAppearance = void 0);
   }
   get shape() {
@@ -15804,14 +15804,14 @@ const ky = {
 };
 function wy(e, r) {
   se(e, ky);
-  let t = X(r, "size", 8, "medium");
+  let t = $(r, "size", 8, "medium");
   const n = {
     small: { width: "8px", offset: "10px" },
     medium: { width: "12px", offset: "20px" },
     large: { width: "16px", offset: "30px" },
   };
   var a = vy();
-  R(() =>
+  V(() =>
     ve(
       a,
       `--shadow-offset: ${($e(t()), Le(() => n[t()].offset) ?? "")}; --width: ${($e(t()), Le(() => n[t()].width) ?? "")};`,
@@ -15831,10 +15831,10 @@ const xy = {
   button.svelte-9mtwcl:active {background-color:var(--rc-color-primary-pressed);outline:none;}button.intent-primary.svelte-9mtwcl:disabled {color:var(--rc-color-grey-text-light);background-color:var(--rc-color-grey-ui-dark);}`,
 };
 function Od(e, r) {
-  re(r, !0), se(e, xy);
-  const t = X(r, "intent", 3, "primary"),
-    n = X(r, "disabled", 3, !1),
-    a = X(r, "loading", 3, !1),
+  te(r, !0), se(e, xy);
+  const t = $(r, "intent", 3, "primary"),
+    n = $(r, "disabled", 3, !1),
+    a = $(r, "loading", 3, !1),
     o = /* @__PURE__ */ h(() => new by(r.brandingAppearance)),
     s = /* @__PURE__ */ h(() => i(o).textStyleVars),
     l = /* @__PURE__ */ h(() => i(o).spacingStyleVars),
@@ -15858,17 +15858,17 @@ function Od(e, r) {
           size: "body-base",
           children: (v, m) => {
             var y = he(),
-              k = Q(y);
+              k = ee(y);
             Qe(k, () => r.children ?? Oe), I(v, y);
           },
           $$slots: { default: !0 },
         });
       };
-    W(_, (P) => {
+    Y(_, (P) => {
       a() ? P(g) : P(f, !1);
     });
   }
-  R(() => {
+  V(() => {
     rr(p, 1, `intent-${t()}`, "svelte-9mtwcl"),
       (p.disabled = n()),
       ie(p, "data-testid", r.testId),
@@ -15876,7 +15876,7 @@ function Od(e, r) {
       ve(p, i(d));
   }),
     I(e, p),
-    te();
+    ne();
 }
 Pa(["click"]);
 var Ey = /* @__PURE__ */ B(
@@ -15888,7 +15888,7 @@ const Sy = {
 };
 function Iy(e, r) {
   se(e, Sy);
-  let t = X(r, "children", 8);
+  let t = $(r, "children", 8);
   var n = Ey(),
     a = z(n);
   Qe(a, () => t() ?? Oe), I(e, n);
@@ -15899,10 +15899,10 @@ const Ty = {
 };
 function Cy(e, r) {
   se(e, Ty);
-  let t = X(r, "as", 8, "section"),
-    n = X(r, "children", 8);
+  let t = $(r, "as", 8, "section"),
+    n = $(r, "children", 8);
   var a = he(),
-    o = Q(a);
+    o = ee(a);
   js(o, t, !1, (s, l) => {
     Bs(
       s,
@@ -15913,7 +15913,7 @@ function Cy(e, r) {
       "svelte-1lkpm18",
     );
     var c = he(),
-      u = Q(c);
+      u = ee(c);
     Qe(u, () => n() ?? Oe), I(l, c);
   }),
     I(e, a);
@@ -15928,14 +15928,14 @@ const Ay = {
 };
 function ni(e, r) {
   se(e, Ay);
-  let t = X(r, "gap", 8, "small"),
-    n = X(r, "justify", 8, "start"),
-    a = X(r, "align", 8, "start"),
-    o = X(r, "children", 8);
+  let t = $(r, "gap", 8, "small"),
+    n = $(r, "justify", 8, "start"),
+    a = $(r, "align", 8, "start"),
+    o = $(r, "children", 8);
   var s = Dy(),
     l = z(s);
   Qe(l, () => o() ?? Oe),
-    R(() =>
+    V(() =>
       rr(
         s,
         1,
@@ -15952,7 +15952,7 @@ const Fy = {
 };
 function zy(e, r) {
   se(e, Fy);
-  let t = X(r, "children", 8);
+  let t = $(r, "children", 8);
   var n = qy(),
     a = z(n);
   Qe(a, () => t() ?? Oe), I(e, n);
@@ -16007,12 +16007,12 @@ const Oy = {
 };
 function Se(e, r) {
   se(e, Oy);
-  const t = X(r, "size", 3, "body-base"),
-    n = X(r, "branded", 3, !1);
+  const t = $(r, "size", 3, "body-base"),
+    n = $(r, "branded", 3, !1);
   var a = My(),
     o = z(a);
   Qe(o, () => r.children ?? Oe),
-    R(() =>
+    V(() =>
       rr(
         a,
         1,
@@ -16037,12 +16037,12 @@ const Ry = {
   }`,
 };
 function Vy(e, r) {
-  re(r, !0), se(e, Ry);
-  const t = X(r, "title", 3, null),
-    n = X(r, "icon", 3, null),
+  te(r, !0), se(e, Ry);
+  const t = $(r, "title", 3, null),
+    n = $(r, "icon", 3, null),
     a = 32;
-  let o = /* @__PURE__ */ Z(null),
-    s = /* @__PURE__ */ Z(!1),
+  let o = /* @__PURE__ */ J(null),
+    s = /* @__PURE__ */ J(!1),
     l;
   ir(
     () => (
@@ -16064,17 +16064,17 @@ function Vy(e, r) {
     justify: "start",
     children: (d, p) => {
       var _ = By(),
-        g = Q(_);
+        g = ee(_);
       zy(g, {
         children: (v, m) => {
           var y = Ly(),
-            k = Q(y);
+            k = ee(y);
           {
             var b = (x) => {
               var T = Ny(),
                 E = z(T);
               Qe(E, n),
-                R(() =>
+                V(() =>
                   rr(
                     T,
                     1,
@@ -16084,11 +16084,11 @@ function Vy(e, r) {
                 ),
                 I(x, T);
             };
-            W(k, (x) => {
+            Y(k, (x) => {
               n() && x(b);
             });
           }
-          var w = H(k, 2);
+          var w = W(k, 2);
           {
             var S = (x) => {
               var T = jy(),
@@ -16097,7 +16097,7 @@ function Vy(e, r) {
                 size: "heading-md",
                 children: (A, C) => {
                   var M = Fe();
-                  R(() => be(M, t())), I(A, M);
+                  V(() => be(M, t())), I(A, M);
                 },
                 $$slots: { default: !0 },
               }),
@@ -16108,7 +16108,7 @@ function Vy(e, r) {
                 ),
                 I(x, T);
             };
-            W(w, (x) => {
+            Y(w, (x) => {
               t() && x(S);
             });
           }
@@ -16116,20 +16116,20 @@ function Vy(e, r) {
         },
         $$slots: { default: !0 },
       });
-      var f = H(g, 2);
+      var f = W(g, 2);
       {
         var P = (v) => {
           Se(v, {
             size: "body-small",
             children: (m, y) => {
               var k = he(),
-                b = Q(k);
+                b = ee(k);
               Qe(b, () => r.message ?? Oe), I(m, k);
             },
             $$slots: { default: !0 },
           });
         };
-        W(f, (v) => {
+        Y(f, (v) => {
           r.message && v(P);
         });
       }
@@ -16137,9 +16137,9 @@ function Vy(e, r) {
     },
     $$slots: { default: !0 },
   }),
-    R(() => ie(c, "data-has-title", !!t())),
+    V(() => ie(c, "data-has-title", !!t())),
     I(e, c),
-    te();
+    ne();
 }
 var Hy = /* @__PURE__ */ B(
     '<div class="rcb-modal-message-icon svelte-1h8pwwr"><!></div>',
@@ -16157,8 +16157,8 @@ const Gy = {
 };
 function Ky(e, r) {
   se(e, Gy);
-  const t = X(r, "title", 3, null),
-    n = X(r, "icon", 3, null);
+  const t = $(r, "title", 3, null),
+    n = $(r, "icon", 3, null);
   var a = Yy(),
     o = z(a);
   ni(o, {
@@ -16166,30 +16166,30 @@ function Ky(e, r) {
     justify: "center",
     children: (s, l) => {
       var c = Wy(),
-        u = Q(c);
+        u = ee(c);
       {
         var d = (g) => {
           var f = Hy(),
             P = z(f);
           Qe(P, n), I(g, f);
         };
-        W(u, (g) => {
+        Y(u, (g) => {
           n() && g(d);
         });
       }
-      var p = H(u, 2);
+      var p = W(u, 2);
       {
         var _ = (g) => {
           Se(g, {
             size: "heading-md",
             children: (f, P) => {
               var v = Fe();
-              R(() => be(v, t())), I(f, v);
+              V(() => be(v, t())), I(f, v);
             },
             $$slots: { default: !0 },
           });
         };
-        W(p, (g) => {
+        Y(p, (g) => {
           t() && g(_);
         });
       }
@@ -16197,7 +16197,7 @@ function Ky(e, r) {
     },
     $$slots: { default: !0 },
   }),
-    R(() => ie(a, "data-has-title", !!t())),
+    V(() => ie(a, "data-has-title", !!t())),
     I(e, a);
 }
 const io = "rcb-ui-events-tracker",
@@ -16217,14 +16217,14 @@ const $y = {
   }`,
 };
 function Zs(e, r) {
-  re(r, !0), se(e, $y);
-  const t = () => _e(d, "$brandingAppearanceStore", n),
+  te(r, !0), se(e, $y);
+  const t = () => ge(d, "$brandingAppearanceStore", n),
     [n, a] = ze();
-  let o = X(r, "title", 3, null),
-    s = X(r, "closeButtonTitle", 3, "Go back to app"),
-    l = X(r, "icon", 3, null),
-    c = X(r, "message", 3, null),
-    u = X(r, "fullWidth", 3, !1);
+  let o = $(r, "title", 3, null),
+    s = $(r, "closeButtonTitle", 3, "Go back to app"),
+    l = $(r, "icon", 3, null),
+    c = $(r, "message", 3, null),
+    u = $(r, "fullWidth", 3, !1);
   const d = Be(yn),
     p = /* @__PURE__ */ h(() => t() ?? void 0);
   function _() {
@@ -16238,7 +16238,7 @@ function Zs(e, r) {
   Cy(m, {
     children: (w, S) => {
       var x = he(),
-        T = Q(x);
+        T = ee(x);
       {
         var E = (C) => {
             Ky(C, {
@@ -16263,7 +16263,7 @@ function Zs(e, r) {
               },
             });
           };
-        W(T, (C) => {
+        Y(T, (C) => {
           r.type === "success" ? C(E) : C(A, !1);
         });
       }
@@ -16271,7 +16271,7 @@ function Zs(e, r) {
     },
     $$slots: { default: !0 },
   });
-  var y = H(P, 2);
+  var y = W(P, 2);
   let k;
   var b = z(y);
   Iy(b, {
@@ -16284,14 +16284,14 @@ function Zs(e, r) {
         },
         children: (x, T) => {
           var E = Fe();
-          R(() => be(E, s())), I(x, E);
+          V(() => be(E, s())), I(x, E);
         },
         $$slots: { default: !0 },
       });
     },
     $$slots: { default: !0 },
   }),
-    R(() => {
+    V(() => {
       (f = rr(g, 1, "message-layout svelte-clabfx", null, f, {
         "message-layout-full-width": u(),
       })),
@@ -16303,35 +16303,35 @@ function Zs(e, r) {
         }));
     }),
     I(e, g),
-    te(),
+    ne(),
     a();
 }
 function Hr(e, r) {
-  re(r, !0);
-  const t = () => _e(s, "$translator", n),
+  te(r, !0);
+  const t = () => ge(s, "$translator", n),
     [n, a] = ze(),
-    o = X(r, "key", 3, ""),
+    o = $(r, "key", 3, ""),
     s = Be(pr),
     l = /* @__PURE__ */ h(() =>
       o() ? t().translate(o() || "", r.variables) : void 0,
     );
   var c = he(),
-    u = Q(c);
+    u = ee(c);
   {
     var d = (_) => {
         var g = Fe();
-        R(() => be(g, i(l))), I(_, g);
+        V(() => be(g, i(l))), I(_, g);
       },
       p = (_) => {
         var g = he(),
-          f = Q(g);
+          f = ee(g);
         Qe(f, () => r.children ?? Oe), I(_, g);
       };
-    W(u, (_) => {
+    Y(u, (_) => {
       i(l) ? _(d) : _(p, !1);
     });
   }
-  I(e, c), te(), a();
+  I(e, c), ne(), a();
 }
 var Zy = /* @__PURE__ */ B('<p class="footer-caption svelte-1fu2zos"><!></p>'),
   Jy = /* @__PURE__ */ B('<p class="footer-caption svelte-1fu2zos"><!></p>'),
@@ -16351,8 +16351,8 @@ const tb = {
   }`,
 };
 function nb(e, r) {
-  re(r, !1), se(e, tb);
-  const t = () => _e(y, "$translator", n),
+  te(r, !1), se(e, tb);
+  const t = () => ge(y, "$translator", n),
     [n, a] = ze(),
     o = /* @__PURE__ */ Lr(),
     s = /* @__PURE__ */ Lr(),
@@ -16364,9 +16364,9 @@ function nb(e, r) {
     _ = /* @__PURE__ */ Lr(),
     g = /* @__PURE__ */ Lr(),
     f = /* @__PURE__ */ Lr();
-  let P = X(r, "brandingInfo", 8, null),
-    v = X(r, "purchaseOption", 8, null),
-    m = X(r, "termsAndConditionsUrl", 8, null);
+  let P = $(r, "brandingInfo", 8, null),
+    v = $(r, "purchaseOption", 8, null),
+    m = $(r, "termsAndConditionsUrl", 8, null);
   const y = Be(pr);
   function k(D) {
     return D != null && "base" in D;
@@ -16377,9 +16377,9 @@ function nb(e, r) {
   function w(D) {
     return D
       ? D.trial
-        ? J.PaymentEntryPageTrialSubscriptionTermsInfo
-        : J.PaymentEntryPageSubscriptionTermsInfo
-      : J.PaymentEntryPageOtpTermsInfo;
+        ? Q.PaymentEntryPageTrialSubscriptionTermsInfo
+        : Q.PaymentEntryPageSubscriptionTermsInfo
+      : Q.PaymentEntryPageOtpTermsInfo;
   }
   pt(
     () => $e(v()),
@@ -16494,9 +16494,9 @@ function nb(e, r) {
       },
     ),
     pt(
-      () => (i(o), t(), J),
+      () => (i(o), t(), Q),
       () => {
-        j(f, i(o) ? t().translate(J.PaymentEntryPageSubscriptionInfo) : null);
+        j(f, i(o) ? t().translate(Q.PaymentEntryPageSubscriptionInfo) : null);
       },
     ),
     F_(),
@@ -16511,17 +16511,17 @@ function nb(e, r) {
         size: "caption-default",
         children: (q, F) => {
           var O = Fe();
-          R(() => be(O, i(g))), I(q, O);
+          V(() => be(O, i(g))), I(q, O);
         },
         $$slots: { default: !0 },
       }),
         I(D, N);
     };
-    W(x, (D) => {
+    Y(x, (D) => {
       i(g) && D(T);
     });
   }
-  var E = H(x, 2);
+  var E = W(x, 2);
   {
     var A = (D) => {
       var N = Jy(),
@@ -16530,44 +16530,44 @@ function nb(e, r) {
         size: "caption-default",
         children: (q, F) => {
           var O = Fe();
-          R(() => be(O, i(f))), I(q, O);
+          V(() => be(O, i(f))), I(q, O);
         },
         $$slots: { default: !0 },
       }),
         I(D, N);
     };
-    W(E, (D) => {
+    Y(E, (D) => {
       i(f) && D(A);
     });
   }
-  var C = H(E, 2),
+  var C = W(E, 2),
     M = z(C);
   Se(M, {
     size: "caption-default",
     children: (D, N) => {
       var U = eb(),
-        q = Q(U);
+        q = ee(U);
       {
-        var F = (G) => {
-          var Y = Qy(),
-            $ = Q(Y),
-            ne = z($);
-          Hr(ne, {
+        var F = (K) => {
+          var R = Qy(),
+            G = ee(R),
+            Z = z(G);
+          Hr(Z, {
             get key() {
-              return $e(J), Le(() => J.PaymentEntryPageTermsLinkLabel);
+              return $e(Q), Le(() => Q.PaymentEntryPageTermsLinkLabel);
             },
           });
-          var de = H($, 2);
-          (de.textContent = "|"), R(() => ie($, "href", m())), I(G, Y);
+          var de = W(G, 2);
+          (de.textContent = "|"), V(() => ie(G, "href", m())), I(K, R);
         };
-        W(q, (G) => {
-          m() && G(F);
+        Y(q, (K) => {
+          m() && K(F);
         });
       }
-      var O = H(q, 2);
+      var O = W(q, 2);
       Hr(O, {
         get key() {
-          return $e(J), Le(() => J.PaymentEntryPagePaymentStepTitle);
+          return $e(Q), Le(() => Q.PaymentEntryPagePaymentStepTitle);
         },
       }),
         I(D, U);
@@ -16575,7 +16575,7 @@ function nb(e, r) {
     $$slots: { default: !0 },
   }),
     I(e, S),
-    te(),
+    ne(),
     a();
 }
 var Mr = /* @__PURE__ */ ((e) => (
@@ -16645,10 +16645,10 @@ function zn() {
 const Dr = "sdk_checkout";
 class ab {
   constructor(r) {
-    V(this, "EVENT_TYPE", "web_billing");
-    V(this, "id");
-    V(this, "timestampMs");
-    V(this, "data");
+    H(this, "EVENT_TYPE", "web_billing");
+    H(this, "id");
+    H(this, "timestampMs");
+    H(this, "data");
     (this.id = zn()), (this.timestampMs = Date.now()), (this.data = r);
   }
   toJSON() {
@@ -16858,10 +16858,10 @@ const ub = {
 };
 function Qs(e, r) {
   se(e, ub);
-  const t = X(r, "color", 3, "var(--rc-color-accent)");
+  const t = $(r, "color", 3, "var(--rc-color-accent)");
   var n = cb(),
     a = z(n);
-  fn(a, () => lb), R(() => ve(n, `color:${t() ?? ""};`)), I(e, n);
+  fn(a, () => lb), V(() => ve(n, `color:${t() ?? ""};`)), I(e, n);
 }
 var db = /* @__PURE__ */ B(
   '<div class="rcb-modal-loader svelte-rhstd0"><!></div>',
@@ -16881,9 +16881,9 @@ function Rd(e) {
 }
 function _b(e, r) {
   var _, g;
-  re(r, !0);
-  const t = () => _e(l, "$brandingAppearanceStore", a),
-    n = () => _e(s, "$translator", a),
+  te(r, !0);
+  const t = () => ge(l, "$brandingAppearanceStore", a),
+    n = () => ge(s, "$translator", a),
     [a, o] = ze(),
     s = Be(pr),
     l = Be(yn),
@@ -16913,14 +16913,14 @@ function _b(e, r) {
     },
     children: (f, P) => {
       var v = he(),
-        m = Q(v);
+        m = ee(v);
       {
         var y = (b) => {
             {
               let w = /* @__PURE__ */ h(() => ({ trialPeriodLabel: i(p) }));
               Hr(b, {
                 get key() {
-                  return J.PaymentEntryPageButtonStartTrial;
+                  return Q.PaymentEntryPageButtonStartTrial;
                 },
                 get variables() {
                   return i(w);
@@ -16930,14 +16930,14 @@ function _b(e, r) {
           },
           k = (b) => {
             var w = he(),
-              S = Q(w);
+              S = ee(w);
             {
               var x = (E) => {
                   {
                     let A = /* @__PURE__ */ h(() => ({ formattedPrice: i(u) }));
                     Hr(E, {
                       get key() {
-                        return J.PaymentEntryPageButtonWithPrice;
+                        return Q.PaymentEntryPageButtonWithPrice;
                       },
                       get variables() {
                         return i(A);
@@ -16948,11 +16948,11 @@ function _b(e, r) {
                 T = (E) => {
                   Hr(E, {
                     get key() {
-                      return J.PaymentEntryPageButtonPay;
+                      return Q.PaymentEntryPageButtonPay;
                     },
                   });
                 };
-              W(
+              Y(
                 S,
                 (E) => {
                   i(u) ? E(x) : E(T, !1);
@@ -16962,7 +16962,7 @@ function _b(e, r) {
             }
             I(b, w);
           };
-        W(m, (b) => {
+        Y(m, (b) => {
           var w;
           (w = r.subscriptionOption) != null && w.trial ? b(y) : b(k, !1);
         });
@@ -16971,7 +16971,7 @@ function _b(e, r) {
     },
     $$slots: { default: !0 },
   }),
-    te(),
+    ne(),
     o();
 }
 const gb = {
@@ -17441,7 +17441,7 @@ const xb = (e, r, t, n = tl) => {
   };
 class Mn {
   constructor(r) {
-    V(this, "brandingAppearance");
+    H(this, "brandingAppearance");
     r ? (this.brandingAppearance = r) : (this.brandingAppearance = void 0);
   }
   get shape() {
@@ -17803,7 +17803,7 @@ const jr = class jr {
           managementURL: o,
           trialBilling: d
             ? {
-                label: a.translate(J.ApplePayFreeTrial),
+                label: a.translate(Q.ApplePayFreeTrial),
                 amount: 0,
               }
             : void 0,
@@ -17819,8 +17819,8 @@ const jr = class jr {
   }
 };
 /* eslint-disable @typescript-eslint/consistent-type-imports */
-V(jr, "stripeModulePromise", null),
-  V(jr, "FORM_VALIDATED_CARD_ERROR_CODES", [
+H(jr, "stripeModulePromise", null),
+  H(jr, "FORM_VALIDATED_CARD_ERROR_CODES", [
     "card_declined",
     "expired_card",
     "incorrect_cvc",
@@ -17829,7 +17829,7 @@ V(jr, "stripeModulePromise", null),
 let Ye = jr;
 var Mb = /* @__PURE__ */ B("<div></div>");
 function Ob(e, r) {
-  re(r, !0);
+  te(r, !0);
   let t = null;
   const n = "payment-element",
     a = async (s) => {
@@ -17854,11 +17854,11 @@ function Ob(e, r) {
       t == null || t.destroy(), (t = null);
     });
   var o = Mb();
-  ie(o, "id", n), I(e, o), te();
+  ie(o, "id", n), I(e, o), ne();
 }
 var Nb = /* @__PURE__ */ B("<div></div>");
 function jb(e, r) {
-  re(r, !0);
+  te(r, !0);
   let t = null;
   const n = "link-authentication-element",
     a = async (s) => {
@@ -17879,7 +17879,7 @@ function jb(e, r) {
       t == null || t.destroy(), (t = null);
     });
   var o = Nb();
-  ie(o, "id", n), I(e, o), te();
+  ie(o, "id", n), I(e, o), ne();
 }
 var Lb = /* @__PURE__ */ B(
   '<div class="text-separator svelte-3efq78"><hr class="line svelte-3efq78"/> <span class="text svelte-3efq78"><!></span> <hr class="line svelte-3efq78"/></div>',
@@ -17893,15 +17893,15 @@ const Bb = {
 };
 function Ub(e, r) {
   se(e, Bb);
-  let t = X(r, "text", 8);
+  let t = $(r, "text", 8);
   var n = Lb(),
-    a = H(z(n), 2),
+    a = W(z(n), 2),
     o = z(a);
   Se(o, {
     size: "caption-default",
     children: (s, l) => {
       var c = Fe();
-      R(() => be(c, t())), I(s, c);
+      V(() => be(c, t())), I(s, c);
     },
     $$slots: { default: !0 },
   }),
@@ -17909,13 +17909,13 @@ function Ub(e, r) {
 }
 var Rb = /* @__PURE__ */ B("<div></div> <!>", 1);
 function Gd(e, r) {
-  re(r, !0);
-  const t = () => _e(s, "$translator", n),
+  te(r, !0);
+  const t = () => ge(s, "$translator", n),
     [n, a] = ze(),
-    o = X(r, "hideCheckoutSeparator", 3, !1),
+    o = $(r, "hideCheckoutSeparator", 3, !1),
     s = Be(pr);
   let l = null,
-    c = /* @__PURE__ */ Z(!1);
+    c = /* @__PURE__ */ J(!1);
   const u = `express-checkout-element-${/* @__PURE__ */ new Date().getTime()}`,
     d = async () => {
       r.onCancel && r.onCancel();
@@ -17962,17 +17962,17 @@ function Gd(e, r) {
       l == null || l.destroy(), (l = null);
     });
   var P = he(),
-    v = Q(P);
+    v = ee(P);
   {
     var m = (y) => {
       var k = Rb(),
-        b = Q(k),
-        w = H(b, 2);
+        b = ee(k),
+        w = W(b, 2);
       {
         var S = (x) => {
           {
             let T = /* @__PURE__ */ h(() =>
-              t().translate(J.PaymentEntryPageExpressCheckoutDivider),
+              t().translate(Q.PaymentEntryPageExpressCheckoutDivider),
             );
             Ub(x, {
               get text() {
@@ -17981,17 +17981,17 @@ function Gd(e, r) {
             });
           }
         };
-        W(w, (x) => {
+        Y(w, (x) => {
           o() || x(S);
         });
       }
-      R(() => ie(b, "id", u)), I(y, k);
+      V(() => ie(b, "id", u)), I(y, k);
     };
-    W(v, (y) => {
+    Y(v, (y) => {
       i(c) || y(m);
     });
   }
-  I(e, P), te(), a();
+  I(e, P), ne(), a();
 }
 var Vb = /* @__PURE__ */ B(
   '<div class="rc-elements svelte-kvz7kd"><!> <!> <!></div>',
@@ -18004,19 +18004,19 @@ const Hb = {
   }`,
 };
 function Wb(e, r) {
-  re(r, !0), se(e, Hb);
-  const t = () => _e(l, "$translator", n),
+  te(r, !0), se(e, Hb);
+  const t = () => ge(l, "$translator", n),
     [n, a] = ze();
-  let o = X(r, "stripe", 15, null),
-    s = X(r, "elements", 15, null);
+  let o = $(r, "stripe", 15, null),
+    s = $(r, "elements", 15, null);
   const l = Be(pr),
     c = Ye.getStripeLocale(t().bcp47Locale || t().fallbackBcp47Locale);
-  let u = /* @__PURE__ */ Z(!1),
-    d = /* @__PURE__ */ Z(Ze(r.skipEmail)),
-    p = /* @__PURE__ */ Z(!1),
-    _ = /* @__PURE__ */ Z(void 0),
-    g = /* @__PURE__ */ Z("mobile"),
-    f = /* @__PURE__ */ Z(void 0);
+  let u = /* @__PURE__ */ J(!1),
+    d = /* @__PURE__ */ J(Ze(r.skipEmail)),
+    p = /* @__PURE__ */ J(!1),
+    _ = /* @__PURE__ */ J(void 0),
+    g = /* @__PURE__ */ J("mobile"),
+    f = /* @__PURE__ */ J(void 0);
   function P() {
     window.matchMedia && window.matchMedia("(max-width: 767px)").matches
       ? j(g, "mobile")
@@ -18105,7 +18105,7 @@ function Wb(e, r) {
         Ye.updateElementsConfiguration(s(), r.elementsConfiguration);
     });
   var x = he(),
-    T = Q(x);
+    T = ee(x);
   {
     var E = (A) => {
       var C = Vb(),
@@ -18129,7 +18129,7 @@ function Wb(e, r) {
           return r.billingAddressRequired;
         },
       });
-      var D = H(M, 2);
+      var D = W(M, 2);
       {
         var N = (q) => {
           jb(q, {
@@ -18141,11 +18141,11 @@ function Wb(e, r) {
             onError: m,
           });
         };
-        W(D, (q) => {
+        Y(D, (q) => {
           r.skipEmail || q(N);
         });
       }
-      var U = H(D, 2);
+      var U = W(D, 2);
       Ob(U, {
         get elements() {
           return s();
@@ -18159,11 +18159,11 @@ function Wb(e, r) {
       }),
         I(A, C);
     };
-    W(T, (A) => {
+    Y(T, (A) => {
       s() && A(E);
     });
   }
-  I(e, x), te(), a();
+  I(e, x), ne(), a();
 }
 const Yb = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
   <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 6.5a1.25 1.25 0 100-2.5 1.25 1.25 0 000 2.5zm1.25 4.5a1.25 1.25 0 10-2.5 0v4.5a1.25 1.25 0 102.5 0v-4.5z" clip-rule="evenodd" />
@@ -18197,42 +18197,42 @@ function Zb(e, r) {
     n = z(t),
     a = z(n);
   Kd(a);
-  var o = H(n, 2),
+  var o = W(n, 2),
     s = z(o),
     l = z(s);
   Se(l, {
     size: "body-small",
     children: (d, p) => {
       var _ = Fe();
-      R(() => be(_, r.title)), I(d, _);
+      V(() => be(_, r.title)), I(d, _);
     },
     $$slots: { default: !0 },
   });
-  var c = H(s, 2),
+  var c = W(s, 2),
     u = z(c);
   Se(u, {
     size: "body-small",
     children: (d, p) => {
       var _ = Fe();
-      R(() => be(_, r.message)), I(d, _);
+      V(() => be(_, r.message)), I(d, _);
     },
     $$slots: { default: !0 },
   }),
     I(e, t);
 }
 function Jb(e, r) {
-  re(r, !0);
-  const t = () => _e(o, "$translator", n),
+  te(r, !0);
+  const t = () => ge(o, "$translator", n),
     [n, a] = ze(),
     o = Be(pr);
   {
-    let s = /* @__PURE__ */ h(() => t().translate(J.PriceUpdateTitle)),
+    let s = /* @__PURE__ */ h(() => t().translate(Q.PriceUpdateTitle)),
       l = /* @__PURE__ */ h(() => {
         var c;
         return t().translate(
           (c = r.subscriptionOption) != null && c.trial
-            ? J.PriceUpdateTrialMessage
-            : J.PriceUpdateBaseMessage,
+            ? Q.PriceUpdateTrialMessage
+            : Q.PriceUpdateBaseMessage,
         );
       });
     Zb(e, {
@@ -18244,7 +18244,7 @@ function Jb(e, r) {
       },
     });
   }
-  te(), a();
+  ne(), a();
 }
 function al(e, r) {
   var n, a, o;
@@ -18280,8 +18280,8 @@ const rv = {
 };
 function tv(e, r) {
   var Pr, Kr, $t;
-  re(r, !0), se(e, rv);
-  const t = () => _e(s, "$translator", n),
+  te(r, !0), se(e, rv);
+  const t = () => ge(s, "$translator", n),
     [n, a] = ze(),
     o = Be(io),
     s = Be(pr),
@@ -18290,7 +18290,7 @@ function tv(e, r) {
         ? void 0
         : Pr[r.purchaseOption.id],
     c = al(r.productDetails, r.purchaseOption);
-  let u = /* @__PURE__ */ Z(
+  let u = /* @__PURE__ */ J(
       Ze(
         ((Kr = r.defaultPriceBreakdown) == null
           ? void 0
@@ -18300,10 +18300,10 @@ function tv(e, r) {
             : "disabled"),
       ),
     ),
-    d = /* @__PURE__ */ Z(null),
-    p = /* @__PURE__ */ Z(null),
-    _ = /* @__PURE__ */ Z(Ze(c.amountMicros)),
-    g = /* @__PURE__ */ Z(Ze(c.amountMicros)),
+    d = /* @__PURE__ */ J(null),
+    p = /* @__PURE__ */ J(null),
+    _ = /* @__PURE__ */ J(Ze(c.amountMicros)),
+    g = /* @__PURE__ */ J(Ze(c.amountMicros)),
     f = /* @__PURE__ */ h(
       () =>
         r.defaultPriceBreakdown ?? {
@@ -18315,23 +18315,23 @@ function tv(e, r) {
           taxBreakdown: i(p),
         },
     ),
-    P = /* @__PURE__ */ Z(Ze(r.gatewayParams.elements_configuration)),
-    v = /* @__PURE__ */ Z(null),
-    m = /* @__PURE__ */ Z(null),
-    y = /* @__PURE__ */ Z(null),
-    k = /* @__PURE__ */ Z(Ze(r.customerEmail ?? void 0)),
-    b = /* @__PURE__ */ Z(Ze(!!r.customerEmail)),
-    w = /* @__PURE__ */ Z(!0),
-    S = /* @__PURE__ */ Z(!1),
-    x = /* @__PURE__ */ Z(void 0),
-    T = /* @__PURE__ */ Z(void 0),
-    E = /* @__PURE__ */ Z(void 0),
-    A = /* @__PURE__ */ Z(!1),
-    C = /* @__PURE__ */ Z(null),
+    P = /* @__PURE__ */ J(Ze(r.gatewayParams.elements_configuration)),
+    v = /* @__PURE__ */ J(null),
+    m = /* @__PURE__ */ J(null),
+    y = /* @__PURE__ */ J(null),
+    k = /* @__PURE__ */ J(Ze(r.customerEmail ?? void 0)),
+    b = /* @__PURE__ */ J(Ze(!!r.customerEmail)),
+    w = /* @__PURE__ */ J(!0),
+    S = /* @__PURE__ */ J(!1),
+    x = /* @__PURE__ */ J(void 0),
+    T = /* @__PURE__ */ J(void 0),
+    E = /* @__PURE__ */ J(void 0),
+    A = /* @__PURE__ */ J(!1),
+    C = /* @__PURE__ */ J(null),
     M = /* @__PURE__ */ h(() =>
       i(w) || i(A) ? "loading" : i(T) ? "error" : "form",
     ),
-    D = /* @__PURE__ */ Z("unavailable"),
+    D = /* @__PURE__ */ J("unavailable"),
     N = /* @__PURE__ */ h(
       () =>
         !i(A) &&
@@ -18354,24 +18354,24 @@ function tv(e, r) {
     r.onPriceBreakdownUpdated(i(f));
   }),
     ir(async () => {
-      i(u) === "unavailable" && (await q(null).catch(pe));
+      i(u) === "unavailable" && (await q(null).catch(_e));
     }),
     Ot(() => {
       i(C) && (i(C).abort(), j(C, null));
     });
-  async function q(K, xe) {
+  async function q(X, xe) {
     await r.purchaseOperationHelper
       .checkoutCalculateTax(
-        K == null ? void 0 : K.countryCode,
-        K == null ? void 0 : K.postalCode,
+        X == null ? void 0 : X.countryCode,
+        X == null ? void 0 : X.postalCode,
         xe,
       )
       .then((Me) => {
-        const Zt = Bd({ taxCalculation: Me, taxCustomerDetails: K });
+        const Zt = Bd({ taxCalculation: Me, taxCustomerDetails: X });
         o.trackSDKEvent(Zt),
           xe == null || xe.throwIfAborted(),
           Me.failed_reason
-            ? !K && Me.failed_reason === Js.invalid_tax_location
+            ? !X && Me.failed_reason === Js.invalid_tax_location
               ? j(u, "pending")
               : j(u, "disabled")
             : j(u, "calculated"),
@@ -18380,7 +18380,7 @@ function tv(e, r) {
           j(g, Me.total_amount_in_micros, !0),
           j(p, Me.tax_breakdown, !0),
           j(P, Me.gateway_params.elements_configuration, !0),
-          j(v, K, !0);
+          j(v, X, !0);
       });
   }
   function F() {
@@ -18390,66 +18390,66 @@ function tv(e, r) {
     }),
       j(w, !1);
   }
-  async function O(K, xe) {
-    j(k, xe, !0), j(b, K, !0), await ne();
+  async function O(X, xe) {
+    j(k, xe, !0), j(b, X, !0), await Z();
   }
-  async function G({ complete: K, paymentMethod: xe }) {
-    j(x, xe, !0), j(S, K, !0), await ne();
+  async function K({ complete: X, paymentMethod: xe }) {
+    j(x, xe, !0), j(S, X, !0), await Z();
   }
-  async function Y(K) {
-    if ((K == null || K.preventDefault(), i(A))) return;
+  async function R(X) {
+    if ((X == null || X.preventDefault(), i(A))) return;
     const xe = Ud({ selectedPaymentMethod: i(x) ?? null });
     o.trackSDKEvent(xe), j(A, !0), (await de()) ? r.onContinue() : j(A, !1);
   }
-  async function $(K, xe) {
-    j(x, K, !0), j(k, r.customerEmail ?? xe, !0), await Y();
+  async function G(X, xe) {
+    j(x, X, !0), j(k, r.customerEmail ?? xe, !0), await R();
   }
-  async function ne() {
+  async function Z() {
     i(x) !== "card" ||
       !i(b) ||
       !i(S) ||
       i(A) ||
       i(u) === "disabled" ||
       (i(u) !== "loading" && (j(D, i(u), !0), j(u, "loading")),
-      await ge(async (K) => {
+      await pe(async (X) => {
         await Te()
-          .then(() => K.throwIfAborted())
-          .then(() => le(K))
-          .then(() => K.throwIfAborted())
+          .then(() => X.throwIfAborted())
+          .then(() => le(X))
+          .then(() => X.throwIfAborted())
           .catch((xe) => {
-            K.aborted || pe(xe);
+            X.aborted || _e(xe);
           })
           .finally(() => {
-            i(u) === "loading" && !K.aborted && j(u, i(D), !0);
+            i(u) === "loading" && !X.aborted && j(u, i(D), !0);
           });
       }));
   }
   async function de() {
-    return await ge(async (K) => {
+    return await pe(async (X) => {
       const xe = i(g);
       let Me;
       return await Te()
-        .then(() => K.throwIfAborted())
-        .then(() => le(K))
+        .then(() => X.throwIfAborted())
+        .then(() => le(X))
         .then((Zt) => {
           Me = Zt;
         })
-        .then(() => K.throwIfAborted())
+        .then(() => X.throwIfAborted())
         .then(ue(xe))
-        .then(() => K.throwIfAborted())
+        .then(() => X.throwIfAborted())
         .then(ke)
-        .then(() => K.throwIfAborted())
+        .then(() => X.throwIfAborted())
         .then(() => we(Me))
-        .then(() => K.throwIfAborted())
+        .then(() => X.throwIfAborted())
         .then(() => !0)
-        .catch((Zt) => (K.aborted || pe(Zt), !1));
+        .catch((Zt) => (X.aborted || _e(Zt), !1));
     });
   }
-  async function ge(K) {
+  async function pe(X) {
     i(C) && i(C).abort(), j(C, new AbortController(), !0);
     const xe = i(C).signal;
     try {
-      return await K(xe);
+      return await X(xe);
     } catch (Me) {
       if (Me instanceof DOMException && Me.name === "AbortError")
         return Promise.resolve(void 0);
@@ -18459,73 +18459,73 @@ function tv(e, r) {
   async function Te() {
     i(y) && (await Ye.submitElements(i(y)));
   }
-  async function le(K) {
+  async function le(X) {
     var vn, xa;
     if (i(u) === "unavailable" || i(u) === "disabled" || !i(y) || !i(m)) return;
     const { customerDetails: xe, confirmationTokenId: Me } =
       await Ye.extractTaxCustomerDetails(i(y), i(m));
     return (
-      K == null || K.throwIfAborted(),
+      X == null || X.throwIfAborted(),
       (xe.postalCode === ((vn = i(v)) == null ? void 0 : vn.postalCode) &&
         xe.countryCode === ((xa = i(v)) == null ? void 0 : xa.countryCode)) ||
-        (await q(xe, K)),
+        (await q(xe, X)),
       Me && i(x) !== "card" ? Me : void 0
     );
   }
-  function ue(K) {
+  function ue(X) {
     return () => {
-      if (i(g) !== K) throw new Tc();
+      if (i(g) !== X) throw new Tc();
     };
   }
   async function ke() {
     var Me;
-    const K = await r.purchaseOperationHelper.checkoutComplete(
+    const X = await r.purchaseOperationHelper.checkoutComplete(
         i(k),
         t().selectedLocale,
       ),
       xe =
-        (Me = K == null ? void 0 : K.gateway_params) == null
+        (Me = X == null ? void 0 : X.gateway_params) == null
           ? void 0
           : Me.client_secret;
     xe && j(E, xe, !0);
   }
-  async function we(K) {
-    !i(m) || !i(y) || !i(E) || (await Ye.confirmElements(i(m), i(y), i(E), K));
+  async function we(X) {
+    !i(m) || !i(y) || !i(E) || (await Ye.confirmElements(i(m), i(y), i(E), X));
   }
-  async function pe(K) {
-    if (K instanceof Tc) j(u, "miss-match");
-    else if (K instanceof oe) {
+  async function _e(X) {
+    if (X instanceof Tc) j(u, "miss-match");
+    else if (X instanceof oe) {
       const xe = ob({
-        errorCode: K.errorCode.toString(),
-        errorMessage: K.message,
+        errorCode: X.errorCode.toString(),
+        errorMessage: X.message,
       });
       o.trackSDKEvent(xe),
-        K.errorCode === ee.MissingEmailError
+        X.errorCode === re.MissingEmailError
           ? j(
               T,
-              t().translate(J.ErrorPageErrorMessageInvalidEmailError, {
+              t().translate(Q.ErrorPageErrorMessageInvalidEmailError, {
                 email: i(k),
               }),
               !0,
             )
-          : r.onError(K);
-    } else if (K instanceof ta) await Pe(K);
-    else throw K;
+          : r.onError(X);
+    } else if (X instanceof ta) await Pe(X);
+    else throw X;
   }
-  async function Pe(K) {
+  async function Pe(X) {
     const xe = us({
-      errorCode: K.gatewayErrorCode ?? "",
-      errorMessage: K.message ?? "",
+      errorCode: X.gatewayErrorCode ?? "",
+      errorMessage: X.message ?? "",
     });
     o.trackSDKEvent(xe),
-      K.code === ps.HandledFormError ||
-        (K.code === ps.UnhandledFormError
-          ? j(T, K.message, !0)
+      X.code === ps.HandledFormError ||
+        (X.code === ps.UnhandledFormError
+          ? j(T, X.message, !0)
           : r.onError(
               new oe(
-                ee.ErrorSettingUpPurchase,
+                re.ErrorSettingUpPurchase,
                 "Failed to initialize payment form",
-                K.message,
+                X.message,
               ),
             ));
   }
@@ -18535,28 +18535,28 @@ function tv(e, r) {
   var He = ev(),
     fe = z(He);
   {
-    var Ae = (K) => {
+    var Ae = (X) => {
       var xe = Qb(),
         Me = z(xe);
-      Rd(Me), I(K, xe);
+      Rd(Me), I(X, xe);
     };
-    W(fe, (K) => {
-      i(M) === "loading" && K(Ae);
+    Y(fe, (X) => {
+      i(M) === "loading" && X(Ae);
     });
   }
-  var Ar = H(fe, 2);
+  var Ar = W(fe, 2);
   {
-    var ce = (K) => {
+    var ce = (X) => {
       {
         const xe = (vn) => {
             Qu(vn);
           },
           Me = (vn) => {
             var xa = Fe();
-            R(() => be(xa, i(T))), I(vn, xa);
+            V(() => be(xa, i(T))), I(vn, xa);
           };
-        let Zt = /* @__PURE__ */ h(() => t().translate(J.ErrorButtonTryAgain));
-        Zs(K, {
+        let Zt = /* @__PURE__ */ h(() => t().translate(Q.ErrorButtonTryAgain));
+        Zs(X, {
           title: null,
           type: "error",
           get closeButtonTitle() {
@@ -18569,17 +18569,17 @@ function tv(e, r) {
         });
       }
     };
-    W(Ar, (K) => {
-      i(M) === "error" && K(ce);
+    Y(Ar, (X) => {
+      i(M) === "error" && X(ce);
     });
   }
-  var Ue = H(Ar, 2),
+  var Ue = W(Ar, 2),
     Xe = z(Ue);
   let Sr;
   var nt = z(Xe),
     Nt = z(nt);
   {
-    let K = /* @__PURE__ */ h(() => !!r.customerEmail),
+    let X = /* @__PURE__ */ h(() => !!r.customerEmail),
       xe = /* @__PURE__ */ h(() => i(u) !== "disabled");
     Wb(Nt, {
       get stripeAccountId() {
@@ -18598,7 +18598,7 @@ function tv(e, r) {
         return r.forceEnableWalletMethods;
       },
       get skipEmail() {
-        return i(K);
+        return i(X);
       },
       get billingAddressRequired() {
         return i(xe);
@@ -18606,8 +18606,8 @@ function tv(e, r) {
       onLoadingComplete: F,
       onError: Pe,
       onEmailChange: O,
-      onPaymentInfoChange: G,
-      onExpressCheckoutElementSubmit: $,
+      onPaymentInfoChange: K,
+      onExpressCheckoutElementSubmit: G,
       get expressCheckoutOptions() {
         return i(U);
       },
@@ -18625,7 +18625,7 @@ function tv(e, r) {
       },
     });
   }
-  var at = H(nt, 2);
+  var at = W(nt, 2);
   let bn;
   var dt = z(at);
   Jb(dt, {
@@ -18633,11 +18633,11 @@ function tv(e, r) {
       return l;
     },
   });
-  var Vn = H(at, 2);
+  var Vn = W(at, 2);
   let lo;
   var co = z(Vn);
   {
-    let K = /* @__PURE__ */ h(() => !i(N)),
+    let X = /* @__PURE__ */ h(() => !i(N)),
       xe = /* @__PURE__ */ h(() => {
         var Me;
         return (Me = r.brandingInfo) != null &&
@@ -18647,7 +18647,7 @@ function tv(e, r) {
       });
     _b(co, {
       get disabled() {
-        return i(K);
+        return i(X);
       },
       get subscriptionOption() {
         return l;
@@ -18657,7 +18657,7 @@ function tv(e, r) {
       },
     });
   }
-  var me = H(co, 2),
+  var me = W(co, 2),
     qe = z(me);
   nb(qe, {
     get brandingInfo() {
@@ -18670,7 +18670,7 @@ function tv(e, r) {
       return r.termsAndConditionsUrl;
     },
   }),
-    R(() => {
+    V(() => {
       (Sr = rr(Xe, 1, "rc-checkout-form-container svelte-zfhfge", null, Sr, {
         invisible: i(M) !== "form",
       })),
@@ -18688,9 +18688,9 @@ function tv(e, r) {
           "fully-hidden": i(M) !== "form",
         }));
     }),
-    Rr("submit", Ue, Y),
+    Rr("submit", Ue, R),
     I(e, He),
-    te(),
+    ne(),
     a();
 }
 function nv(e) {
@@ -19023,9 +19023,9 @@ const fv = {
 };
 function bo(e, r) {
   se(e, fv);
-  let t = X(r, "direction", 8);
+  let t = $(r, "direction", 8);
   var n = gv();
-  R(() => rr(n, 0, `arrow ${t() ?? ""}`, "svelte-1eerlbf")), I(e, n);
+  V(() => rr(n, 0, `arrow ${t() ?? ""}`, "svelte-1eerlbf")), I(e, n);
 }
 var mv = /* @__PURE__ */ sr(
   '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="arrow"><path d="M15.41 7.41L14 6L8 12L14 18L15.41 16.59L10.83 12L15.41 7.41Z" class="arrow-fill svelte-159d2rl" fill-opacity="0.7"></path></svg>',
@@ -19119,9 +19119,9 @@ const Av = {
   "chevron-down": bo,
 };
 function Ha(e, r) {
-  re(r, !0);
+  te(r, !0);
   const t = Av[r.name];
-  let n = /* @__PURE__ */ Z(Ze({}));
+  let n = /* @__PURE__ */ J(Ze({}));
   if (r.name.startsWith("chevron")) {
     const a = r.name.split("-")[1];
     j(n, { direction: a }, !0);
@@ -19130,7 +19130,7 @@ function Ha(e, r) {
     e,
     We(() => i(n)),
   ),
-    te();
+    ne();
 }
 var qv = /* @__PURE__ */ B(
     '<span class="rc-sandbox-only-error svelte-1dod9xz"><!></span> <br/> <br/>',
@@ -19143,111 +19143,111 @@ const Mv = {
   code: "a.svelte-1dod9xz {color:var(--rc-color-grey-text-dark);}.rc-sandbox-only-error.svelte-1dod9xz {font-weight:bold;}",
 };
 function ol(e, r) {
-  re(r, !0), se(e, Mv);
-  const t = () => _e(l, "$translator", n),
+  te(r, !0), se(e, Mv);
+  const t = () => ge(l, "$translator", n),
     [n, a] = ze(),
-    o = X(r, "fullWidth", 3, !1),
+    o = $(r, "fullWidth", 3, !1),
     s = /* @__PURE__ */ h(
       () =>
         r.lastError ??
-        new oe(ee.UnknownError, "Unknown error without state set."),
+        new oe(re.UnknownError, "Unknown error without state set."),
     ),
     l = Be(pr),
     c = /* @__PURE__ */ h(
       () =>
-        i(s).errorCode === ee.StripeTaxNotActive ||
-        i(s).errorCode === ee.StripeInvalidTaxOriginAddress ||
-        i(s).errorCode === ee.StripeMissingRequiredPermission,
+        i(s).errorCode === re.StripeTaxNotActive ||
+        i(s).errorCode === re.StripeInvalidTaxOriginAddress ||
+        i(s).errorCode === re.StripeMissingRequiredPermission,
     );
   ir(() => {
     ae.errorLog(
-      `Displayed error: ${ee[i(s).errorCode]}. Message: ${i(s).message ?? "None"}. Underlying error: ${i(s).underlyingErrorMessage ?? "None"}`,
+      `Displayed error: ${re[i(s).errorCode]}. Message: ${i(s).message ?? "None"}. Underlying error: ${i(s).underlyingErrorMessage ?? "None"}`,
     );
   });
   function u() {
-    return i(s).errorCode === ee.AlreadyPurchasedError
-      ? t().translate(J.ErrorPageCloseButtonTitle, {
+    return i(s).errorCode === re.AlreadyPurchasedError
+      ? t().translate(Q.ErrorPageCloseButtonTitle, {
           appName: r.appName ?? "App",
         })
       : i(c)
-        ? t().translate(J.ErrorButtonClose)
-        : t().translate(J.ErrorButtonTryAgain);
+        ? t().translate(Q.ErrorButtonClose)
+        : t().translate(Q.ErrorButtonTryAgain);
   }
   function d() {
     switch (i(s).errorCode) {
-      case ee.AlreadyPurchasedError:
+      case re.AlreadyPurchasedError:
         return r.productDetails.productType === ct.Subscription
-          ? t().translate(J.ErrorPageErrorTitleAlreadySubscribed, {
+          ? t().translate(Q.ErrorPageErrorTitleAlreadySubscribed, {
               productTitle: r.productDetails.title,
             })
-          : t().translate(J.ErrorPageErrorTitleAlreadyPurchased, {
+          : t().translate(Q.ErrorPageErrorTitleAlreadyPurchased, {
               productTitle: r.productDetails.title,
             });
-      case ee.StripeTaxNotActive:
-        return t().translate(J.ErrorPageErrorTitleStripeTaxNotActive);
-      case ee.StripeInvalidTaxOriginAddress:
+      case re.StripeTaxNotActive:
+        return t().translate(Q.ErrorPageErrorTitleStripeTaxNotActive);
+      case re.StripeInvalidTaxOriginAddress:
         return t().translate(
-          J.ErrorPageErrorTitleStripeInvalidTaxOriginAddress,
+          Q.ErrorPageErrorTitleStripeInvalidTaxOriginAddress,
         );
-      case ee.StripeMissingRequiredPermission:
+      case re.StripeMissingRequiredPermission:
         return t().translate(
-          J.ErrorPageErrorTitleStripeMissingRequiredPermission,
+          Q.ErrorPageErrorTitleStripeMissingRequiredPermission,
         );
       default:
-        return t().translate(J.ErrorPageErrorTitleOtherErrors);
+        return t().translate(Q.ErrorPageErrorTitleOtherErrors);
     }
   }
   function p() {
     const f = i(s).getErrorCode();
     switch (i(s).errorCode) {
-      case ee.ErrorSettingUpPurchase:
-      case ee.InvalidPaddleAPIKeyError:
-        return t().translate(J.ErrorPageErrorMessageErrorSettingUpPurchase, {
+      case re.ErrorSettingUpPurchase:
+      case re.InvalidPaddleAPIKeyError:
+        return t().translate(Q.ErrorPageErrorMessageErrorSettingUpPurchase, {
           errorCode: f,
         });
-      case ee.ErrorChargingPayment:
-        return t().translate(J.ErrorPageErrorMessageErrorChargingPayment, {
+      case re.ErrorChargingPayment:
+        return t().translate(Q.ErrorPageErrorMessageErrorChargingPayment, {
           errorCode: f,
         });
-      case ee.AlreadyPurchasedError:
+      case re.AlreadyPurchasedError:
         return r.productDetails.productType === ct.Subscription
-          ? t().translate(J.ErrorPageErrorMessageAlreadySubscribed, {
+          ? t().translate(Q.ErrorPageErrorMessageAlreadySubscribed, {
               errorCode: f,
             })
-          : t().translate(J.ErrorPageErrorMessageAlreadyPurchased, {
+          : t().translate(Q.ErrorPageErrorMessageAlreadyPurchased, {
               errorCode: f,
             });
-      case ee.StripeTaxNotActive:
-        return t().translate(J.ErrorPageErrorMessageStripeTaxNotActive, {
+      case re.StripeTaxNotActive:
+        return t().translate(Q.ErrorPageErrorMessageStripeTaxNotActive, {
           errorCode: f,
         });
-      case ee.StripeInvalidTaxOriginAddress:
+      case re.StripeInvalidTaxOriginAddress:
         return t().translate(
-          J.ErrorPageErrorMessageStripeInvalidTaxOriginAddress,
+          Q.ErrorPageErrorMessageStripeInvalidTaxOriginAddress,
           { errorCode: f },
         );
-      case ee.StripeMissingRequiredPermission:
+      case re.StripeMissingRequiredPermission:
         return t().translate(
-          J.ErrorPageErrorMessageStripeMissingRequiredPermission,
+          Q.ErrorPageErrorMessageStripeMissingRequiredPermission,
           { errorCode: f },
         );
-      case ee.NetworkError:
-        return t().translate(J.ErrorPageErrorMessageNetworkError, {
+      case re.NetworkError:
+        return t().translate(Q.ErrorPageErrorMessageNetworkError, {
           errorCode: f,
         });
       default:
-        return t().translate(J.ErrorPageErrorMessageUnknownError, {
+        return t().translate(Q.ErrorPageErrorMessageUnknownError, {
           errorCode: f,
         });
     }
   }
   function _() {
-    return i(s).errorCode === ee.AlreadyPurchasedError
-      ? J.ErrorPageTroubleAccessing
-      : J.ErrorPageIfErrorPersists;
+    return i(s).errorCode === re.AlreadyPurchasedError
+      ? Q.ErrorPageTroubleAccessing
+      : Q.ErrorPageIfErrorPersists;
   }
   function g() {
-    return i(s).errorCode === ee.AlreadyPurchasedError ? "success" : "error";
+    return i(s).errorCode === re.AlreadyPurchasedError ? "success" : "error";
   }
   {
     const f = (y) => {
@@ -19262,29 +19262,29 @@ function ol(e, r) {
       },
       P = (y) => {
         var k = zv(),
-          b = Q(k);
+          b = ee(k);
         {
           var w = (E) => {
             var A = qv(),
-              C = Q(A),
+              C = ee(A),
               M = z(C);
             Hr(M, {
               get key() {
-                return J.ErrorPageErrorMessageOnlyInSandbox;
+                return Q.ErrorPageErrorMessageOnlyInSandbox;
               },
             }),
               I(E, A);
           };
-          W(b, (E) => {
+          Y(b, (E) => {
             i(c) && E(w);
           });
         }
-        var S = H(b),
-          x = H(S);
+        var S = W(b),
+          x = W(S);
         {
           var T = (E) => {
             var A = Fv(),
-              C = Q(A);
+              C = ee(A);
             {
               let N = /* @__PURE__ */ h(_);
               Hr(C, {
@@ -19293,19 +19293,19 @@ function ol(e, r) {
                 },
               });
             }
-            var M = H(C, 2),
+            var M = W(C, 2),
               D = z(M);
-            R(() => {
+            V(() => {
               ie(M, "href", `mailto:${r.supportEmail ?? ""}`),
                 be(D, r.supportEmail);
             }),
               I(E, A);
           };
-          W(x, (E) => {
+          Y(x, (E) => {
             !i(c) && r.supportEmail && E(T);
           });
         }
-        R((E) => be(S, ` ${E ?? ""} `), [p]), I(y, k);
+        V((E) => be(S, ` ${E ?? ""} `), [p]), I(y, k);
       };
     let v = /* @__PURE__ */ h(d),
       m = /* @__PURE__ */ h(u);
@@ -19328,16 +19328,16 @@ function ol(e, r) {
       $$slots: { icon: !0, message: !0 },
     });
   }
-  te(), a();
+  ne(), a();
 }
 function il(e, r) {
-  re(r, !1);
-  const t = () => _e(u, "$translator", n),
+  te(r, !1);
+  const t = () => ge(u, "$translator", n),
     [n, a] = ze();
-  let o = X(r, "onContinue", 8),
-    s = X(r, "title", 8, void 0),
-    l = X(r, "closeButtonTitle", 8, void 0),
-    c = X(r, "fullWidth", 8, !1);
+  let o = $(r, "onContinue", 8),
+    s = $(r, "title", 8, void 0),
+    l = $(r, "closeButtonTitle", 8, void 0),
+    c = $(r, "fullWidth", 8, !1);
   const u = Be(pr),
     d = Be(io);
   function p() {
@@ -19355,16 +19355,16 @@ function il(e, r) {
         () => (
           $e(s()),
           t(),
-          $e(J),
-          Le(() => s() ?? t().translate(J.SuccessPagePurchaseSuccessful))
+          $e(Q),
+          Le(() => s() ?? t().translate(Q.SuccessPagePurchaseSuccessful))
         ),
       ),
       f = /* @__PURE__ */ Ht(
         () => (
           $e(l()),
           t(),
-          $e(J),
-          Le(() => l() ?? t().translate(J.SuccessPageButtonClose))
+          $e(Q),
+          Le(() => l() ?? t().translate(Q.SuccessPageButtonClose))
         ),
       );
     Zs(e, {
@@ -19383,7 +19383,7 @@ function il(e, r) {
       $$slots: { icon: !0 },
     });
   }
-  te(), a();
+  ne(), a();
 }
 function Ov(e) {
   Rd(e);
@@ -19402,11 +19402,11 @@ const jv = {
   }`,
 };
 function Lv(e, r) {
-  re(r, !1), se(e, jv);
-  const t = () => _e(l, "$translator", n),
+  te(r, !1), se(e, jv);
+  const t = () => ge(l, "$translator", n),
     [n, a] = ze();
-  let o = X(r, "isExpanded", 12, !0),
-    s = X(r, "children", 8);
+  let o = $(r, "isExpanded", 12, !0),
+    s = $(r, "children", 8);
   const l = Be(pr);
   function c() {
     o(!o());
@@ -19419,17 +19419,17 @@ function Lv(e, r) {
     size: "label-default",
     children: (b, w) => {
       var S = he(),
-        x = Q(S);
+        x = ee(S);
       {
         var T = (A) => {
             var C = Fe();
-            R(
+            V(
               (M) => be(C, M),
               [
                 () => (
                   t(),
-                  $e(J),
-                  Le(() => t().translate(J.PricingDropdownHideDetails))
+                  $e(Q),
+                  Le(() => t().translate(Q.PricingDropdownHideDetails))
                 ),
               ],
             ),
@@ -19437,19 +19437,19 @@ function Lv(e, r) {
           },
           E = (A) => {
             var C = Fe();
-            R(
+            V(
               (M) => be(C, M),
               [
                 () => (
                   t(),
-                  $e(J),
-                  Le(() => t().translate(J.PricingDropdownShowDetails))
+                  $e(Q),
+                  Le(() => t().translate(Q.PricingDropdownShowDetails))
                 ),
               ],
             ),
               I(A, C);
           };
-        W(x, (A) => {
+        Y(x, (A) => {
           o() ? A(T) : A(E, !1);
         });
       }
@@ -19457,7 +19457,7 @@ function Lv(e, r) {
     },
     $$slots: { default: !0 },
   });
-  var _ = H(p, 2),
+  var _ = W(p, 2),
     g = z(_);
   {
     var f = (b) => {
@@ -19466,16 +19466,16 @@ function Lv(e, r) {
       P = (b) => {
         Ha(b, { name: "chevron-down" });
       };
-    W(g, (b) => {
+    Y(g, (b) => {
       o() ? b(f) : b(P, !1);
     });
   }
-  var v = H(d, 2);
+  var v = W(d, 2);
   let m;
   var y = z(v),
     k = z(y);
   Qe(k, () => s() ?? Oe),
-    R(() => {
+    V(() => {
       ie(d, "aria-expanded", o()),
         (m = rr(v, 1, "rcb-pricing-dropdown-content svelte-v5skdw", null, m, {
           collapsed: !o(),
@@ -19484,7 +19484,7 @@ function Lv(e, r) {
     Rr("click", d, c),
     Rr("keydown", d, (b) => (b.key === "Enter" || b.key === " " ? c() : null)),
     I(e, u),
-    te(),
+    ne(),
     a();
 }
 var Bv = /* @__PURE__ */ B(
@@ -19508,7 +19508,7 @@ const Uv = {
 };
 function Rv(e, r) {
   se(e, Uv);
-  let t = X(r, "children", 8);
+  let t = $(r, "children", 8);
   var n = Bv(),
     a = z(n);
   Qe(a, () => t() ?? Oe), I(e, n);
@@ -19613,8 +19613,8 @@ const Qv = {
   }`,
 };
 function ek(e, r) {
-  re(r, !0), se(e, Qv);
-  const t = () => _e(l, "$translator", n),
+  te(r, !0), se(e, Qv);
+  const t = () => ge(l, "$translator", n),
     [n, a] = ze(),
     o = (m) => {
       var y = Jv(),
@@ -19622,102 +19622,102 @@ function ek(e, r) {
       {
         var b = (N) => {
           var U = Yv(),
-            q = Q(U),
+            q = ee(U),
             F = z(q),
             O = z(F),
-            G = z(O);
+            K = z(O);
+          Se(K, {
+            size: "body-small",
+            children: (ke, we) => {
+              var _e = Fe();
+              V(
+                (Pe) => be(_e, Pe),
+                [() => t().translate(Q.PricingTableSubtotal)],
+              ),
+                I(ke, _e);
+            },
+            $$slots: { default: !0 },
+          });
+          var R = W(F, 2),
+            G = z(R);
           Se(G, {
             size: "body-small",
             children: (ke, we) => {
-              var pe = Fe();
-              R(
-                (Pe) => be(pe, Pe),
-                [() => t().translate(J.PricingTableSubtotal)],
-              ),
-                I(ke, pe);
-            },
-            $$slots: { default: !0 },
-          });
-          var Y = H(F, 2),
-            $ = z(Y);
-          Se($, {
-            size: "body-small",
-            children: (ke, we) => {
-              var pe = Fe();
-              R(
-                (Pe) => be(pe, Pe),
+              var _e = Fe();
+              V(
+                (Pe) => be(_e, Pe),
                 [() => t().formatPrice(i(u), r.priceBreakdown.currency)],
               ),
-                I(ke, pe);
+                I(ke, _e);
             },
             $$slots: { default: !0 },
           });
-          var ne = H(q, 2),
-            de = z(ne),
-            ge = z(de),
-            Te = z(ge);
+          var Z = W(q, 2),
+            de = z(Z),
+            pe = z(de),
+            Te = z(pe);
           Se(Te, {
             size: "body-small",
             children: (ke, we) => {
-              var pe = Fe();
-              R(
+              var _e = Fe();
+              V(
                 (Pe) =>
                   be(
-                    pe,
+                    _e,
                     `${Pe ?? ""}${r.promotionalPricePhase && "name" in r.promotionalPricePhase && r.promotionalPricePhase.name ? `: ${r.promotionalPricePhase.name}` : ""}${i(_) ?? ""}`,
                   ),
-                [() => t().translate(J.PricingTableDiscount)],
+                [() => t().translate(Q.PricingTableDiscount)],
               ),
-                I(ke, pe);
+                I(ke, _e);
             },
             $$slots: { default: !0 },
           });
-          var le = H(de, 2),
+          var le = W(de, 2),
             ue = z(le);
           Se(ue, {
             size: "body-small",
             children: (ke, we) => {
-              var pe = Fe();
-              R(
-                (Pe) => be(pe, `-${Pe ?? ""}`),
+              var _e = Fe();
+              V(
+                (Pe) => be(_e, `-${Pe ?? ""}`),
                 [() => t().formatPrice(i(d), r.priceBreakdown.currency)],
               ),
-                I(ke, pe);
+                I(ke, _e);
             },
             $$slots: { default: !0 },
           }),
             I(N, U);
         };
-        W(k, (N) => {
+        Y(k, (N) => {
           r.hasDiscount && N(b);
         });
       }
-      var w = H(k, 2);
+      var w = W(k, 2);
       {
         var S = (N) => {
           var U = $v(),
-            q = Q(U),
+            q = ee(U),
             F = z(q),
             O = z(F);
           Se(O, {
             size: "body-small",
-            children: (ge, Te) => {
+            children: (pe, Te) => {
               var le = Fe();
-              R(
+              V(
                 (ue) => be(le, ue),
-                [() => t().translate(J.PricingTotalExcludingTax)],
+                [() => t().translate(Q.PricingTotalExcludingTax)],
               ),
-                I(ge, le);
+                I(pe, le);
             },
             $$slots: { default: !0 },
           });
-          var G = H(F, 2),
-            Y = z(G);
-          Se(Y, {
+          var K = W(F, 2),
+            R = z(K);
+          Se(R, {
             size: "body-small",
-            children: (ge, Te) => {
+            children: (pe, Te) => {
               var le = Fe();
-              R(
+              V(
                 (ue) => be(le, ue),
                 [
                   () =>
@@ -19727,37 +19727,37 @@ function ek(e, r) {
                     ),
                 ],
               ),
-                I(ge, le);
+                I(pe, le);
             },
             $$slots: { default: !0 },
           });
-          var $ = H(q, 2);
+          var G = W(q, 2);
           {
-            var ne = (ge) => {
+            var Z = (pe) => {
                 var Te = Gv(),
                   le = z(Te),
                   ue = z(le);
                 Se(ue, {
                   size: "body-small",
-                  children: (pe, Pe) => {
+                  children: (_e, Pe) => {
                     var De = Fe();
-                    R(
+                    V(
                       (He) => be(De, He),
-                      [() => t().translate(J.PricingTableTax)],
+                      [() => t().translate(Q.PricingTableTax)],
                     ),
-                      I(pe, De);
+                      I(_e, De);
                   },
                   $$slots: { default: !0 },
                 });
-                var ke = H(le, 2),
+                var ke = W(le, 2),
                   we = z(ke);
                 Se(we, {
                   size: "body-small",
-                  children: (pe, Pe) => {
-                    Rv(pe, {
+                  children: (_e, Pe) => {
+                    Rv(_e, {
                       children: (De, He) => {
                         var fe = Fe();
-                        R(
+                        V(
                           (Ae) => be(fe, Ae),
                           [
                             () =>
@@ -19774,28 +19774,28 @@ function ek(e, r) {
                   },
                   $$slots: { default: !0 },
                 }),
-                  I(ge, Te);
+                  I(pe, Te);
               },
-              de = (ge) => {
+              de = (pe) => {
                 var Te = he(),
-                  le = Q(Te);
+                  le = ee(Te);
                 {
                   var ue = (we) => {
-                      var pe = Kv(),
-                        Pe = z(pe),
+                      var _e = Kv(),
+                        Pe = z(_e),
                         De = z(Pe),
-                        He = H(Pe, 2),
+                        He = W(Pe, 2),
                         fe = z(He);
                       Se(fe, {
                         size: "body-small",
                         children: (Ae, Ar) => {
                           var ce = Fe();
-                          R(
+                          V(
                             (Ue) => be(ce, Ue),
                             [
                               () =>
                                 t().translate(
-                                  J.PricingTableEnterBillingAddressToCalculate,
+                                  Q.PricingTableEnterBillingAddressToCalculate,
                                 ),
                             ],
                           ),
@@ -19803,19 +19803,19 @@ function ek(e, r) {
                         },
                         $$slots: { default: !0 },
                       }),
-                        R(
+                        V(
                           (Ae) => be(De, Ae),
-                          [() => t().translate(J.PricingTableTax)],
+                          [() => t().translate(Q.PricingTableTax)],
                         ),
-                        I(we, pe);
+                        I(we, _e);
                     },
                     ke = (we) => {
-                      var pe = he(),
-                        Pe = Q(pe);
+                      var _e = he(),
+                        Pe = ee(_e);
                       {
                         var De = (He) => {
                           var fe = he(),
-                            Ae = Q(fe);
+                            Ae = ee(fe);
                           Dt(
                             Ae,
                             17,
@@ -19829,18 +19829,18 @@ function ek(e, r) {
                                 size: "body-small",
                                 children: (at, bn) => {
                                   var dt = Fe();
-                                  R(() => be(dt, i(ce).display_name)),
+                                  V(() => be(dt, i(ce).display_name)),
                                     I(at, dt);
                                 },
                                 $$slots: { default: !0 },
                               });
-                              var nt = H(Xe, 2),
+                              var nt = W(Xe, 2),
                                 Nt = z(nt);
                               Se(Nt, {
                                 size: "body-small",
                                 children: (at, bn) => {
                                   var dt = Fe();
-                                  R(
+                                  V(
                                     (Vn) => be(dt, Vn),
                                     [
                                       () =>
@@ -19859,7 +19859,7 @@ function ek(e, r) {
                           ),
                             I(He, fe);
                         };
-                        W(
+                        Y(
                           Pe,
                           (He) => {
                             r.priceBreakdown.taxBreakdown !== null && He(De);
@@ -19867,9 +19867,9 @@ function ek(e, r) {
                           !0,
                         );
                       }
-                      I(we, pe);
+                      I(we, _e);
                     };
-                  W(
+                  Y(
                     le,
                     (we) => {
                       r.priceBreakdown.taxCalculationStatus === "pending"
@@ -19879,21 +19879,21 @@ function ek(e, r) {
                     !0,
                   );
                 }
-                I(ge, Te);
+                I(pe, Te);
               };
-            W($, (ge) => {
+            Y(G, (pe) => {
               r.priceBreakdown.taxCalculationStatus === "loading"
-                ? ge(ne)
-                : ge(de, !1);
+                ? pe(Z)
+                : pe(de, !1);
             });
           }
           I(N, U);
         };
-        W(w, (N) => {
+        Y(w, (N) => {
           i(c) && N(S);
         });
       }
-      var x = H(w, 2);
+      var x = W(w, 2);
       {
         var T = (N) => {
           var U = Zv(),
@@ -19901,31 +19901,31 @@ function ek(e, r) {
             F = z(q);
           Se(F, {
             size: "body-small",
-            children: (Y, $) => {
-              var ne = Fe();
-              R(
-                (de) => be(ne, de),
+            children: (R, G) => {
+              var Z = Fe();
+              V(
+                (de) => be(Z, de),
                 [
                   () =>
-                    t().translate(J.PricingTableTrialEnds, {
+                    t().translate(Q.PricingTableTrialEnds, {
                       formattedTrialEndDate: t().translateDate(i(s), {
                         dateStyle: "medium",
                       }),
                     }),
                 ],
               ),
-                I(Y, ne);
+                I(R, Z);
             },
             $$slots: { default: !0 },
           });
-          var O = H(q, 2),
-            G = z(O);
-          Se(G, {
+          var O = W(q, 2),
+            K = z(O);
+          Se(K, {
             size: "body-small",
-            children: (Y, $) => {
-              var ne = Fe();
-              R(
-                (de) => be(ne, de),
+            children: (R, G) => {
+              var Z = Fe();
+              V(
+                (de) => be(Z, de),
                 [
                   () =>
                     t().formatPrice(
@@ -19934,38 +19934,38 @@ function ek(e, r) {
                     ),
                 ],
               ),
-                I(Y, ne);
+                I(R, Z);
             },
             $$slots: { default: !0 },
           }),
             I(N, U);
         };
-        W(x, (N) => {
+        Y(x, (N) => {
           i(s) && N(T);
         });
       }
-      var E = H(x, 2),
+      var E = W(x, 2),
         A = z(E),
         C = z(A);
       Se(C, {
         size: "body-small",
         children: (N, U) => {
           var q = Fe();
-          R(
+          V(
             (F) => be(q, F),
-            [() => t().translate(J.PricingTableTotalDueToday)],
+            [() => t().translate(Q.PricingTableTotalDueToday)],
           ),
             I(N, q);
         },
         $$slots: { default: !0 },
       });
-      var M = H(A, 2),
+      var M = W(A, 2),
         D = z(M);
       Se(D, {
         size: "body-small",
         children: (N, U) => {
           var q = Fe();
-          R(
+          V(
             (F) => be(q, F),
             [() => t().formatPrice(i(p), r.priceBreakdown.currency)],
           ),
@@ -20037,7 +20037,7 @@ function ek(e, r) {
       return w ? ` (${w})` : "";
     });
   var g = he(),
-    f = Q(g);
+    f = ee(g);
   {
     var P = (m) => {
         Lv(m, {
@@ -20050,11 +20050,11 @@ function ek(e, r) {
       v = (m) => {
         o(m);
       };
-    W(f, (m) => {
+    Y(f, (m) => {
       i(c) ? m(P) : m(v, !1);
     });
   }
-  I(e, g), te(), a();
+  I(e, g), ne(), a();
 }
 var rk = /* @__PURE__ */ B(
     '<div class="rcb-subscribe-to svelte-sdtx9l"><!></div>',
@@ -20073,9 +20073,9 @@ const ak = {
   }`,
 };
 function ok(e, r) {
-  re(r, !1), se(e, ak);
-  let t = X(r, "productDetails", 8),
-    n = X(r, "showProductDescription", 8);
+  te(r, !1), se(e, ak);
+  let t = $(r, "productDetails", 8),
+    n = $(r, "showProductDescription", 8);
   const a = t().productType === ct.Subscription;
   jn();
   var o = nk(),
@@ -20093,7 +20093,7 @@ function ok(e, r) {
             );
             Hr(P, {
               get key() {
-                return $e(J), Le(() => J.ProductInfoSubscribeTo);
+                return $e(Q), Le(() => Q.ProductInfoSubscribeTo);
               },
               get variables() {
                 return i(m);
@@ -20105,11 +20105,11 @@ function ok(e, r) {
       }),
         I(_, g);
     };
-    W(s, (_) => {
+    Y(s, (_) => {
       a && _(l);
     });
   }
-  var c = H(s, 2),
+  var c = W(s, 2),
     u = z(c);
   Se(u, {
     size: "heading-lg",
@@ -20121,7 +20121,7 @@ function ok(e, r) {
         );
         Hr(_, {
           get key() {
-            return $e(J), Le(() => J.ProductInfoProductTitle);
+            return $e(Q), Le(() => Q.ProductInfoProductTitle);
           },
           get variables() {
             return i(f);
@@ -20131,7 +20131,7 @@ function ok(e, r) {
     },
     $$slots: { default: !0 },
   });
-  var d = H(c, 2);
+  var d = W(c, 2);
   {
     var p = (_) => {
       var g = tk(),
@@ -20147,7 +20147,7 @@ function ok(e, r) {
             );
             Hr(P, {
               get key() {
-                return $e(J), Le(() => J.ProductInfoProductDescription);
+                return $e(Q), Le(() => Q.ProductInfoProductDescription);
               },
               get variables() {
                 return i(m);
@@ -20159,11 +20159,11 @@ function ok(e, r) {
       }),
         I(_, g);
     };
-    W(d, (_) => {
+    Y(d, (_) => {
       $e(n()), $e(t()), Le(() => n() && t().description) && _(p);
     });
   }
-  I(e, o), te();
+  I(e, o), ne();
 }
 var ik = /* @__PURE__ */ B("<div><!></div>"),
   sk = /* @__PURE__ */ B("<div><!> <!></div>"),
@@ -20175,8 +20175,8 @@ const ck = {
   code: ".rcb-product-price-container.svelte-17etw2v {display:flex;flex-direction:column;justify-content:space-between;gap:var(--rc-spacing-gapMedium-mobile);color:var(--rc-color-grey-text-dark);}",
 };
 function uk(e, r) {
-  re(r, !0), se(e, ck);
-  const t = () => _e(o, "$translator", n),
+  te(r, !0), se(e, ck);
+  const t = () => ge(o, "$translator", n),
     [n, a] = ze(),
     o = Be(pr),
     s = /* @__PURE__ */ h(() => {
@@ -20205,7 +20205,7 @@ function uk(e, r) {
       var D, N;
       return (D = r.introPricePhase) != null && D.period
         ? i(l)
-          ? t().translate(J.ProductInfoIntroPricePhasePaidOnce)
+          ? t().translate(Q.ProductInfoIntroPricePhasePaidOnce)
           : (r.introPricePhase &&
               (N = r.introPricePhase) != null &&
               N.period &&
@@ -20219,8 +20219,8 @@ function uk(e, r) {
     }),
     p = /* @__PURE__ */ h(() =>
       i(s)
-        ? J.ProductInfoIntroPricePhaseAfterTrial
-        : J.ProductInfoIntroPricePhase,
+        ? Q.ProductInfoIntroPricePhaseAfterTrial
+        : Q.ProductInfoIntroPricePhase,
     ),
     _ = /* @__PURE__ */ h(() =>
       t().formatPrice(
@@ -20239,7 +20239,7 @@ function uk(e, r) {
       return t().formatPrice(D, r.priceBreakdown.currency);
     }),
     f = /* @__PURE__ */ h(() =>
-      i(c) ? J.ProductInfoAfter : i(s) ? J.ProductInfoAfterTrial : null,
+      i(c) ? Q.ProductInfoAfter : i(s) ? Q.ProductInfoAfterTrial : null,
     ),
     P = "heading-lg",
     v = /* @__PURE__ */ h(() => (i(s) ? "heading-md" : "heading-lg")),
@@ -20259,7 +20259,7 @@ function uk(e, r) {
             }));
             Hr(q, {
               get key() {
-                return J.ProductInfoFreeTrialDuration;
+                return Q.ProductInfoFreeTrialDuration;
               },
               get variables() {
                 return i(O);
@@ -20271,11 +20271,11 @@ function uk(e, r) {
       }),
         I(D, N);
     };
-    W(k, (D) => {
+    Y(k, (D) => {
       i(s) && D(b);
     });
   }
-  var w = H(k, 2);
+  var w = W(k, 2);
   {
     var S = (D) => {
       var N = sk(),
@@ -20284,9 +20284,9 @@ function uk(e, r) {
         get size() {
           return i(v);
         },
-        children: (O, G) => {
+        children: (O, K) => {
           {
-            let Y = /* @__PURE__ */ h(() => ({
+            let R = /* @__PURE__ */ h(() => ({
               introPriceDuration: i(u),
               introPrice: i(_),
             }));
@@ -20295,36 +20295,36 @@ function uk(e, r) {
                 return i(p);
               },
               get variables() {
-                return i(Y);
+                return i(R);
               },
             });
           }
         },
         $$slots: { default: !0 },
       });
-      var q = H(U, 2);
+      var q = W(U, 2);
       {
         var F = (O) => {
           Se(O, {
             size: "body-small",
-            children: (G, Y) => {
-              var $ = Fe();
-              R(() => be($, i(d))), I(G, $);
+            children: (K, R) => {
+              var G = Fe();
+              V(() => be(G, i(d))), I(K, G);
             },
             $$slots: { default: !0 },
           });
         };
-        W(q, (O) => {
+        Y(q, (O) => {
           i(d) && O(F);
         });
       }
       I(D, N);
     };
-    W(w, (D) => {
+    Y(w, (D) => {
       i(c) && D(S);
     });
   }
-  var x = H(w, 2),
+  var x = W(w, 2),
     T = z(x);
   Se(T, {
     get size() {
@@ -20332,18 +20332,18 @@ function uk(e, r) {
     },
     children: (D, N) => {
       var U = Fe();
-      R(() => be(U, i(g))), I(D, U);
+      V(() => be(U, i(g))), I(D, U);
     },
     $$slots: { default: !0 },
   });
-  var E = H(T, 2);
+  var E = W(T, 2);
   {
     var A = (D) => {
       Se(D, {
         size: "body-small",
         children: (N, U) => {
           var q = Fe();
-          R(
+          V(
             (F) => be(q, F),
             [
               () =>
@@ -20359,12 +20359,12 @@ function uk(e, r) {
         $$slots: { default: !0 },
       });
     };
-    W(E, (D) => {
+    Y(E, (D) => {
       var N;
       (N = r.basePhase) != null && N.period && D(A);
     });
   }
-  var C = H(E, 2);
+  var C = W(E, 2);
   {
     var M = (D) => {
       Se(D, {
@@ -20379,16 +20379,16 @@ function uk(e, r) {
         $$slots: { default: !0 },
       });
     };
-    W(C, (D) => {
+    Y(C, (D) => {
       i(f) && D(M);
     });
   }
-  I(e, y), te(), a();
+  I(e, y), ne(), a();
 }
 var dk = /* @__PURE__ */ B("<div><!></div>");
 function pk(e, r) {
-  re(r, !0);
-  const t = () => _e(o, "$translator", n),
+  te(r, !0);
+  const t = () => ge(o, "$translator", n),
     [n, a] = ze(),
     o = Be(pr),
     s = /* @__PURE__ */ h(() => {
@@ -20407,12 +20407,12 @@ function pk(e, r) {
     size: l,
     children: (d, p) => {
       var _ = Fe();
-      R(() => be(_, i(s))), I(d, _);
+      V(() => be(_, i(s))), I(d, _);
     },
     $$slots: { default: !0 },
   }),
     I(e, c),
-    te(),
+    ne(),
     a();
 }
 var _k = /* @__PURE__ */ B(
@@ -20426,11 +20426,11 @@ const gk = {
   }`,
 };
 function fk(e, r) {
-  re(r, !1), se(e, gk);
-  let t = X(r, "productDetails", 8),
-    n = X(r, "purchaseOption", 8),
-    a = X(r, "showProductDescription", 8),
-    o = X(r, "priceBreakdown", 8);
+  te(r, !1), se(e, gk);
+  let t = $(r, "productDetails", 8),
+    n = $(r, "purchaseOption", 8),
+    a = $(r, "showProductDescription", 8),
+    o = $(r, "priceBreakdown", 8);
   const s = t().productType === "subscription",
     l = s ? n() : null,
     c = s ? null : n(),
@@ -20470,7 +20470,7 @@ function fk(e, r) {
       return a();
     },
   });
-  var m = H(v, 2);
+  var m = W(v, 2);
   {
     var y = (w) => {
         uk(w, {
@@ -20501,11 +20501,11 @@ function fk(e, r) {
           },
         });
       };
-    W(m, (w) => {
+    Y(m, (w) => {
       s ? w(y) : w(k, !1);
     });
   }
-  var b = H(P, 2);
+  var b = W(P, 2);
   {
     let w = /* @__PURE__ */ Ht(() => !!p);
     ek(b, {
@@ -20526,7 +20526,7 @@ function fk(e, r) {
       },
     });
   }
-  I(e, f), te();
+  I(e, f), ne();
 }
 const Fa = (e) => `https://da08ctfrofx1b.cloudfront.net/${e}`;
 var mk = /* @__PURE__ */ B("<div><!></div>");
@@ -20547,10 +20547,10 @@ const hk = {
       sans-serif;overflow-x:hidden;overflow-y:auto;}.rcb-ui-container.fullscreen.svelte-18ddpt0 {position:fixed;top:0;left:0;right:0;bottom:0;overscroll-behavior:none;z-index:1000001;}.rcb-ui-container.inside.svelte-18ddpt0 {position:relative;width:100%;z-index:unset;height:100%;top:0;left:0;}`,
 };
 function Jd(e, r) {
-  re(r, !0), se(e, hk);
-  const t = X(r, "brandingAppearance", 3, void 0),
-    n = X(r, "brandFontConfig", 3, void 0),
-    a = X(r, "isInElement", 3, !1),
+  te(r, !0), se(e, hk);
+  const t = $(r, "brandingAppearance", 3, void 0),
+    n = $(r, "brandFontConfig", 3, void 0),
+    a = $(r, "isInElement", 3, !1),
     o = /* @__PURE__ */ h(() => new Mn(t()).getTextStyleVars(n())),
     s = /* @__PURE__ */ h(() => new Mn(t()).spacingStyleVars),
     l = /* @__PURE__ */ h(() => [i(o), i(s)].join("; ")),
@@ -20573,7 +20573,7 @@ function Jd(e, r) {
   let p;
   var _ = z(d);
   Qe(_, () => r.children ?? Oe),
-    R(() => {
+    V(() => {
       (p = rr(d, 1, "rcb-ui-container svelte-18ddpt0", null, p, {
         fullscreen: !a(),
         inside: a(),
@@ -20581,7 +20581,7 @@ function Jd(e, r) {
         ve(d, i(l));
     }),
     I(e, d),
-    te();
+    ne();
 }
 var yk = /* @__PURE__ */ B(
   '<div id="layout-query-container" class="svelte-1ewgunr"><div class="rcb-ui-layout svelte-1ewgunr"><!></div></div>',
@@ -20598,12 +20598,12 @@ const bk = {
 };
 function vk(e, r) {
   se(e, bk);
-  let t = X(r, "style", 8, ""),
-    n = X(r, "children", 8);
+  let t = $(r, "style", 8, ""),
+    n = $(r, "children", 8);
   var a = yk(),
     o = z(a),
     s = z(o);
-  Qe(s, () => n() ?? Oe), R(() => ve(o, t())), I(e, a);
+  Qe(s, () => n() ?? Oe), V(() => ve(o, t())), I(e, a);
 }
 const kk = (e) => e;
 function wk(e) {
@@ -20676,7 +20676,7 @@ function Qd(e, r) {
     o = z(a),
     s = z(o);
   Qe(s, () => r.children ?? Oe),
-    R(() => {
+    V(() => {
       rr(n, 1, `layout-wrapper-outer ${t}`, "svelte-13h5jq9"),
         rr(o, 1, `layout-content ${t}`, "svelte-13h5jq9");
     }),
@@ -20705,8 +20705,8 @@ const Dk = {
   }`,
 };
 function Ak(e, r) {
-  re(r, !0), se(e, Dk);
-  const t = X(r, "brandingAppearance", 3, void 0),
+  te(r, !0), se(e, Dk);
+  const t = $(r, "brandingAppearance", 3, void 0),
     n = /* @__PURE__ */ h(() => new Mn(t()).productInfoStyleVars);
   var a = Ck(),
     o = z(a);
@@ -20714,26 +20714,26 @@ function Ak(e, r) {
     location: "navbar",
     children: (s, l) => {
       var c = Tk(),
-        u = Q(c),
+        u = ee(c),
         d = z(u);
       Qe(d, () => r.headerContent ?? Oe);
-      var p = H(u, 2);
+      var p = W(u, 2);
       {
         var _ = (g) => {
           var f = Ik(),
             P = z(f);
           Qe(P, () => r.bodyContent ?? Oe), I(g, f);
         };
-        W(p, (g) => {
+        Y(p, (g) => {
           r.bodyContent && g(_);
         });
       }
       I(s, c);
     },
   }),
-    R(() => ve(a, i(n))),
+    V(() => ve(a, i(n))),
     I(e, a),
-    te();
+    ne();
 }
 var qk = /* @__PURE__ */ B(
   '<button class="rcb-close-button svelte-8qlvu1" data-testid="close-button"><!></button>',
@@ -20797,22 +20797,22 @@ const Rk = {
   }.rcb-sandbox-banner-actions-wrapper.svelte-bwwvt4 {flex:1;display:flex;justify-content:flex-end;align-items:center;}.rcb-ui-sandbox-banner-link.svelte-bwwvt4 {display:flex;align-items:center;gap:var(--rc-spacing-gapSmall-mobile);line-height:12px;}`,
 };
 function rp(e, r) {
-  re(r, !1), se(e, Rk);
-  let t = X(r, "style", 8, ""),
-    n = X(r, "isInElement", 8, !1),
-    a = X(r, "brandingInfo", 8, null),
+  te(r, !1), se(e, Rk);
+  let t = $(r, "style", 8, ""),
+    n = $(r, "isInElement", 8, !1),
+    a = $(r, "brandingInfo", 8, null),
     o = /* @__PURE__ */ Lr(!0);
   function s() {
     ae.debugLog("closeBanner"), j(o, !1);
   }
   jn();
   var l = he(),
-    c = Q(l);
+    c = ee(l);
   {
     var u = (d) => {
       var p = Uk();
       let _;
-      var g = H(z(p), 2),
+      var g = W(z(p), 2),
         f = z(g);
       Se(f, {
         size: "caption-default",
@@ -20822,14 +20822,14 @@ function rp(e, r) {
         },
         $$slots: { default: !0 },
       });
-      var P = H(g, 2),
+      var P = W(g, 2),
         v = z(P);
       {
         var m = (k) => {
           var b = Bk(),
             w = z(b);
           Nk(w);
-          var S = H(w, 2);
+          var S = W(w, 2);
           Se(S, {
             size: "caption-link",
             children: (x, T) => {
@@ -20838,7 +20838,7 @@ function rp(e, r) {
             },
             $$slots: { default: !0 },
           }),
-            R(() =>
+            V(() =>
               ie(
                 b,
                 "href",
@@ -20848,7 +20848,7 @@ function rp(e, r) {
             ),
             I(k, b);
         };
-        W(v, (k) => {
+        Y(v, (k) => {
           $e(a()),
             Le(() => {
               var b;
@@ -20856,9 +20856,9 @@ function rp(e, r) {
             }) && k(m);
         });
       }
-      var y = H(v, 2);
+      var y = W(v, 2);
       ep(y, { $$events: { click: s } }),
-        R(() => {
+        V(() => {
           (_ = rr(p, 1, "rcb-ui-sandbox-banner svelte-bwwvt4", null, _, {
             isInElement: n(),
           })),
@@ -20872,11 +20872,11 @@ function rp(e, r) {
         ),
         I(d, p);
     };
-    W(c, (d) => {
+    Y(c, (d) => {
       i(o) && d(u);
     });
   }
-  I(e, l), te();
+  I(e, l), ne();
 }
 var Vk = /* @__PURE__ */ B('<div class="rcb-ui-main svelte-iuk1gs"><!></div>');
 const Hk = {
@@ -20884,7 +20884,7 @@ const Hk = {
   code: ".rcb-ui-main.svelte-iuk1gs {flex:1;display:flex;background-color:var(--rc-color-background);}",
 };
 function Wk(e, r) {
-  re(r, !0), se(e, Hk);
+  te(r, !0), se(e, Hk);
   const t = /* @__PURE__ */ h(() => new Mn(r.brandingAppearance).formStyleVars);
   var n = Vk(),
     a = z(n);
@@ -20892,18 +20892,18 @@ function Wk(e, r) {
     location: "main-block",
     children: (o, s) => {
       var l = he(),
-        c = Q(l);
+        c = ee(l);
       Qe(c, () => r.children ?? Oe), I(o, l);
     },
   }),
-    R(() => ve(n, i(t))),
+    V(() => ve(n, i(t))),
     I(e, n),
-    te();
+    ne();
 }
 var Yk = /* @__PURE__ */ B("<!> <!>", 1),
   Gk = /* @__PURE__ */ B("<!> <!>", 1);
 function Kk(e, r) {
-  re(r, !0);
+  te(r, !0);
   const t = /* @__PURE__ */ h(() => {
     var n;
     return Yd((n = r.brandingInfo) == null ? void 0 : n.appearance) ?? "";
@@ -20929,7 +20929,7 @@ function Kk(e, r) {
       },
       children: (o, s) => {
         var l = Gk(),
-          c = Q(l);
+          c = ee(l);
         {
           var u = (p) => {
             rp(p, {
@@ -20944,18 +20944,18 @@ function Kk(e, r) {
               },
             });
           };
-          W(c, (p) => {
+          Y(c, (p) => {
             r.isSandbox && p(u);
           });
         }
-        var d = H(c, 2);
+        var d = W(c, 2);
         vk(d, {
           get style() {
             return i(t);
           },
           children: (p, _) => {
             var g = Yk(),
-              f = Q(g);
+              f = ee(g);
             {
               var P = (m) => {
                 {
@@ -20976,11 +20976,11 @@ function Kk(e, r) {
                   });
                 }
               };
-              W(f, (m) => {
+              Y(f, (m) => {
                 (r.navbarHeaderContent || r.navbarBodyContent) && m(P);
               });
             }
-            var v = H(f, 2);
+            var v = W(f, 2);
             {
               let m = /* @__PURE__ */ h(() => {
                 var y;
@@ -20992,7 +20992,7 @@ function Kk(e, r) {
                 },
                 children: (y, k) => {
                   var b = he(),
-                    w = Q(b);
+                    w = ee(b);
                   Qe(w, () => r.mainContent ?? Oe), I(y, b);
                 },
                 $$slots: { default: !0 },
@@ -21007,7 +21007,7 @@ function Kk(e, r) {
       $$slots: { default: !0 },
     });
   }
-  te();
+  ne();
 }
 var Xk = /* @__PURE__ */ B('<source type="image/webp"/>'),
   $k = /* @__PURE__ */ B(
@@ -21023,7 +21023,7 @@ const Jk = {
 function Qk(e, r) {
   se(e, Jk);
   var t = he(),
-    n = Q(t);
+    n = ee(t);
   {
     var a = (s) => {
         var l = $k(),
@@ -21031,20 +21031,20 @@ function Qk(e, r) {
         {
           var u = (p) => {
             var _ = Xk();
-            R(() => ie(_, "srcset", r.srcWebp)), I(p, _);
+            V(() => ie(_, "srcset", r.srcWebp)), I(p, _);
           };
-          W(c, (p) => {
+          Y(c, (p) => {
             r.srcWebp && p(u);
           });
         }
-        var d = H(c, 2);
-        R(() => ie(d, "src", r.src)), I(s, l);
+        var d = W(c, 2);
+        V(() => ie(d, "src", r.src)), I(s, l);
       },
       o = (s) => {
         var l = Zk();
         I(s, l);
       };
-    W(n, (s) => {
+    Y(n, (s) => {
       r.src ? s(a) : s(o, !1);
     });
   }
@@ -21083,11 +21083,11 @@ const nw = {
 };
 function aw(e, r) {
   se(e, nw);
-  let t = X(r, "disabled", 3, !1);
+  let t = $(r, "disabled", 3, !1);
   var n = tw(),
     a = z(n);
   Ha(a, { name: "back" }),
-    R(() => (n.disabled = t())),
+    V(() => (n.disabled = t())),
     Rr("click", n, function (o) {
       Xu.call(this, r, o);
     }),
@@ -21110,14 +21110,14 @@ function lw(e, r) {
   {
     var a = (s) => {
       var l = ow();
-      R(() => ie(l, "srcset", r.srcWebp)), I(s, l);
+      V(() => ie(l, "srcset", r.srcWebp)), I(s, l);
     };
-    W(n, (s) => {
+    Y(n, (s) => {
       r.srcWebp && s(a);
     });
   }
-  var o = H(n, 2);
-  R(() => ie(o, "src", r.src)), I(e, t);
+  var o = W(n, 2);
+  V(() => ie(o, "src", r.src)), I(e, t);
 }
 var cw = /* @__PURE__ */ B(
     '<div class="rcb-back-wrapper svelte-11a99mf"><!></div>',
@@ -21140,7 +21140,7 @@ const pw = {
   }`,
 };
 function _w(e, r) {
-  re(r, !0), se(e, pw);
+  te(r, !0), se(e, pw);
   const t = /* @__PURE__ */ h(() => rw(r.brandingInfo)),
     n = /* @__PURE__ */ h(() => i(t).wordmarkSrc),
     a = /* @__PURE__ */ h(() => i(t).wordmarkSrcWebp),
@@ -21158,11 +21158,11 @@ function _w(e, r) {
         x = z(S);
       aw(x, { $$events: { click: l } }), I(w, S);
     };
-    W(d, (w) => {
+    Y(d, (w) => {
       r.showCloseButton && w(p);
     });
   }
-  var _ = H(d, 2),
+  var _ = W(d, 2),
     g = z(_),
     f = z(g);
   {
@@ -21178,7 +21178,7 @@ function _w(e, r) {
       },
       v = (w) => {
         var S = he(),
-          x = Q(S);
+          x = ee(S);
         {
           var T = (E) => {
             Qk(E, {
@@ -21190,7 +21190,7 @@ function _w(e, r) {
               },
             });
           };
-          W(
+          Y(
             x,
             (E) => {
               i(o) !== null && i(s) !== null && E(T);
@@ -21200,18 +21200,18 @@ function _w(e, r) {
         }
         I(w, S);
       };
-    W(f, (w) => {
+    Y(f, (w) => {
       i(n) !== null ? w(P) : w(v, !1);
     });
   }
-  var m = H(f, 2);
+  var m = W(f, 2);
   {
     var y = (w) => {
       Se(w, {
         size: "body-base",
         children: (S, x) => {
           var T = Fe();
-          R(() => {
+          V(() => {
             var E;
             return be(T, (E = r.brandingInfo) == null ? void 0 : E.app_name);
           }),
@@ -21220,36 +21220,36 @@ function _w(e, r) {
         $$slots: { default: !0 },
       });
     };
-    W(m, (w) => {
+    Y(m, (w) => {
       i(n) === null && w(y);
     });
   }
-  var k = H(_, 2);
+  var k = W(_, 2);
   {
     var b = (w) => {
       var S = uw(),
         x = z(S);
       ep(x, { $$events: { click: l } }), I(w, S);
     };
-    W(k, (w) => {
+    Y(k, (w) => {
       r.showCloseButton && w(b);
     });
   }
-  R(
+  V(
     () =>
       (u = rr(c, 1, "rcb-header-wrapper svelte-11a99mf", null, u, {
         "rcb-with-close-button": r.showCloseButton,
       })),
   ),
     I(e, c),
-    te();
+    ne();
 }
 var gw = /* @__PURE__ */ B("<!> <!> <!> <!>", 1);
 function fw(e, r) {
-  re(r, !0);
-  const t = X(r, "onClose", 3, void 0),
+  te(r, !0);
+  const t = $(r, "onClose", 3, void 0),
     n = al(r.productDetails, r.purchaseOptionToUse);
-  let a = /* @__PURE__ */ Z(
+  let a = /* @__PURE__ */ J(
     Ze(
       r.defaultPriceBreakdown ?? {
         currency: n.currency,
@@ -21321,16 +21321,16 @@ function fw(e, r) {
     },
     mainContent: (u) => {
       var d = gw(),
-        p = Q(d);
+        p = ee(d);
       {
         var _ = (k) => {
           Ov(k);
         };
-        W(p, (k) => {
+        Y(p, (k) => {
           r.currentPage === "payment-entry-loading" && k(_);
         });
       }
-      var g = H(p, 2);
+      var g = W(p, 2);
       {
         var f = (k) => {
           tv(k, {
@@ -21373,11 +21373,11 @@ function fw(e, r) {
             onPriceBreakdownUpdated: o,
           });
         };
-        W(g, (k) => {
+        Y(g, (k) => {
           r.currentPage === "payment-entry" && k(f);
         });
       }
-      var P = H(g, 2);
+      var P = W(g, 2);
       {
         var v = (k) => {
           {
@@ -21413,11 +21413,11 @@ function fw(e, r) {
             });
           }
         };
-        W(P, (k) => {
+        Y(P, (k) => {
           r.currentPage === "error" && k(v);
         });
       }
-      var m = H(P, 2);
+      var m = W(P, 2);
       {
         var y = (k) => {
           il(k, {
@@ -21426,7 +21426,7 @@ function fw(e, r) {
             },
           });
         };
-        W(m, (k) => {
+        Y(m, (k) => {
           r.currentPage === "success" && k(y);
         });
       }
@@ -21438,7 +21438,7 @@ function fw(e, r) {
       mainContent: !0,
     },
   }),
-    te();
+    ne();
 }
 function tp(e) {
   return e.trim() === ""
@@ -21455,21 +21455,21 @@ function mw(e) {
 }
 function hw(e, r) {
   var x;
-  re(r, !0);
-  const t = X(r, "customTranslations", 19, () => ({})),
-    n = X(r, "skipSuccessPage", 3, !1),
+  te(r, !0);
+  const t = $(r, "customTranslations", 19, () => ({})),
+    n = $(r, "skipSuccessPage", 3, !1),
     a = r.customerEmail ? tp(r.customerEmail) : null;
-  let o = /* @__PURE__ */ Z(Ze(a ? void 0 : r.customerEmail)),
+  let o = /* @__PURE__ */ J(Ze(a ? void 0 : r.customerEmail)),
     s = r.rcPackage.webBillingProduct,
-    l = /* @__PURE__ */ Z(null);
+    l = /* @__PURE__ */ J(null);
   const c = r.rcPackage.webBillingProduct.identifier ?? null;
-  let u = /* @__PURE__ */ Z("payment-entry-loading"),
-    d = /* @__PURE__ */ Z(null),
-    p = /* @__PURE__ */ Z(Ze({})),
-    _ = /* @__PURE__ */ Z(null),
-    g = /* @__PURE__ */ Z(null),
-    f = /* @__PURE__ */ Z(null),
-    P = /* @__PURE__ */ Z(null),
+  let u = /* @__PURE__ */ J("payment-entry-loading"),
+    d = /* @__PURE__ */ J(null),
+    p = /* @__PURE__ */ J(Ze({})),
+    _ = /* @__PURE__ */ J(null),
+    g = /* @__PURE__ */ J(null),
+    f = /* @__PURE__ */ J(null),
+    P = /* @__PURE__ */ J(null),
     v = new pn(t(), r.selectedLocale, r.defaultLocale),
     m = gr(v);
   const y = gr(((x = r.brandingInfo) == null ? void 0 : x.appearance) ?? null);
@@ -21504,7 +21504,7 @@ function hw(e, r) {
     if (c === null) {
       w(
         new oe(
-          ee.ErrorSettingUpPurchase,
+          re.ErrorSettingUpPurchase,
           "Product ID was not set before purchase.",
         ),
       );
@@ -21530,7 +21530,7 @@ function hw(e, r) {
           j(_, T.management_url, !0);
       })
       .catch((T) => {
-        if (T.errorCode === ee.MissingEmailError)
+        if (T.errorCode === re.MissingEmailError)
           return (
             j(o, void 0),
             r.purchaseOperationHelper
@@ -21585,7 +21585,7 @@ function hw(e, r) {
     },
     S = () => {
       r.onError(
-        i(l) ?? new oe(ee.UnknownError, "Unknown error without state set."),
+        i(l) ?? new oe(re.UnknownError, "Unknown error without state set."),
       );
     };
   {
@@ -21639,7 +21639,7 @@ function hw(e, r) {
       },
     });
   }
-  te();
+  ne();
 }
 function Dc(e, r, t, n, a, o, s) {
   try {
@@ -21760,19 +21760,19 @@ function hs() {
   try {
     u({}, "");
   } catch {
-    u = function (F, O, G) {
-      return (F[O] = G);
+    u = function (F, O, K) {
+      return (F[O] = K);
     };
   }
-  function d(q, F, O, G) {
-    var Y = F && F.prototype instanceof m ? F : m,
-      $ = Object.create(Y.prototype),
-      ne = new N(G || []);
+  function d(q, F, O, K) {
+    var R = F && F.prototype instanceof m ? F : m,
+      G = Object.create(R.prototype),
+      Z = new N(K || []);
     return (
-      a($, "_invoke", {
-        value: A(q, O, ne),
+      a(G, "_invoke", {
+        value: A(q, O, Z),
       }),
-      $
+      G
     );
   }
   function p(q, F, O) {
@@ -21781,10 +21781,10 @@ function hs() {
         type: "normal",
         arg: q.call(F, O),
       };
-    } catch (G) {
+    } catch (K) {
       return {
         type: "throw",
-        arg: G,
+        arg: K,
       };
     }
   }
@@ -21813,58 +21813,58 @@ function hs() {
     });
   }
   function E(q, F) {
-    function O(Y, $, ne, de) {
-      var ge = p(q[Y], q, $);
-      if (ge.type !== "throw") {
-        var Te = ge.arg,
+    function O(R, G, Z, de) {
+      var pe = p(q[R], q, G);
+      if (pe.type !== "throw") {
+        var Te = pe.arg,
           le = Te.value;
         return le && typeof le == "object" && n.call(le, "__await")
           ? F.resolve(le.__await).then(
               function (ue) {
-                O("next", ue, ne, de);
+                O("next", ue, Z, de);
               },
               function (ue) {
-                O("throw", ue, ne, de);
+                O("throw", ue, Z, de);
               },
             )
           : F.resolve(le).then(
               function (ue) {
-                (Te.value = ue), ne(Te);
+                (Te.value = ue), Z(Te);
               },
               function (ue) {
-                return O("throw", ue, ne, de);
+                return O("throw", ue, Z, de);
               },
             );
       }
-      de(ge.arg);
+      de(pe.arg);
     }
-    var G;
+    var K;
     a(this, "_invoke", {
-      value: function (Y, $) {
-        function ne() {
-          return new F(function (de, ge) {
-            O(Y, $, de, ge);
+      value: function (R, G) {
+        function Z() {
+          return new F(function (de, pe) {
+            O(R, G, de, pe);
           });
         }
-        return (G = G ? G.then(ne, ne) : ne());
+        return (K = K ? K.then(Z, Z) : Z());
       },
     });
   }
   function A(q, F, O) {
-    var G = _;
-    return function (Y, $) {
-      if (G === f) throw Error("Generator is already running");
-      if (G === P) {
-        if (Y === "throw") throw $;
+    var K = _;
+    return function (R, G) {
+      if (K === f) throw Error("Generator is already running");
+      if (K === P) {
+        if (R === "throw") throw G;
         return {
           value: e,
           done: !0,
         };
       }
-      for (O.method = Y, O.arg = $; ; ) {
-        var ne = O.delegate;
-        if (ne) {
-          var de = C(ne, O);
+      for (O.method = R, O.arg = G; ; ) {
+        var Z = O.delegate;
+        if (Z) {
+          var de = C(Z, O);
           if (de) {
             if (de === v) continue;
             return de;
@@ -21872,27 +21872,27 @@ function hs() {
         }
         if (O.method === "next") O.sent = O._sent = O.arg;
         else if (O.method === "throw") {
-          if (G === _) throw ((G = P), O.arg);
+          if (K === _) throw ((K = P), O.arg);
           O.dispatchException(O.arg);
         } else O.method === "return" && O.abrupt("return", O.arg);
-        G = f;
-        var ge = p(q, F, O);
-        if (ge.type === "normal") {
-          if (((G = O.done ? P : g), ge.arg === v)) continue;
+        K = f;
+        var pe = p(q, F, O);
+        if (pe.type === "normal") {
+          if (((K = O.done ? P : g), pe.arg === v)) continue;
           return {
-            value: ge.arg,
+            value: pe.arg,
             done: O.done,
           };
         }
-        ge.type === "throw" &&
-          ((G = P), (O.method = "throw"), (O.arg = ge.arg));
+        pe.type === "throw" &&
+          ((K = P), (O.method = "throw"), (O.arg = pe.arg));
       }
     };
   }
   function C(q, F) {
     var O = F.method,
-      G = q.iterator[O];
-    if (G === e)
+      K = q.iterator[O];
+    if (K === e)
       return (
         (F.delegate = null),
         (O === "throw" &&
@@ -21908,18 +21908,18 @@ function hs() {
             )))),
         v
       );
-    var Y = p(G, q.iterator, F.arg);
-    if (Y.type === "throw")
-      return (F.method = "throw"), (F.arg = Y.arg), (F.delegate = null), v;
-    var $ = Y.arg;
-    return $
-      ? $.done
-        ? ((F[q.resultName] = $.value),
+    var R = p(K, q.iterator, F.arg);
+    if (R.type === "throw")
+      return (F.method = "throw"), (F.arg = R.arg), (F.delegate = null), v;
+    var G = R.arg;
+    return G
+      ? G.done
+        ? ((F[q.resultName] = G.value),
           (F.next = q.nextLoc),
           F.method !== "return" && ((F.method = "next"), (F.arg = e)),
           (F.delegate = null),
           v)
-        : $
+        : G
       : ((F.method = "throw"),
         (F.arg = new TypeError("iterator result is not an object")),
         (F.delegate = null),
@@ -21953,12 +21953,12 @@ function hs() {
       if (typeof q.next == "function") return q;
       if (!isNaN(q.length)) {
         var O = -1,
-          G = function Y() {
+          K = function R() {
             for (; ++O < q.length; )
-              if (n.call(q, O)) return (Y.value = q[O]), (Y.done = !1), Y;
-            return (Y.value = e), (Y.done = !0), Y;
+              if (n.call(q, O)) return (R.value = q[O]), (R.done = !1), R;
+            return (R.value = e), (R.done = !0), R;
           };
-        return (G.next = G);
+        return (K.next = K);
       }
     }
     throw new TypeError(typeof q + " is not iterable");
@@ -21999,13 +21999,13 @@ function hs() {
       return this;
     }),
     (r.AsyncIterator = E),
-    (r.async = function (q, F, O, G, Y) {
-      Y === void 0 && (Y = Promise);
-      var $ = new E(d(q, F, O, G), Y);
+    (r.async = function (q, F, O, K, R) {
+      R === void 0 && (R = Promise);
+      var G = new E(d(q, F, O, K), R);
       return r.isGeneratorFunction(F)
-        ? $
-        : $.next().then(function (ne) {
-            return ne.done ? ne.value : $.next();
+        ? G
+        : G.next().then(function (Z) {
+            return Z.done ? Z.value : G.next();
           });
     }),
     T(x),
@@ -22019,15 +22019,15 @@ function hs() {
     (r.keys = function (q) {
       var F = Object(q),
         O = [];
-      for (var G in F) O.push(G);
+      for (var K in F) O.push(K);
       return (
         O.reverse(),
-        function Y() {
+        function R() {
           for (; O.length; ) {
-            var $ = O.pop();
-            if ($ in F) return (Y.value = $), (Y.done = !1), Y;
+            var G = O.pop();
+            if (G in F) return (R.value = G), (R.done = !1), R;
           }
-          return (Y.done = !0), Y;
+          return (R.done = !0), R;
         }
       );
     }),
@@ -22061,58 +22061,58 @@ function hs() {
       dispatchException: function (q) {
         if (this.done) throw q;
         var F = this;
-        function O(ge, Te) {
+        function O(pe, Te) {
           return (
-            ($.type = "throw"),
-            ($.arg = q),
-            (F.next = ge),
+            (G.type = "throw"),
+            (G.arg = q),
+            (F.next = pe),
             Te && ((F.method = "next"), (F.arg = e)),
             !!Te
           );
         }
-        for (var G = this.tryEntries.length - 1; G >= 0; --G) {
-          var Y = this.tryEntries[G],
-            $ = Y.completion;
-          if (Y.tryLoc === "root") return O("end");
-          if (Y.tryLoc <= this.prev) {
-            var ne = n.call(Y, "catchLoc"),
-              de = n.call(Y, "finallyLoc");
-            if (ne && de) {
-              if (this.prev < Y.catchLoc) return O(Y.catchLoc, !0);
-              if (this.prev < Y.finallyLoc) return O(Y.finallyLoc);
-            } else if (ne) {
-              if (this.prev < Y.catchLoc) return O(Y.catchLoc, !0);
+        for (var K = this.tryEntries.length - 1; K >= 0; --K) {
+          var R = this.tryEntries[K],
+            G = R.completion;
+          if (R.tryLoc === "root") return O("end");
+          if (R.tryLoc <= this.prev) {
+            var Z = n.call(R, "catchLoc"),
+              de = n.call(R, "finallyLoc");
+            if (Z && de) {
+              if (this.prev < R.catchLoc) return O(R.catchLoc, !0);
+              if (this.prev < R.finallyLoc) return O(R.finallyLoc);
+            } else if (Z) {
+              if (this.prev < R.catchLoc) return O(R.catchLoc, !0);
             } else {
               if (!de) throw Error("try statement without catch or finally");
-              if (this.prev < Y.finallyLoc) return O(Y.finallyLoc);
+              if (this.prev < R.finallyLoc) return O(R.finallyLoc);
             }
           }
         }
       },
       abrupt: function (q, F) {
         for (var O = this.tryEntries.length - 1; O >= 0; --O) {
-          var G = this.tryEntries[O];
+          var K = this.tryEntries[O];
           if (
-            G.tryLoc <= this.prev &&
-            n.call(G, "finallyLoc") &&
-            this.prev < G.finallyLoc
+            K.tryLoc <= this.prev &&
+            n.call(K, "finallyLoc") &&
+            this.prev < K.finallyLoc
           ) {
-            var Y = G;
+            var R = K;
             break;
           }
         }
-        Y &&
+        R &&
           (q === "break" || q === "continue") &&
-          Y.tryLoc <= F &&
-          F <= Y.finallyLoc &&
-          (Y = null);
-        var $ = Y ? Y.completion : {};
+          R.tryLoc <= F &&
+          F <= R.finallyLoc &&
+          (R = null);
+        var G = R ? R.completion : {};
         return (
-          ($.type = q),
-          ($.arg = F),
-          Y
-            ? ((this.method = "next"), (this.next = Y.finallyLoc), v)
-            : this.complete($)
+          (G.type = q),
+          (G.arg = F),
+          R
+            ? ((this.method = "next"), (this.next = R.finallyLoc), v)
+            : this.complete(G)
         );
       },
       complete: function (q, F) {
@@ -22139,12 +22139,12 @@ function hs() {
         for (var F = this.tryEntries.length - 1; F >= 0; --F) {
           var O = this.tryEntries[F];
           if (O.tryLoc === q) {
-            var G = O.completion;
-            if (G.type === "throw") {
-              var Y = G.arg;
+            var K = O.completion;
+            if (K.type === "throw") {
+              var R = K.arg;
               D(O);
             }
-            return Y;
+            return R;
           }
         }
         throw Error("illegal catch attempt");
@@ -22382,11 +22382,11 @@ function ys() {
 }
 class jw {
   constructor(r, t, n = 10) {
-    V(this, "paddleInstance");
-    V(this, "backend");
-    V(this, "eventsTracker");
-    V(this, "maxNumberAttempts");
-    V(this, "waitMSBetweenAttempts", 1e3);
+    H(this, "paddleInstance");
+    H(this, "backend");
+    H(this, "eventsTracker");
+    H(this, "maxNumberAttempts");
+    H(this, "waitMSBetweenAttempts", 1e3);
     (this.backend = r), (this.eventsTracker = t), (this.maxNumberAttempts = n);
   }
   async initializePaddle(r, t) {
@@ -22403,7 +22403,7 @@ class jw {
         version: "v1",
         environment: n,
       });
-      if (!o) throw new oe(ee.UnknownError, "Paddle client not found");
+      if (!o) throw new oe(re.UnknownError, "Paddle client not found");
       return (
         (this.paddleInstance = o),
         ae.debugLog(`Paddle initialized with environment: ${n}`),
@@ -22412,13 +22412,13 @@ class jw {
     } catch (o) {
       throw o instanceof oe
         ? o
-        : new oe(ee.UnknownError, `Error initializing Paddle: ${o}`);
+        : new oe(re.UnknownError, `Error initializing Paddle: ${o}`);
     }
   }
   getPaddleInstance() {
     var r;
     if (!((r = this.paddleInstance) != null && r.Initialized))
-      throw new oe(ee.UnknownError, "Paddle not initialized.");
+      throw new oe(re.UnknownError, "Paddle not initialized.");
     return this.paddleInstance;
   }
   async startCheckout({
@@ -22453,10 +22453,10 @@ class jw {
       throw c instanceof je
         ? oe.fromPurchasesError(
             c,
-            ee.ErrorSettingUpPurchase,
+            re.ErrorSettingUpPurchase,
             c.errorCode === Ke.InvalidCredentialsError,
           )
-        : new oe(ee.UnknownError, `Error starting Paddle checkout: ${c}`);
+        : new oe(re.UnknownError, `Error starting Paddle checkout: ${c}`);
     }
   }
   async purchase({
@@ -22485,10 +22485,10 @@ class jw {
               P instanceof oe
                 ? d(P)
                 : P instanceof je
-                  ? d(oe.fromPurchasesError(P, ee.UnknownError))
+                  ? d(oe.fromPurchasesError(P, re.UnknownError))
                   : d(
                       new oe(
-                        ee.UnknownError,
+                        re.UnknownError,
                         `Paddle event handler error: ${P}`,
                       ),
                     );
@@ -22512,18 +22512,18 @@ class jw {
       try {
         s.Checkout.open(p);
       } catch (_) {
-        d(new oe(ee.UnknownError, `Failed to open Paddle checkout: ${_}`));
+        d(new oe(re.UnknownError, `Failed to open Paddle checkout: ${_}`));
       }
     });
   }
   async pollOperationStatus(r) {
-    if (!r) throw new oe(ee.ErrorSettingUpPurchase, "No purchase in progress");
+    if (!r) throw new oe(re.ErrorSettingUpPurchase, "No purchase in progress");
     return new Promise((t, n) => {
       const a = (o = 1) => {
         if (o > this.maxNumberAttempts) {
           n(
             new oe(
-              ee.UnknownError,
+              re.UnknownError,
               "Max attempts reached trying to get successful purchase status",
             ),
           );
@@ -22548,7 +22548,7 @@ class jw {
                 if (!l || !c || !u) {
                   n(
                     new oe(
-                      ee.UnknownError,
+                      re.UnknownError,
                       "Missing required fields in operation response.",
                     ),
                   );
@@ -22569,10 +22569,10 @@ class jw {
           })
           .catch((s) => {
             if (s instanceof je) {
-              const l = oe.fromPurchasesError(s, ee.NetworkError);
+              const l = oe.fromPurchasesError(s, re.NetworkError);
               n(l);
             } else
-              n(new oe(ee.NetworkError, `Failed to get checkout status: ${s}`));
+              n(new oe(re.NetworkError, `Failed to get checkout status: ${s}`));
           });
       };
       a();
@@ -22583,8 +22583,8 @@ const Bo = (e, r) =>
   e instanceof oe
     ? e
     : e instanceof je
-      ? oe.fromPurchasesError(e, ee.UnknownError)
-      : new oe(ee.UnknownError, r);
+      ? oe.fromPurchasesError(e, re.UnknownError)
+      : new oe(re.UnknownError, r);
 var Lw = /* @__PURE__ */ B(
   '<!> <div class="rcb-fullscreen-wrapper svelte-skuziz"><div class="rcb-fullscreen-content svelte-skuziz"><!></div></div>',
   1,
@@ -22594,8 +22594,8 @@ const Bw = {
   code: ".rcb-fullscreen-wrapper.svelte-skuziz {width:100%;min-height:100%;display:flex;flex-direction:column;align-items:center;}.rcb-fullscreen-content.svelte-skuziz {flex:1;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--rc-color-grey-text-dark);}",
 };
 function ap(e, r) {
-  re(r, !0), se(e, Bw);
-  const t = () => _e(o, "$brandingAppearanceStore", n),
+  te(r, !0), se(e, Bw);
+  const t = () => ge(o, "$brandingAppearanceStore", n),
     [n, a] = ze(),
     o = Be(yn),
     s = /* @__PURE__ */ h(() => {
@@ -22626,7 +22626,7 @@ function ap(e, r) {
       },
       children: (d, p) => {
         var _ = Lw(),
-          g = Q(_);
+          g = ee(_);
         {
           var f = (y) => {
             rp(y, {
@@ -22641,21 +22641,21 @@ function ap(e, r) {
               },
             });
           };
-          W(g, (y) => {
+          Y(g, (y) => {
             r.isSandbox && y(f);
           });
         }
-        var P = H(g, 2),
+        var P = W(g, 2),
           v = z(P),
           m = z(v);
         Qe(m, () => r.mainContent ?? Oe),
-          R(() => ve(P, `${i(l) ?? ""}; background-color: ${i(c) ?? ""}`)),
+          V(() => ve(P, `${i(l) ?? ""}; background-color: ${i(c) ?? ""}`)),
           I(d, _);
       },
       $$slots: { default: !0 },
     });
   }
-  te(), a();
+  ne(), a();
 }
 var Uw = /* @__PURE__ */ B("<!> <!> <!>", 1),
   Rw = /* @__PURE__ */ B(
@@ -22666,8 +22666,8 @@ const Vw = {
   code: ".rcb-ui-loading-container.svelte-1r889ax {display:flex;flex-direction:column;align-items:center;}",
 };
 function Hw(e, r) {
-  re(r, !0), se(e, Vw);
-  const t = () => _e(o, "$translator", n),
+  te(r, !0), se(e, Vw);
+  const t = () => ge(o, "$translator", n),
     [n, a] = ze(),
     o = Be(pr);
   ap(e, {
@@ -22682,7 +22682,7 @@ function Hw(e, r) {
     },
     mainContent: (l) => {
       var c = he(),
-        u = Q(c);
+        u = ee(c);
       {
         var d = (_) => {
             var g = Rw(),
@@ -22692,29 +22692,29 @@ function Hw(e, r) {
               align: "center",
               children: (P, v) => {
                 var m = Uw(),
-                  y = Q(m);
+                  y = ee(m);
                 Qs(y, { color: "var(--rc-color-grey-text-dark)" });
-                var k = H(y, 2);
+                var k = W(y, 2);
                 Se(k, {
                   size: "heading-md",
                   children: (w, S) => {
                     var x = Fe();
-                    R(
+                    V(
                       (T) => be(x, T),
-                      [() => t().translate(J.LoadingPageProcessingPayment)],
+                      [() => t().translate(Q.LoadingPageProcessingPayment)],
                     ),
                       I(w, x);
                   },
                   $$slots: { default: !0 },
                 });
-                var b = H(k, 2);
+                var b = W(k, 2);
                 Se(b, {
                   size: "body-small",
                   children: (w, S) => {
                     var x = Fe();
-                    R(
+                    V(
                       (T) => be(x, T),
-                      [() => t().translate(J.LoadingPageKeepPageOpen)],
+                      [() => t().translate(Q.LoadingPageKeepPageOpen)],
                     ),
                       I(w, x);
                   },
@@ -22728,7 +22728,7 @@ function Hw(e, r) {
           },
           p = (_) => {
             var g = he(),
-              f = Q(g);
+              f = ee(g);
             {
               var P = (m) => {
                   il(m, {
@@ -22740,7 +22740,7 @@ function Hw(e, r) {
                 },
                 v = (m) => {
                   var y = he(),
-                    k = Q(y);
+                    k = ee(y);
                   {
                     var b = (w) => {
                       {
@@ -22780,7 +22780,7 @@ function Hw(e, r) {
                         });
                       }
                     };
-                    W(
+                    Y(
                       k,
                       (w) => {
                         r.currentPage === "error" && w(b);
@@ -22790,7 +22790,7 @@ function Hw(e, r) {
                   }
                   I(m, y);
                 };
-              W(
+              Y(
                 f,
                 (m) => {
                   r.currentPage === "success" ? m(P) : m(v, !1);
@@ -22800,7 +22800,7 @@ function Hw(e, r) {
             }
             I(_, g);
           };
-        W(u, (_) => {
+        Y(u, (_) => {
           r.currentPage === "loading" ? _(d) : _(p, !1);
         });
       }
@@ -22808,22 +22808,22 @@ function Hw(e, r) {
     },
     $$slots: { mainContent: !0 },
   }),
-    te(),
+    ne(),
     a();
 }
 function Ww(e, r) {
   var k;
-  re(r, !0);
-  const t = X(r, "customTranslations", 19, () => ({})),
-    n = X(r, "skipSuccessPage", 3, !1);
+  te(r, !0);
+  const t = $(r, "customTranslations", 19, () => ({})),
+    n = $(r, "skipSuccessPage", 3, !1);
   let a = new pn(t(), r.selectedLocale, r.defaultLocale),
     o = gr(a);
   const s = gr(((k = r.brandingInfo) == null ? void 0 : k.appearance) ?? null);
   Je(pr, o), Je(yn, s), Je(io, r.eventsTracker);
-  let l = /* @__PURE__ */ Z(!1),
-    c = /* @__PURE__ */ Z(null),
-    u = /* @__PURE__ */ Z(null),
-    d = /* @__PURE__ */ Z("waiting");
+  let l = /* @__PURE__ */ J(!1),
+    c = /* @__PURE__ */ J(null),
+    u = /* @__PURE__ */ J(null),
+    d = /* @__PURE__ */ J("waiting");
   Er(() => {
     i(d) === "success" && i(c) && n() && r.onFinished(i(c));
   });
@@ -22832,7 +22832,7 @@ function Ww(e, r) {
     },
     _ = () => {
       r.onError(
-        i(u) ?? new oe(ee.UnknownError, "Unknown error without state set."),
+        i(u) ?? new oe(re.UnknownError, "Unknown error without state set."),
       ),
         r.unmountPaddlePurchaseUi();
     };
@@ -22908,7 +22908,7 @@ function Ww(e, r) {
       }
     });
   var v = he(),
-    m = Q(v);
+    m = ee(v);
   {
     var y = (b) => {
       Hw(b, {
@@ -22934,11 +22934,11 @@ function Ww(e, r) {
         closeWithError: _,
       });
     };
-    W(m, (b) => {
+    Y(m, (b) => {
       i(d) !== "waiting" && b(y);
     });
   }
-  I(e, v), te();
+  I(e, v), ne();
 }
 var Yw = /* @__PURE__ */ B(
   '<div class="stripe-checkout-container svelte-1kxsl49" data-testid="stripe-checkout-container"><div class="stripe-checkout-mount svelte-1kxsl49" data-testid="stripe-checkout-mount"></div></div>',
@@ -22948,7 +22948,7 @@ const Gw = {
   code: ".stripe-checkout-container.svelte-1kxsl49 {width:100%;min-height:400px;display:flex;flex-direction:column;}.stripe-checkout-mount.svelte-1kxsl49 {width:100%;flex:1;}",
 };
 function Kw(e, r) {
-  re(r, !0), se(e, Gw);
+  te(r, !0), se(e, Gw);
   let t,
     n = null;
   async function a() {
@@ -22959,7 +22959,7 @@ function Kw(e, r) {
         l instanceof oe
           ? l
           : new oe(
-              ee.ErrorSettingUpPurchase,
+              re.ErrorSettingUpPurchase,
               l instanceof Error ? l.message : "Failed to complete checkout",
             ),
       );
@@ -22979,9 +22979,9 @@ function Kw(e, r) {
     } catch (l) {
       r.onError(
         l instanceof Error
-          ? new oe(ee.ErrorSettingUpPurchase, l.message)
+          ? new oe(re.ErrorSettingUpPurchase, l.message)
           : new oe(
-              ee.ErrorSettingUpPurchase,
+              re.ErrorSettingUpPurchase,
               "Failed to initialize Stripe Checkout",
             ),
       );
@@ -22998,7 +22998,7 @@ function Kw(e, r) {
     () => t,
   ),
     I(e, o),
-    te();
+    ne();
 }
 var Xw = /* @__PURE__ */ B(
     '<div class="stripe-checkout-wrapper svelte-zapbpj"><!></div>',
@@ -23017,9 +23017,9 @@ const Qw = {
   }`,
 };
 function eP(e, r) {
-  re(r, !0), se(e, Qw);
-  const t = () => _e(s, "$brandingAppearanceStore", a),
-    n = () => _e(d, "$translator", a),
+  te(r, !0), se(e, Qw);
+  const t = () => ge(s, "$brandingAppearanceStore", a),
+    n = () => ge(d, "$translator", a),
     [a, o] = ze(),
     s = Be(yn),
     l = /* @__PURE__ */ h(() => t() ?? void 0),
@@ -23043,11 +23043,11 @@ function eP(e, r) {
     },
     mainContent: (_) => {
       var g = he(),
-        f = Q(g);
+        f = ee(g);
       {
         var P = (m) => {
             var y = he(),
-              k = Q(y);
+              k = ee(y);
             {
               var b = (w) => {
                 var S = Xw(),
@@ -23063,12 +23063,12 @@ function eP(e, r) {
                     return r.onError;
                   },
                 }),
-                  R(() =>
+                  V(() =>
                     ve(S, `${i(c) ?? ""}; background-color: ${i(u) ?? ""}`),
                   ),
                   I(w, S);
               };
-              W(k, (w) => {
+              Y(k, (w) => {
                 r.stripeBillingParams && w(b);
               });
             }
@@ -23076,7 +23076,7 @@ function eP(e, r) {
           },
           v = (m) => {
             var y = he(),
-              k = Q(y);
+              k = ee(y);
             {
               var b = (S) => {
                   var x = Jw(),
@@ -23086,49 +23086,49 @@ function eP(e, r) {
                     align: "center",
                     children: (E, A) => {
                       var C = Zw(),
-                        M = Q(C);
+                        M = ee(C);
                       Qs(M, { color: "var(--rc-color-grey-text-dark)" });
-                      var D = H(M, 2);
+                      var D = W(M, 2);
                       {
                         var N = (U) => {
                           var q = $w(),
-                            F = Q(q);
+                            F = ee(q);
                           Se(F, {
                             size: "heading-md",
-                            children: (G, Y) => {
-                              var $ = Fe();
-                              R(
-                                (ne) => be($, ne),
+                            children: (K, R) => {
+                              var G = Fe();
+                              V(
+                                (Z) => be(G, Z),
                                 [
                                   () =>
                                     n().translate(
-                                      J.LoadingPageProcessingPayment,
+                                      Q.LoadingPageProcessingPayment,
                                     ),
                                 ],
                               ),
-                                I(G, $);
+                                I(K, G);
                             },
                             $$slots: { default: !0 },
                           });
-                          var O = H(F, 2);
+                          var O = W(F, 2);
                           Se(O, {
                             size: "body-small",
-                            children: (G, Y) => {
-                              var $ = Fe();
-                              R(
-                                (ne) => be($, ne),
+                            children: (K, R) => {
+                              var G = Fe();
+                              V(
+                                (Z) => be(G, Z),
                                 [
                                   () =>
-                                    n().translate(J.LoadingPageKeepPageOpen),
+                                    n().translate(Q.LoadingPageKeepPageOpen),
                                 ],
                               ),
-                                I(G, $);
+                                I(K, G);
                             },
                             $$slots: { default: !0 },
                           }),
                             I(U, q);
                         };
-                        W(D, (U) => {
+                        Y(D, (U) => {
                           r.currentPage === "purchasing" && U(N);
                         });
                       }
@@ -23140,7 +23140,7 @@ function eP(e, r) {
                 },
                 w = (S) => {
                   var x = he(),
-                    T = Q(x);
+                    T = ee(x);
                   {
                     var E = (C) => {
                         il(C, {
@@ -23152,7 +23152,7 @@ function eP(e, r) {
                       },
                       A = (C) => {
                         var M = he(),
-                          D = Q(M);
+                          D = ee(M);
                         {
                           var N = (U) => {
                             {
@@ -23192,7 +23192,7 @@ function eP(e, r) {
                               });
                             }
                           };
-                          W(
+                          Y(
                             D,
                             (U) => {
                               r.currentPage === "error" && U(N);
@@ -23202,7 +23202,7 @@ function eP(e, r) {
                         }
                         I(C, M);
                       };
-                    W(
+                    Y(
                       T,
                       (C) => {
                         r.currentPage === "success" ? C(E) : C(A, !1);
@@ -23212,7 +23212,7 @@ function eP(e, r) {
                   }
                   I(S, x);
                 };
-              W(
+              Y(
                 k,
                 (S) => {
                   r.currentPage === "loading" || r.currentPage === "purchasing"
@@ -23224,7 +23224,7 @@ function eP(e, r) {
             }
             I(m, y);
           };
-        W(f, (m) => {
+        Y(f, (m) => {
           r.currentPage === "stripe-checkout" ? m(P) : m(v, !1);
         });
       }
@@ -23232,25 +23232,25 @@ function eP(e, r) {
     },
     $$slots: { mainContent: !0 },
   }),
-    te(),
+    ne(),
     o();
 }
 function rP(e, r) {
   var k;
-  re(r, !0);
-  const t = X(r, "customTranslations", 19, () => ({})),
-    n = X(r, "skipSuccessPage", 3, !1);
+  te(r, !0);
+  const t = $(r, "customTranslations", 19, () => ({})),
+    n = $(r, "skipSuccessPage", 3, !1);
   let a = r.rcPackage.webBillingProduct,
     o = new pn(t(), r.selectedLocale, r.defaultLocale),
     s = gr(o);
   Je(pr, s), Je(io, r.eventsTracker);
   const l = gr(((k = r.brandingInfo) == null ? void 0 : k.appearance) ?? null);
   Je(yn, l);
-  let c = /* @__PURE__ */ Z(!1),
-    u = /* @__PURE__ */ Z(null),
-    d = /* @__PURE__ */ Z(null),
-    p = /* @__PURE__ */ Z("loading"),
-    _ = /* @__PURE__ */ Z(null);
+  let c = /* @__PURE__ */ J(!1),
+    u = /* @__PURE__ */ J(null),
+    d = /* @__PURE__ */ J(null),
+    p = /* @__PURE__ */ J("loading"),
+    _ = /* @__PURE__ */ J(null);
   const g = () => {
       if (i(p) === "stripe-checkout") {
         j(p, "purchasing"),
@@ -23271,7 +23271,7 @@ function rP(e, r) {
     },
     P = () => {
       r.onError(
-        i(d) ?? new oe(ee.UnknownError, "Unknown error without state set."),
+        i(d) ?? new oe(re.UnknownError, "Unknown error without state set."),
       );
     };
   let v = null,
@@ -23289,7 +23289,7 @@ function rP(e, r) {
     if (!b) {
       f(
         new oe(
-          ee.ErrorSettingUpPurchase,
+          re.ErrorSettingUpPurchase,
           "Product ID was not set before purchase.",
         ),
       );
@@ -23313,7 +23313,7 @@ function rP(e, r) {
       if (!x.stripe_billing_params) {
         f(
           new oe(
-            ee.ErrorSettingUpPurchase,
+            re.ErrorSettingUpPurchase,
             "Missing Stripe Checkout parameters",
           ),
         );
@@ -23362,7 +23362,7 @@ function rP(e, r) {
       onError: f,
       closeWithError: P,
     }),
-    te();
+    ne();
 }
 function op(e) {
   return e == null ? !0 : new Date(e) > /* @__PURE__ */ new Date();
@@ -23696,9 +23696,9 @@ const so = "/v1/subscribers",
   Rn = "/rcbilling/v1";
 class bP {
   constructor(r) {
-    V(this, "appUserId");
-    V(this, "method", "GET");
-    V(this, "name", "getOfferings");
+    H(this, "appUserId");
+    H(this, "method", "GET");
+    H(this, "name", "getOfferings");
     this.appUserId = r;
   }
   urlPath() {
@@ -23708,12 +23708,12 @@ class bP {
 }
 class vP {
   constructor(r, t, n, a) {
-    V(this, "method", "GET");
-    V(this, "name", "getProducts");
-    V(this, "appUserId");
-    V(this, "productIds");
-    V(this, "currency");
-    V(this, "discountCode");
+    H(this, "method", "GET");
+    H(this, "name", "getProducts");
+    H(this, "appUserId");
+    H(this, "productIds");
+    H(this, "currency");
+    H(this, "discountCode");
     (this.appUserId = r),
       (this.productIds = t),
       (this.currency = n),
@@ -23731,9 +23731,9 @@ class vP {
 }
 class kP {
   constructor(r) {
-    V(this, "method", "GET");
-    V(this, "name", "getCustomerInfo");
-    V(this, "appUserId");
+    H(this, "method", "GET");
+    H(this, "name", "getCustomerInfo");
+    H(this, "appUserId");
     this.appUserId = r;
   }
   urlPath() {
@@ -23743,8 +23743,8 @@ class kP {
 }
 class wP {
   constructor() {
-    V(this, "method", "POST");
-    V(this, "name", "identify");
+    H(this, "method", "POST");
+    H(this, "name", "identify");
   }
   urlPath() {
     return `${so}/identify`;
@@ -23752,8 +23752,8 @@ class wP {
 }
 class PP {
   constructor() {
-    V(this, "method", "GET");
-    V(this, "name", "getBrandingInfo");
+    H(this, "method", "GET");
+    H(this, "name", "getBrandingInfo");
   }
   urlPath() {
     return `${Rn}/branding`;
@@ -23761,8 +23761,8 @@ class PP {
 }
 class xP {
   constructor() {
-    V(this, "method", "POST");
-    V(this, "name", "postCheckoutPrepare");
+    H(this, "method", "POST");
+    H(this, "name", "postCheckoutPrepare");
   }
   urlPath() {
     return `${Rn}/checkout/prepare`;
@@ -23770,8 +23770,8 @@ class xP {
 }
 class EP {
   constructor() {
-    V(this, "method", "POST");
-    V(this, "name", "postCheckoutStart");
+    H(this, "method", "POST");
+    H(this, "name", "postCheckoutStart");
   }
   urlPath() {
     return `${Rn}/checkout/start`;
@@ -23779,9 +23779,9 @@ class EP {
 }
 class SP {
   constructor(r) {
-    V(this, "method", "POST");
-    V(this, "name", "postCheckoutCalculateTax");
-    V(this, "operationSessionId");
+    H(this, "method", "POST");
+    H(this, "name", "postCheckoutCalculateTax");
+    H(this, "operationSessionId");
     this.operationSessionId = r;
   }
   urlPath() {
@@ -23790,9 +23790,9 @@ class SP {
 }
 class IP {
   constructor(r) {
-    V(this, "method", "POST");
-    V(this, "name", "postCheckoutComplete");
-    V(this, "operationSessionId");
+    H(this, "method", "POST");
+    H(this, "name", "postCheckoutComplete");
+    H(this, "operationSessionId");
     this.operationSessionId = r;
   }
   urlPath() {
@@ -23801,9 +23801,9 @@ class IP {
 }
 class TP {
   constructor(r) {
-    V(this, "method", "GET");
-    V(this, "name", "getCheckoutStatus");
-    V(this, "operationSessionId");
+    H(this, "method", "GET");
+    H(this, "name", "getCheckoutStatus");
+    H(this, "operationSessionId");
     this.operationSessionId = r;
   }
   urlPath() {
@@ -23812,9 +23812,9 @@ class TP {
 }
 class CP {
   constructor(r) {
-    V(this, "method", "POST");
-    V(this, "name", "setAttributes");
-    V(this, "appUserId");
+    H(this, "method", "POST");
+    H(this, "name", "setAttributes");
+    H(this, "appUserId");
     this.appUserId = r;
   }
   urlPath() {
@@ -23824,8 +23824,8 @@ class CP {
 }
 class DP {
   constructor() {
-    V(this, "method", "POST");
-    V(this, "name", "postReceipt");
+    H(this, "method", "POST");
+    H(this, "name", "postReceipt");
   }
   urlPath() {
     return "/v1/receipts";
@@ -23833,9 +23833,9 @@ class DP {
 }
 class AP {
   constructor(r) {
-    V(this, "method", "GET");
-    V(this, "name", "getVirtualCurrencies");
-    V(this, "appUserId");
+    H(this, "method", "GET");
+    H(this, "name", "getVirtualCurrencies");
+    H(this, "appUserId");
     this.appUserId = r;
   }
   urlPath() {
@@ -23846,10 +23846,10 @@ class AP {
 const ks = {};
 class qP {
   constructor(r, t = ks, n) {
-    V(this, "API_KEY");
-    V(this, "httpConfig");
-    V(this, "isSandbox");
-    V(this, "purchasesContext");
+    H(this, "API_KEY");
+    H(this, "httpConfig");
+    H(this, "isSandbox");
+    H(this, "purchasesContext");
     (this.API_KEY = r),
       (this.httpConfig = t),
       (this.isSandbox = Ro(r)),
@@ -24361,7 +24361,7 @@ function JP(e, r) {
   return e !== ct.Subscription && r != null;
 }
 function jc(e, r, t, n = !1) {
-  return t.translate(J.PaywallVariablesPricePerPeriod, {
+  return t.translate(Q.PaywallVariablesPricePerPeriod, {
     formattedPrice: e,
     period: r.base.period
       ? r.base.period.number === 1
@@ -24462,7 +24462,7 @@ function QP(e, r, t) {
       c["product.relative_discount"] =
         g < 1
           ? ""
-          : t.translate(J.PaywallVariablesSubRelativeDiscount, {
+          : t.translate(Q.PaywallVariablesSubRelativeDiscount, {
               discount: g.toFixed(0),
             });
     }
@@ -24474,9 +24474,9 @@ function QP(e, r, t) {
       (c["product.price_per_period"] = o),
       (c["product.price_per_period_abbreviated"] = o),
       (c["product.price_per_month"] = o),
-      (c["product.period_with_unit"] = t.translate(J.PeriodsLifetime)),
-      (c["product.period_in_months"] = t.translate(J.PeriodsLifetime)),
-      (c["product.periodly"] = t.translate(J.PeriodsLifetime)),
+      (c["product.period_with_unit"] = t.translate(Q.PeriodsLifetime)),
+      (c["product.period_in_months"] = t.translate(Q.PeriodsLifetime)),
+      (c["product.periodly"] = t.translate(Q.PeriodsLifetime)),
       (c["product.price_per_week"] = ""),
       (c["product.relative_discount"] = ""),
       (c["product.period"] = ""),
@@ -24586,15 +24586,15 @@ var xp = /* @__PURE__ */ ((e) => (
 c1();
 class u1 {
   constructor(r, t, n, a) {
-    V(this, "initialDelay");
-    V(this, "maxDelay");
-    V(this, "jitterPercent");
-    V(this, "callback");
-    V(this, "currentDelay");
-    V(this, "timeoutId");
-    V(this, "executingCallback", !1);
-    V(this, "stopped", !1);
-    V(this, "currentFlushPromise", null);
+    H(this, "initialDelay");
+    H(this, "maxDelay");
+    H(this, "jitterPercent");
+    H(this, "callback");
+    H(this, "currentDelay");
+    H(this, "timeoutId");
+    H(this, "executingCallback", !1);
+    H(this, "stopped", !1);
+    H(this, "currentFlushPromise", null);
     (this.initialDelay = r),
       (this.currentDelay = r),
       (this.maxDelay = t),
@@ -24703,9 +24703,9 @@ class u1 {
 }
 class Bc {
   constructor(r) {
-    V(this, "id");
-    V(this, "timestamp");
-    V(this, "data");
+    H(this, "id");
+    H(this, "timestamp");
+    H(this, "data");
     (this.id = zn()), (this.timestamp = Date.now()), (this.data = r);
   }
   toJSON() {
@@ -24790,16 +24790,16 @@ const _1 = 2e3,
   Uc = 50 * 1024;
 class m1 {
   constructor(r) {
-    V(this, "apiKey");
-    V(this, "eventsQueue", []);
-    V(this, "eventsUrl");
-    V(this, "flushManager");
-    V(this, "traceId");
-    V(this, "appUserId");
-    V(this, "isSilent");
-    V(this, "rcSource");
-    V(this, "workflowContext");
-    V(this, "isDisposed", !1);
+    H(this, "apiKey");
+    H(this, "eventsQueue", []);
+    H(this, "eventsUrl");
+    H(this, "flushManager");
+    H(this, "traceId");
+    H(this, "appUserId");
+    H(this, "isSilent");
+    H(this, "rcSource");
+    H(this, "workflowContext");
+    H(this, "isDisposed", !1);
     var t;
     (this.apiKey = r.apiKey),
       (this.eventsUrl = `${((t = r.httpConfig) == null ? void 0 : t.eventsURL) ?? dP}/v1/events`),
@@ -25013,16 +25013,16 @@ const w1 = {
   }`,
 };
 function P1(e, r) {
-  re(r, !1), se(e, w1);
-  let t = X(r, "productIdentifier", 8),
-    n = X(r, "productType", 8),
-    a = X(r, "basePrice", 8),
-    o = X(r, "freeTrialPeriod", 8, void 0),
-    s = X(r, "introPriceFormatted", 8, void 0),
-    l = X(r, "discountFormatted", 8, void 0),
-    c = X(r, "onValidPurchase", 8),
-    u = X(r, "onFailedPurchase", 8),
-    d = X(r, "onCancel", 8);
+  te(r, !1), se(e, w1);
+  let t = $(r, "productIdentifier", 8),
+    n = $(r, "productType", 8),
+    a = $(r, "basePrice", 8),
+    o = $(r, "freeTrialPeriod", 8, void 0),
+    s = $(r, "introPriceFormatted", 8, void 0),
+    l = $(r, "discountFormatted", 8, void 0),
+    c = $(r, "onValidPurchase", 8),
+    u = $(r, "onFailedPurchase", 8),
+    d = $(r, "onCancel", 8);
   function p(F) {
     F.target === F.currentTarget && d()();
   }
@@ -25030,52 +25030,52 @@ function P1(e, r) {
   var _ = k1(),
     g = z(_),
     f = z(g),
-    P = H(z(f), 2),
+    P = W(z(f), 2),
     v = z(P),
     m = z(v),
-    y = H(z(m)),
-    k = H(m, 2),
-    b = H(z(k)),
-    w = H(k, 2),
-    S = H(z(w)),
-    x = H(w, 2);
+    y = W(z(m)),
+    k = W(m, 2),
+    b = W(z(k)),
+    w = W(k, 2),
+    S = W(z(w)),
+    x = W(w, 2);
   {
     var T = (F) => {
       var O = y1(),
-        G = H(z(O));
-      R(() => be(G, ` ${o() ?? ""}`)), I(F, O);
+        K = W(z(O));
+      V(() => be(K, ` ${o() ?? ""}`)), I(F, O);
     };
-    W(x, (F) => {
+    Y(x, (F) => {
       o() && F(T);
     });
   }
-  var E = H(x, 2);
+  var E = W(x, 2);
   {
     var A = (F) => {
       var O = b1(),
-        G = H(z(O));
-      R(() => be(G, ` ${s() ?? ""}`)), I(F, O);
+        K = W(z(O));
+      V(() => be(K, ` ${s() ?? ""}`)), I(F, O);
     };
-    W(E, (F) => {
+    Y(E, (F) => {
       s() && F(A);
     });
   }
-  var C = H(E, 2);
+  var C = W(E, 2);
   {
     var M = (F) => {
       var O = v1(),
-        G = H(z(O));
-      R(() => be(G, ` ${l() ?? ""}`)), I(F, O);
+        K = W(z(O));
+      V(() => be(K, ` ${l() ?? ""}`)), I(F, O);
     };
-    W(C, (F) => {
+    Y(C, (F) => {
       l() && F(M);
     });
   }
-  var D = H(P, 2),
+  var D = W(P, 2),
     N = z(D),
-    U = H(N, 2),
-    q = H(U, 2);
-  R(() => {
+    U = W(N, 2),
+    q = W(U, 2);
+  V(() => {
     be(y, ` ${t() ?? ""}`), be(b, ` ${n() ?? ""}`), be(S, ` ${a() ?? ""}`);
   }),
     Rr("click", N, function (...F) {
@@ -25092,7 +25092,7 @@ function P1(e, r) {
     }),
     Rr("click", _, p),
     I(e, _),
-    te();
+    ne();
 }
 async function Ep(e, r, t, n) {
   const a = /* @__PURE__ */ new Date(),
@@ -25184,8 +25184,8 @@ function x1(e, r, t) {
 }
 class E1 {
   constructor() {
-    V(this, "virtualCurrenciesCache", /* @__PURE__ */ new Map());
-    V(this, "CACHE_EXPIRY_MS", 5 * 60 * 1e3);
+    H(this, "virtualCurrenciesCache", /* @__PURE__ */ new Map());
+    H(this, "CACHE_EXPIRY_MS", 5 * 60 * 1e3);
   }
   // 5 minutes
   invalidateAllCaches() {
@@ -25271,7 +25271,7 @@ const D1 = (e, r) => {
     const t =
       ((n = e.subscriptionOptions) == null ? void 0 : n[r]) ||
       e.defaultSubscriptionOption;
-    if (!t) throw new oe(ee.ErrorSettingUpPurchase);
+    if (!t) throw new oe(re.ErrorSettingUpPurchase);
     return t;
   },
   A1 = (e, r) => {
@@ -25304,7 +25304,7 @@ const D1 = (e, r) => {
     );
   },
   Rc = (e, r, t, n, a, o) => {
-    if (!r.elements_configuration) throw new oe(ee.ErrorSettingUpPurchase);
+    if (!r.elements_configuration) throw new oe(re.ErrorSettingUpPurchase);
     return (
       Ye.updateElementsConfiguration(e, r.elements_configuration),
       { expOptions: Sp(n, a, t, o) }
@@ -25312,7 +25312,7 @@ const D1 = (e, r) => {
   },
   F1 = async (e, r, t, n, a, o) => {
     var v, m;
-    if (!e.elements_configuration) throw new oe(ee.ErrorSettingUpPurchase);
+    if (!e.elements_configuration) throw new oe(re.ErrorSettingUpPurchase);
     const s = e.stripe_account_id,
       l = e.publishable_api_key,
       c = Ye.getStripeLocale(a.bcp47Locale || a.fallbackBcp47Locale),
@@ -25334,7 +25334,7 @@ const D1 = (e, r) => {
           : m.matchMedia("(max-width: 767px)").matches);
     let p = "mobile";
     if ((d ? (p = "mobile") : (p = "desktop"), !s || !l))
-      throw new oe(ee.ErrorSettingUpPurchase);
+      throw new oe(re.ErrorSettingUpPurchase);
     const _ = e.elements_configuration,
       { stripe: g, elements: f } = await Ye.initializeStripe(
         s,
@@ -25351,16 +25351,16 @@ const D1 = (e, r) => {
 var z1 = /* @__PURE__ */ B("<div><!></div>");
 function M1(e, r) {
   var T;
-  re(r, !0);
+  te(r, !0);
   const t = "express_purchase_button";
   let n = gr(r.translator);
   const a = gr(((T = r.brandingInfo) == null ? void 0 : T.appearance) ?? null);
   Je(pr, n), Je(yn, a);
-  let o = /* @__PURE__ */ Z(!0),
-    s = /* @__PURE__ */ Z(!1),
-    l = /* @__PURE__ */ Z(null),
-    c = /* @__PURE__ */ Z(null),
-    u = /* @__PURE__ */ Z(null);
+  let o = /* @__PURE__ */ J(!0),
+    s = /* @__PURE__ */ J(!1),
+    l = /* @__PURE__ */ J(null),
+    c = /* @__PURE__ */ J(null),
+    u = /* @__PURE__ */ J(null);
   const d = (E) => {
     const A = jd({
       errorCode: E.getErrorCode().toString(),
@@ -25385,7 +25385,7 @@ function M1(e, r) {
     }
     if (!E.stripe_gateway_params) {
       const C = new oe(
-        ee.ErrorSettingUpPurchase,
+        re.ErrorSettingUpPurchase,
         "We couldn’t download Stripe params for this purchase. Please try again.",
       );
       d(C);
@@ -25436,7 +25436,7 @@ function M1(e, r) {
       r.eventsTracker.trackSDKEvent(A),
         d(
           new oe(
-            ee.ErrorSettingUpPurchase,
+            re.ErrorSettingUpPurchase,
             "Failed to initialize payment form",
             E.message,
           ),
@@ -25496,7 +25496,7 @@ function M1(e, r) {
           r.eventsTracker.trackSDKEvent(N),
             d(
               new oe(
-                ee.ErrorSettingUpPurchase,
+                re.ErrorSettingUpPurchase,
                 "Failed to complete payment",
                 D.message,
               ),
@@ -25527,7 +25527,7 @@ function M1(e, r) {
             locale: r.translator.selectedLocale,
           }),
           M = C.management_url;
-        if (!i(l)) throw new oe(ee.ErrorSettingUpPurchase);
+        if (!i(l)) throw new oe(re.ErrorSettingUpPurchase);
         const { expOptions: D } = Rc(
           i(l),
           C.gateway_params,
@@ -25538,7 +25538,7 @@ function M1(e, r) {
         );
         return { applePay: D.applePay };
       } catch (C) {
-        throw (d(C instanceof oe ? C : new oe(ee.ErrorSettingUpPurchase)), C);
+        throw (d(C instanceof oe ? C : new oe(re.ErrorSettingUpPurchase)), C);
       }
     },
     y = (E) => {
@@ -25585,18 +25585,18 @@ function M1(e, r) {
         });
       }
     };
-    W(S, (E) => {
+    Y(S, (E) => {
       !i(o) && i(l) && i(u) && r.brandingInfo && E(x);
     });
   }
-  I(e, w), te();
+  I(e, w), ne();
 }
 var da;
 class O1 {
   constructor(r, t, n) {
     Ie(this, da);
-    V(this, "button");
-    Ee(this, da, /* @__PURE__ */ Z(Ze({ props: n })));
+    H(this, "button");
+    Ee(this, da, /* @__PURE__ */ J(Ze({ props: n })));
     const o = {
       updatePurchase: (s, l) => {
         this.changePackage(s, l);
@@ -25698,27 +25698,27 @@ const nr = class nr {
   constructor(r, t, n = ks, a = Hi, o, s, l) {
     hl(wo, 5, this);
     /** @internal */
-    V(this, "_API_KEY");
+    H(this, "_API_KEY");
     /** @internal */
-    V(this, "_appUserId");
+    H(this, "_appUserId");
     /** @internal */
-    V(this, "_brandingInfo", null);
+    H(this, "_brandingInfo", null);
     /** @internal */
-    V(this, "_loadingResourcesPromise", null);
+    H(this, "_loadingResourcesPromise", null);
     /** @internal */
-    V(this, "_flags");
+    H(this, "_flags");
     /** @internal */
-    V(this, "_context");
+    H(this, "_context");
     /** @internal */
-    V(this, "backend");
+    H(this, "backend");
     /** @internal */
-    V(this, "purchaseOperationHelper");
+    H(this, "purchaseOperationHelper");
     /** @internal */
-    V(this, "eventsTracker");
+    H(this, "eventsTracker");
     /** @internal */
-    V(this, "_checkoutRenderer");
+    H(this, "_checkoutRenderer");
     /** @internal */
-    V(this, "inMemoryCache");
+    H(this, "inMemoryCache");
     var c;
     (this._API_KEY = r),
       (this._appUserId = t),
@@ -26050,33 +26050,61 @@ const nr = class nr {
           ae.debugLog("Purchase cancelled by user"),
             C(),
             S(new je(Ke.UserCancelledError)),
-            this.eventsTracker.flushAllEvents().catch((q) => {
-              ae.debugLog(`Failed to flush paywall events on close: ${q}`);
+            this.eventsTracker.flushAllEvents().catch((R) => {
+              ae.debugLog(`Failed to flush paywall events on close: ${R}`);
             });
         },
-        D = (q) => {
+        D = (R) => {
           C(),
-            w(q),
-            this.eventsTracker.flushAllEvents().catch((F) => {
+            w(R),
+            this.eventsTracker.flushAllEvents().catch((G) => {
               ae.debugLog(
-                `Failed to flush paywall events after purchase: ${F}`,
+                `Failed to flush paywall events after purchase: ${G}`,
               );
             });
         },
-        N = (q) => (F) => {
-          var O;
-          F instanceof je &&
-            F.errorCode === Ke.UserCancelledError &&
+        N = (R) => (G) => {
+          var Z;
+          G instanceof je &&
+            G.errorCode === Ke.UserCancelledError &&
             g("paywall_cancel"),
-            ae.errorLog(`${q}: ${F}`),
-            (O = r.onPurchaseError) == null || O.call(r, F);
+            ae.errorLog(`${R}: ${G}`),
+            (Z = r.onPurchaseError) == null || Z.call(r, G);
         },
         U = this.getWalletButtonRender(
           l,
           D,
           r.customerEmail,
           N("Error presenting express purchase button"),
-        );
+        ),
+        q = r.onSelectedPackageChanged;
+      let F;
+      const O = (R) => {
+          if (!q || R === F) return;
+          F = R;
+          const G = l.availablePackages.find((Z) => Z.identifier === R);
+          G && q(G);
+        },
+        K = q
+          ? (R, G) => {
+              O(G.selectedPackageId);
+              const Z = U == null ? void 0 : U(R, G);
+              return {
+                destroy: () => {
+                  var de;
+                  return (de = Z == null ? void 0 : Z.destroy) == null
+                    ? void 0
+                    : de.call(Z);
+                },
+                update: (de) => {
+                  var pe;
+                  O(de.selectedPackageId),
+                    (pe = Z == null ? void 0 : Z.update) == null ||
+                      pe.call(Z, de);
+                },
+              };
+            }
+          : U;
       (s.innerHTML = ""),
         (x = Jn(zh, {
           target: s,
@@ -26096,21 +26124,21 @@ const nr = class nr {
               M();
             },
             onRestorePurchasesClicked: m,
-            onPurchaseClicked: (q) => {
+            onPurchaseClicked: (R) => {
               if (r.onPurchaseClicked) {
-                const F = l.availablePackages.find((O) => O.identifier === q);
-                F && r.onPurchaseClicked(F);
+                const G = l.availablePackages.find((Z) => Z.identifier === R);
+                G && r.onPurchaseClicked(G);
                 return;
               }
-              f(q).then(D).catch(N("Error performing purchase"));
+              f(R).then(D).catch(N("Error performing purchase"));
             },
-            onError: (q) => {
-              C(), S(q);
+            onError: (R) => {
+              C(), S(R);
             },
             variablesPerPackage: k,
             infoPerPackage: b,
             hideBackButtons: r.hideBackButtons,
-            walletButtonRender: U,
+            walletButtonRender: K,
             customVariables: r.customVariables,
           },
         })),
@@ -26899,8 +26927,8 @@ const nr = class nr {
   ui(wo, 1, "presentExpressPurchaseButton", Yc, nr),
   ui(wo, 1, "purchase", Wc, nr),
   ci(wo, nr) /** @internal */,
-  V(nr, "_platformInfo") /** @internal */,
-  V(nr, "instance");
+  H(nr, "_platformInfo") /** @internal */,
+  H(nr, "instance");
 let Ps = nr;
 export {
   V1 as CustomVariableValue,
